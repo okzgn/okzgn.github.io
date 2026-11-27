@@ -25,7 +25,7 @@
 :root {
     /* Base Colors */
     --realBlack: #000d1a;
-    --realWhite: #f4f4f5;
+    --realWhite: #f7f9fc;
     --white: var(--realWhite);
     --bg: var(--white);
     /* Blues */
@@ -50,7 +50,7 @@
     /* Color channels. Every tint, line, shadow and fill below derives from them, so the dark
        theme only swaps channels. #004e9b (--realBlue) is the anchor. */
     --ink-rgb: 0 13 26;
-    --paper-rgb: 244 244 245;
+    --paper-rgb: 247 249 252;
     --blue-rgb: 0 78 155;
     --sky-rgb: 138 196 255;
     --accent-rgb: 242 101 34;
@@ -67,161 +67,139 @@
     --text: rgb(var(--fg-rgb) / 0.84);
     --muted: rgb(var(--fg-rgb) / 0.62);
     --surface: #ffffff;
-    /* Inset surface for boxes, chips and fields inside a card: a step toward the page, so darker
-       in light. Dark mode mirrors it and takes the same step lighter (see the dark block). */
-    --surface-2: color-mix(in srgb, var(--surface) 55%, var(--bg));
+    /* Inset surface for boxes, chips, code blocks, tracks and fields: one crisp step deeper than the
+       canvas in light mode (#f2f4f7), so it reads as recessed both inside white cards and on the page.
+       Dark mode mirrors it and takes a subtle step lighter (see the dark block). */
+    --surface-2: color-mix(in srgb, var(--ink) 2.2%, var(--bg));
     --border: rgb(var(--line-rgb) / 0.08);
-    --border-strong: rgb(var(--line-rgb) / 0.15);
-    --hover: rgb(var(--line-rgb) / 0.05);
-    --accentTint: rgb(var(--accent-rgb) / 0.08);
-    --accentLine: rgb(var(--accent-rgb) / 0.4);
+    --border-strong: rgb(var(--line-rgb) / 0.14);
+    --hover: rgb(var(--line-rgb) / 0.045);
+    --accentTint: rgb(var(--accent-rgb) / 0.075);
+    --accentLine: rgb(var(--accent-rgb) / 0.46);
     /* A barely-there accent edge for tinted pills at rest (pill links and the +/- toggle). */
-    --accentEdge: rgb(var(--accent-rgb) / 0.18);
+    --accentEdge: rgb(var(--accent-rgb) / 0.2);
     --accentText: var(--accentDark2);
-    --blueTint: rgb(var(--tint-rgb) / 0.07);
+    --blueTint: rgb(var(--tint-rgb) / 0.065);
     --blueLine-strong: rgb(var(--tint-rgb) / 0.32);
     --danger: var(--accentDark2);
     --autofillBg: var(--surface-2);
-    --bg-glass: rgb(var(--glass-rgb) / 0.88);
+    --bg-glass: rgb(var(--glass-rgb) / 0.86);
 
     /* Color roles. Blue is the brand: it carries titles, icons, structure, status and progress. The
-       accent is kept for action and selection (primary buttons, text links, hover and selected
+       accent is kept strictly for action and selection (primary buttons, text links, hover and selected
        states, required marks), so an orange mark always means "something to act on here". Passive
-       marks take the blue tokens below. The edge line of a card (--card-edge) pairs both brand
-       colors and is a state, not a decoration: it shows only while the card is hovered, focused or
-       open.
-       --signal: small vivid marks (status lights, the current step). --mark: quiet marks (bullets,
-       lines already read). --progress-ink: the reading progress line. --scroll-thumb: scrollbars. */
+       marks take the blue tokens below. The specular edge line of a card (--card-edge) is an active
+       state, not a decoration: it shows only while the card is hovered, focused or open.
+       --signal: small vivid marks (status lights, the current step, focus border). --mark: quiet marks
+       (bullets, lines already read). --progress-ink: the reading progress line. --scroll-thumb: scrollbars. */
     --signal: var(--realBlueLight);
     --mark: rgb(var(--tint-rgb) / 0.5);
     --progress-ink: linear-gradient(90deg, rgb(var(--tint-rgb) / 0.3), var(--signal));
     --scroll-thumb: rgb(var(--tint-rgb) / 0.38);
 
-    /* Button fills: the same lighten and darken step for both brand colors. */
-    --accent-deep: color-mix(in srgb, var(--accentDark2) 90%, #000000);
-    --blue-deep: color-mix(in srgb, var(--realBlue) 90%, #000000);
-    --fill-accent: linear-gradient(180deg, color-mix(in srgb, var(--accentDark2) 90%, #ffffff), var(--accentDark2));
+    /* Button fills: the same lighten and darken step for both brand colors, with a crisp top bevel. */
+    --accent-deep: color-mix(in srgb, var(--accentDark2) 88%, #000000);
+    --blue-deep: color-mix(in srgb, var(--realBlue) 88%, #000000);
+    --fill-accent: linear-gradient(180deg, color-mix(in srgb, var(--accentDark2) 88%, #ffffff), var(--accentDark2));
     --fill-accent-hover: linear-gradient(180deg, var(--accentDark2), var(--accent-deep));
-    --fill-blue: linear-gradient(180deg, color-mix(in srgb, var(--realBlue) 90%, #ffffff), var(--realBlue));
+    --fill-blue: linear-gradient(180deg, color-mix(in srgb, var(--realBlue) 88%, #ffffff), var(--realBlue));
     --fill-blue-hover: linear-gradient(180deg, var(--realBlue), var(--blue-deep));
-    --shine: inset 0 1px 0 rgb(255 255 255 / 0.12);
+    --shine: inset 0 1px 0 rgb(255 255 255 / 0.22);
 
-    /* Card titles: a deep tone of the anchor blue, so titles lead without shouting. */
-    --title-tone: color-mix(in srgb, var(--realBlue) 72%, var(--realBlack));
+    /* Heading & card title tone: a deep royal tone of the anchor blue, so titles lead with authority. */
+    --title-tone: color-mix(in srgb, var(--realBlue) 76%, var(--realBlack));
 
     /* Mobile menu icons: a deep blue at rest that brightens to the vivid blue on hover, focus and the
-       current section, matching the blue hover pill. */
+       current section, matching the hover pill. */
     --nav-icon-tone: var(--title-tone);
     --nav-icon-active: var(--blueLight);
 
-    /* Motion: state changes and the press feedback; a spring that overshoots slightly (floating
-       buttons) and a soft ease-out for panels that slide in (cart). */
+    /* Motion & tactile physics: hover gently lifts cards and buttons toward the light, while an actual
+       click (:active) presses them down in place. */
     --dur: 0.2s;
-    --dur-press: 0.15s;
+    --dur-press: 0.12s;
     --ease-spring: cubic-bezier(0.34, 1.25, 0.64, 1);
-    --ease-out: cubic-bezier(0.3, 0.8, 0.4, 1);
-    /* Press feedback: buttons and controls shrink a little more than whole cards. */
-    --press-scale: 0.97;
-    --press-scale-card: 0.985;
+    --ease-out: cubic-bezier(0.25, 0.8, 0.35, 1);
+    --lift-y: -2px;
+    --lift-btn-y: -1px;
+    --press-scale: 0.975;
+    --press-scale-card: 0.99;
 
-    /* Icon tiles: a light blue tint behind the blue service icons, in both themes. */
-    --tile-fill: linear-gradient(160deg, var(--surface), var(--blueTint));
-    --tile-ring: var(--blueTint);
-    /* Warm tile (.icon-warm) for the orange icons on the two warm surfaces (the featured card and
-       the cart panel): the same peach as the pill links. */
-    --tile-fill-warm: linear-gradient(160deg, var(--surface), var(--accentTint));
-    --tile-ring-warm: var(--accentTint);
-    /* Field surfaces on the warm panel (cart): a see-through accent step at rest, so the field reads
-       as a slightly deeper shade of the panel (never a gray patch), and the raised surface on focus. */
-    --warm-inset: rgb(var(--accent-rgb) / 0.05);
-    /* The same look made opaque, for the browser's autofill paint (which shows through see-through
-       fills). */
-    --warm-inset-solid: color-mix(in srgb, var(--accent) 13%, var(--surface));
+    /* Icon tiles: a crisp porcelain-blue tint and hairline ring behind the service icons. */
+    --tile-fill: linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--blueTint) 92%, var(--surface)));
+    --tile-ring: rgb(var(--tint-rgb) / 0.12);
+    /* Warm tile (.icon-warm) for the orange icons on warm surfaces (featured card and cart panel). */
+    --tile-fill-warm: linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--accentTint) 92%, var(--surface)));
+    --tile-ring-warm: rgb(var(--accent-rgb) / 0.18);
+    /* Field surfaces on the warm panel (cart): a delicate warm recess at rest, raised white on focus. */
+    --warm-inset: rgb(var(--accent-rgb) / 0.04);
+    --warm-inset-solid: color-mix(in srgb, var(--accent) 7%, var(--surface));
     --warm-raised: var(--surface);
-    --feature-bg: color-mix(in srgb, var(--blueLight2) 15%, var(--surface));
-    --feature-line: rgb(var(--blue-rgb) / 0.14);
-    /* Warm surfaces (cart panel, featured card) take the accent hue at
-       the --accentTint strength, made opaque, so every peach on the site is the same tone. The line
-       and the edge are deeper steps of the same hue. */
-    --feature-warm-bg: color-mix(in srgb, var(--accent) 8%, var(--surface));
-    --feature-warm-line: color-mix(in srgb, var(--accent) 22%, var(--surface));
-    /* Small warm controls on the page background need a firmer edge than panels. */
-    --feature-warm-edge: color-mix(in srgb, var(--accent) 40%, var(--surface));
-    /* Card surfaces: a faint glow in the top right corner (--card-glow, see the lights below) over a
-       base that settles slightly toward the page at the bottom, and a lit top edge. The glow and
-       the bottom fade have a fixed reach (radial sizes do not accept min()), so a long article card
-       keeps them at its corners. One recipe, three bases: white cards, warm features (cart,
-       featured card), cool features. */
+    --feature-bg: color-mix(in srgb, var(--blueLight2) 12%, var(--surface));
+    --feature-line: rgb(var(--blue-rgb) / 0.13);
+    /* Warm surfaces (cart panel, featured card) use a refined warm-porcelain ivory rather than a heavy
+       peach cast, keeping the interface luminous while setting featured surfaces apart. */
+    --feature-warm-bg: color-mix(in srgb, var(--accent) 3.8%, var(--surface));
+    --feature-warm-line: color-mix(in srgb, var(--accent) 18%, var(--surface));
+    --feature-warm-edge: color-mix(in srgb, var(--accent) 38%, var(--surface));
+    /* Card surfaces: pure immaculate white in light mode so reading and UI cards never look tinted or
+       muddy, paired with a subtle corner glow on feature variants and in dark mode. */
     --card-glow-size: 36rem 18rem at 100% 0%;
     --card-fade-to: min(55%, 20rem);
     --card-fill:
         radial-gradient(var(--card-glow-size), var(--card-glow), transparent 60%),
-        linear-gradient(0deg, color-mix(in srgb, var(--surface) 93%, var(--bg)), var(--surface) var(--card-fade-to));
+        linear-gradient(0deg, color-mix(in srgb, var(--surface) 97%, var(--bg)), var(--surface) var(--card-fade-to));
     --card-fill-warm:
         radial-gradient(var(--card-glow-size), var(--card-glow-warm), transparent 60%),
-        linear-gradient(0deg, color-mix(in srgb, var(--feature-warm-bg) 93%, var(--bg)), var(--feature-warm-bg) var(--card-fade-to));
-    /* Raised surface: what an inset box or field becomes on hover, open or focus. In light it is
-       the card white; in dark it is one more light step past the inset surface. */
+        linear-gradient(0deg, color-mix(in srgb, var(--feature-warm-bg) 96%, var(--bg)), var(--feature-warm-bg) var(--card-fade-to));
+    /* Raised surface: what an inset box or field becomes on hover, open or focus. */
     --surface-raised: var(--surface);
     --card-fill-raised:
         radial-gradient(var(--card-glow-size), var(--card-glow), transparent 60%),
-        linear-gradient(0deg, color-mix(in srgb, var(--surface-raised) 93%, var(--bg)), var(--surface-raised) var(--card-fade-to));
+        linear-gradient(0deg, color-mix(in srgb, var(--surface-raised) 97%, var(--bg)), var(--surface-raised) var(--card-fade-to));
     --card-fill-cool:
         radial-gradient(var(--card-glow-size), var(--card-glow-cool), transparent 60%),
-        linear-gradient(0deg, color-mix(in srgb, var(--feature-bg) 93%, var(--bg)), var(--feature-bg) var(--card-fade-to));
-    --card-shine: inset 0 1px 0 rgb(255 255 255 / 0.9);
+        linear-gradient(0deg, color-mix(in srgb, var(--feature-bg) 96%, var(--bg)), var(--feature-bg) var(--card-fade-to));
+    --card-shine: inset 0 1px 0 #ffffff;
     /* Bars of the +/- toggle (.badge-marker). Each bar spans the whole box across its thickness and its
-       2.5px line is drawn with color stops around 50%, so it stays centered at any zoom or screen scale
-       (a thin tile gets rounded to whole device pixels and drifts off the center). */
+       2.5px line is drawn with color stops around 50%, so it stays centered at any zoom or screen scale. */
     --marker-bar-h: linear-gradient(to bottom, transparent calc(50% - 1.25px), currentColor calc(50% - 1.25px) calc(50% + 1.25px), transparent calc(50% + 1.25px)) center / 0.5625rem 100% no-repeat;
     --marker-bar-v: linear-gradient(to right, transparent calc(50% - 1.25px), currentColor calc(50% - 1.25px) calc(50% + 1.25px), transparent calc(50% + 1.25px)) center / 100% 0.5625rem no-repeat;
-    /* The minus (open state) is a light bar on the dark accent fill, which reads heavier than the dark
-       plus on a light fill, so it is a quarter pixel thinner on each side to look the same weight. */
     --marker-bar-minus: linear-gradient(to bottom, transparent calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) center / 0.5625rem 100% no-repeat;
-    --card-edge: linear-gradient(90deg, transparent, var(--accentLine) 30%, rgb(var(--tint-rgb) / 0.3) 70%, transparent);
-    /* Display ink: page titles are lit from the top. They start in the logo's blue, so the title
-       picks up the color of the logo above it, and settle into the deep title tone. */
-    --display-ink: linear-gradient(180deg, var(--realBlue) 14%, var(--title-tone) 100%);
-    /* Lights. Every glow on the site is the same light at a few strengths: the ambient light behind
-       the top of each page, the corner glow of the cards, the pointer light and the glow behind the
-       hero's core. The hue is the vivid blue, a step brighter than the anchor, so a glow lifts the
-       surface it falls on instead of graying it; warm surfaces take the accent hue. The strengths
-       are kept low: each light should be noticed only when looked for. */
+    /* Active card top specular beam: a clean monochromatic accent highlight, free of complementary color mixing. */
+    --card-edge: linear-gradient(90deg, transparent 8%, var(--accentLine) 50%, transparent 92%);
+    /* Display ink: page titles start in Brand Blue at the top and anchor into the deep title tone. */
+    --display-ink: linear-gradient(180deg, var(--realBlue) 10%, var(--title-tone) 100%);
+    /* Atmospheric lighting ("Architectural Zenith"): a single centered zenith sky canopy paired with a
+       daylight top wash. Ambient orange is excluded from page backgrounds so neutrals stay crystal-pure. */
     --light-rgb: 0 101 202;
     --light-warm-rgb: var(--accent-rgb);
-    /* Ambient light: a cool glow on the right (where the hero visual sits) and a fainter warm one
-       on the left. */
-    --ambient-cool: rgb(var(--light-rgb) / 0.08);
-    --ambient-warm: rgb(var(--light-warm-rgb) / 0.045);
-    /* Corner glow of the card surfaces (--card-fill and its warm and cool variants). */
-    --card-glow: rgb(var(--light-rgb) / 0.045);
-    --card-glow-cool: rgb(var(--light-rgb) / 0.06);
-    --card-glow-warm: rgb(var(--light-warm-rgb) / 0.055);
+    --ambient-top: rgb(255 255 255 / 0.82);
+    --ambient-cool: rgb(var(--sky-rgb) / 0.14);
+    /* Corner glow of the card surfaces: transparent on standard light cards for pure white clarity. */
+    --card-glow: transparent;
+    --card-glow-cool: rgb(var(--sky-rgb) / 0.16);
+    --card-glow-warm: rgb(var(--light-warm-rgb) / 0.045);
     /* Pointer light on cards: its strength; the hue is set per card (--spot-rgb). */
-    --spot-k: 0.065;
+    --spot-k: 0.055;
     /* Glow behind the hero's core (landing.css). */
     --core-glow-k: 0.1;
-    /* Frosted glass (site header, table of contents bar): the filter that goes with --bg-glass. */
-    --glass-filter: saturate(1.2) blur(10px);
-    /* Secondary button fill and edge: a light tint and a hairline, with a 3-point hover step;
-       the shine and shadow below are what set it apart from the cards around it. */
-    --ghost-fill: rgb(var(--ink-rgb) / 0.05);
-    --ghost-fill-hover: rgb(var(--ink-rgb) / 0.08);
-    --ghost-line: rgb(var(--ink-rgb) / 0.06);
-    --ghost-line-hover: rgb(var(--ink-rgb) / 0.11);
-    /* The primary button's treatment at a quieter strength: lit from the top, deeper at the
-       bottom on hover, an inner shine and a soft neutral shadow. */
-    --fill-ghost: linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0)), var(--ghost-fill);
-    --fill-ghost-hover: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(var(--ink-rgb) / 0.02)), var(--ghost-fill-hover);
-    --sh-ghost: 0 1px 2px rgb(var(--shadow-rgb) / calc(0.03 * var(--shadow-k))), 0 3px 8px -6px rgb(var(--shadow-rgb) / calc(0.1 * var(--shadow-k)));
-    --ghost-shine: inset 0 1px 0 rgb(255 255 255 / 0.45);
-    /* Quiet ghost: the secondary button's look one step softer, for the header and footer links on
-       hover, focus and the current section. The hairline is drawn inside (no layout shift). */
-    --fill-ghost-quiet: linear-gradient(180deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0)), var(--hover);
-    /* The shine sits just under the inner hairline (a 2px inset band, its first pixel covered by
-       the hairline), where the secondary button's shine sits under its border. */
-    --ghost-shine-quiet: inset 0 2px 0 rgb(255 255 255 / 0.5);
-    --sh-ghost-quiet: inset 0 0 0 1px var(--ghost-line), var(--ghost-shine-quiet), 0 1px 2px rgb(var(--shadow-rgb) / calc(0.025 * var(--shadow-k)));
+    /* Frosted glass (site header, table of contents bar): high-clarity blur with subtle saturation lift. */
+    --glass-filter: saturate(1.4) blur(16px);
+    /* Secondary button (.btn-ghost): an elevated pure-white surface in light mode with a crisp hairline,
+       inner top shine and soft ambient shadow, rather than a flat gray tint. */
+    --ghost-fill: var(--surface);
+    --ghost-fill-hover: color-mix(in srgb, var(--surface) 60%, var(--surface-2));
+    --ghost-line: var(--border-strong);
+    --ghost-line-hover: rgb(var(--line-rgb) / 0.22);
+    --fill-ghost: linear-gradient(180deg, #ffffff, color-mix(in srgb, #ffffff 82%, var(--bg))), var(--ghost-fill);
+    --fill-ghost-hover: linear-gradient(180deg, #ffffff, var(--surface-2)), var(--ghost-fill-hover);
+    --sh-ghost: 0 1px 2px rgb(var(--shadow-rgb) / calc(0.035 * var(--shadow-k))), 0 4px 12px -4px rgb(var(--shadow-rgb) / calc(0.06 * var(--shadow-k)));
+    --ghost-shine: inset 0 1px 0 #ffffff;
+    /* Quiet ghost: softer pill treatment for header and footer navigation links on hover/current. */
+    --fill-ghost-quiet: linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.25)), var(--hover);
+    --ghost-shine-quiet: inset 0 2px 0 rgb(255 255 255 / 0.72);
+    --sh-ghost-quiet: inset 0 0 0 1px rgb(var(--line-rgb) / 0.07), var(--ghost-shine-quiet), 0 1px 2px rgb(var(--shadow-rgb) / calc(0.025 * var(--shadow-k)));
 
     /* Spacing scale: 4px grid with 2px and 6px fine steps. */
     --space-0-5: 0.125rem;
@@ -237,18 +215,18 @@
     --space-10: 2.5rem;
     --space-12: 3rem;
 
-    /* Radius, shadow and layout scales */
+    /* Radius, multi-layer shadow and layout scales */
     --r-xs: 0.375rem;
     --r-sm: 0.5rem;
     --r-md: 0.875rem;
     --r-lg: 1.25rem;
     --r-xl: 1.75rem;
     --r-full: 999px;
-    --sh-1: 0 1px 2px rgb(var(--shadow-rgb) / calc(0.03 * var(--shadow-k))), 0 1px 6px -2px rgb(var(--shadow-rgb) / calc(0.05 * var(--shadow-k)));
-    --sh-2: 0 1px 3px rgb(var(--shadow-rgb) / calc(0.03 * var(--shadow-k))), 0 8px 20px -10px rgb(var(--shadow-rgb) / calc(0.1 * var(--shadow-k)));
-    --sh-3: 0 20px 48px rgb(var(--shadow-rgb) / calc(0.12 * var(--shadow-k))), 0 6px 14px rgb(var(--shadow-rgb) / calc(0.06 * var(--shadow-k)));
-    --sh-accent: 0 1px 2px rgb(var(--accent-rgb) / 0.16), 0 4px 10px -6px rgb(var(--accent-rgb) / 0.36);
-    --sh-blue: 0 1px 2px rgb(var(--blue-rgb) / 0.16), 0 4px 10px -6px rgb(var(--blue-rgb) / 0.36);
+    --sh-1: 0 1px 2px rgb(var(--shadow-rgb) / calc(0.035 * var(--shadow-k))), 0 4px 14px -4px rgb(var(--shadow-rgb) / calc(0.05 * var(--shadow-k)));
+    --sh-2: 0 2px 5px rgb(var(--shadow-rgb) / calc(0.04 * var(--shadow-k))), 0 12px 28px -8px rgb(var(--shadow-rgb) / calc(0.11 * var(--shadow-k)));
+    --sh-3: 0 24px 52px -12px rgb(var(--shadow-rgb) / calc(0.16 * var(--shadow-k))), 0 6px 16px -4px rgb(var(--shadow-rgb) / calc(0.06 * var(--shadow-k)));
+    --sh-accent: 0 1px 2px rgb(var(--accent-rgb) / 0.18), 0 6px 16px -6px rgb(var(--accent-rgb) / 0.38);
+    --sh-blue: 0 1px 2px rgb(var(--blue-rgb) / 0.18), 0 6px 16px -6px rgb(var(--blue-rgb) / 0.38);
     --container: 1200px;
     --gutter: clamp(1rem, 3vw, 2rem);
     --section-y: clamp(3.5rem, 7vw, 6rem);
@@ -355,7 +333,7 @@ hr {
 }
 
 h1, h2, h3, h4, h5, h6 {
-    color: var(--blue);
+    color: var(--title-tone);
     line-height: var(--lh-tight);
     letter-spacing: var(--ls-grl);
     text-wrap: balance;
@@ -435,8 +413,8 @@ a {
     padding: var(--section-y) 0;
 }
 
-/* Ambient light at the top of every page (landing hero and subpage heroes): two soft glows drawn
-   behind the content and clear of the layout. The values are the --ambient-* tokens. */
+/* Atmospheric light at the top of every page (landing hero and subpage heroes): a single centered
+   zenith canopy paired with a soft daylight wash, drawn behind the content and clear of the layout. */
 main {
     position: relative;
     isolation: isolate;
@@ -451,10 +429,10 @@ main::before {
     left: 0;
     right: 0;
     z-index: -1;
-    height: calc(min(100%, 46rem) + var(--header-h) + 1px);
+    height: calc(min(100%, 42rem) + var(--header-h) + 1px);
     background:
-        radial-gradient(52rem 30rem at 82% 0%, var(--ambient-cool), transparent 70%),
-        radial-gradient(40rem 26rem at 4% 0%, var(--ambient-warm), transparent 70%);
+        radial-gradient(64rem 30rem at 50% -8%, var(--ambient-cool), transparent 72%),
+        linear-gradient(180deg, var(--ambient-top), transparent 26rem);
     pointer-events: none;
 }
 
@@ -488,6 +466,7 @@ main::before {
 
 .display {
     font-size: var(--fs-display);
+    line-height: 1.13;
     letter-spacing: var(--ls-display);
 }
 
@@ -499,8 +478,8 @@ main::before {
    where it was. */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
     .display {
-        margin: 0 -0.08em -0.12em;
-        padding: 0 0.08em 0.12em;
+        margin: 0 -0.08em -0.14em;
+        padding: 0 0.08em 0.14em;
         background: var(--display-ink);
         -webkit-background-clip: text;
         background-clip: text;
@@ -564,8 +543,8 @@ main::before {
     background: var(--fill-accent);
     border: 1px solid var(--accentDark2);
     box-shadow: var(--sh-accent), var(--shine);
-    /* Both fills are gradients, which cannot be interpolated; only the edge and shadow animate. */
-    transition: border-color var(--dur), box-shadow var(--dur), transform var(--dur-press);
+    /* Both fills are gradients, which cannot be interpolated; only the edge, shadow and lift animate. */
+    transition: border-color var(--dur), box-shadow var(--dur), transform var(--dur) var(--ease-out);
 }
 
 .cta-button:hover,
@@ -576,20 +555,35 @@ main::before {
     border-color: var(--accent-deep);
 }
 
-/* Buttons respond like a press: they shrink slightly in place. */
-.cta-button:hover, .cta-button:active,
-.btn-ghost:hover, .btn-ghost:active,
-.round-button:hover, .round-button:active,
-.pill-link:hover, .pill-link:active,
-button.tag:hover, button.tag:active,
-.site-menu-toggle:hover, .site-menu-toggle:active,
-#menu:hover, #menu:active {
+.cta-button:hover,
+.cta-button:focus-visible {
+    box-shadow: 0 3px 6px rgb(var(--accent-rgb) / 0.2), 0 10px 22px -6px rgb(var(--accent-rgb) / 0.42), var(--shine);
+}
+
+/* Tactile physics: primary, secondary and floating buttons gently lift on hover, while a real press
+   (:active) scales controls down in place. */
+.cta-button:hover, .cta-button:focus-visible,
+.btn-ghost:hover, .btn-ghost:focus-visible,
+.round-button:hover, .round-button:focus-visible {
+    transform: translateY(var(--lift-btn-y));
+}
+
+.cta-button:active,
+.btn-ghost:active,
+.round-button:active,
+.pill-link:active,
+a.tag:not(.spec-link):active,
+button.tag:active,
+.site-menu-toggle:active,
+#menu:active {
     transform: scale(var(--press-scale));
+    transition-duration: var(--dur-press);
 }
 
 .cta-button:disabled {
     cursor: default;
     opacity: 0.6;
+    transform: none;
 }
 
 .cta-blue-button {
@@ -605,13 +599,18 @@ button.tag:hover, button.tag:active,
     border-color: var(--blue-deep);
 }
 
-/* A hairline edge sets the button apart from cards of a similar tone; it firms up on hover. */
+.cta-blue-button:hover,
+.cta-blue-button:focus-visible {
+    box-shadow: 0 3px 6px rgb(var(--blue-rgb) / 0.2), 0 10px 22px -6px rgb(var(--blue-rgb) / 0.42), var(--shine);
+}
+
+/* Elevated secondary button: a crisp surface and hairline edge that firm up and lift on hover. */
 .btn-ghost {
     color: var(--ink);
     background: var(--fill-ghost);
     border: 1px solid var(--ghost-line);
     box-shadow: var(--sh-ghost), var(--ghost-shine);
-    transition: background var(--dur), border-color var(--dur), box-shadow var(--dur), transform var(--dur-press);
+    transition: background var(--dur), border-color var(--dur), box-shadow var(--dur), transform var(--dur) var(--ease-out);
 }
 
 .btn-ghost:hover,
@@ -620,6 +619,11 @@ button.tag:hover, button.tag:active,
     color: var(--ink);
     background: var(--fill-ghost-hover);
     border-color: var(--ghost-line-hover);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+    box-shadow: var(--sh-2), var(--ghost-shine);
 }
 
 /* Small buttons; pill links share the size. */
@@ -893,20 +897,21 @@ details[open] > summary.badge-marker::before,
 }
 
 /* Interactive card (.card-hover): every card that leads somewhere or toggles something (articles,
-   projects, services) shares these states. The card is active on hover and on keyboard focus of a
-   link inside it (:focus-visible, so a card clicked with the mouse does not stay lit when the page is
-   shown again). What each card does on top (its title, icon, CTA, selection) is in landing.css. */
+   projects, services) shares these states. Hover and keyboard focus gently lift the card and expand
+   its shadow; pressing (:active) gives a crisp tactile depression. */
 .card-hover {
-    transition: border-color var(--dur), box-shadow var(--dur), transform var(--dur-press);
-}
-
-.card-hover:hover, .card-hover:active, .card-hover:has(:focus-visible) {
-    transform: scale(var(--press-scale-card));
+    transition: border-color var(--dur), box-shadow var(--dur), transform var(--dur) var(--ease-out);
 }
 
 .card-hover:hover, .card-hover:has(:focus-visible) {
+    transform: translateY(var(--lift-y));
     border-color: var(--border-strong);
     box-shadow: var(--sh-2), var(--card-shine);
+}
+
+.card-hover:active {
+    transform: scale(var(--press-scale-card));
+    transition-duration: var(--dur-press);
 }
 
 .card-hover:hover::before, .card-hover:has(:focus-visible)::before {
@@ -968,8 +973,8 @@ details[open] > summary.badge-marker::before,
     --card-bg-bleed: 2.5rem;
     --card-bg-lift: 0rem;
     --card-bg-size: 10.5rem;
-    --card-bg-opacity: 0.04;
-    --card-bg-opacity-active: 0.05;
+    --card-bg-opacity: 0.028;
+    --card-bg-opacity-active: 0.042;
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -1015,7 +1020,7 @@ details[open] > summary.badge-marker::before,
     border: 1px solid var(--border-strong);
     box-shadow: var(--card-shine);
     cursor: pointer;
-    transition: opacity var(--dur), visibility var(--dur), color var(--dur), border-color var(--dur), transform var(--dur-press);
+    transition: opacity var(--dur), visibility var(--dur), color var(--dur), border-color var(--dur), box-shadow var(--dur), transform var(--dur) var(--ease-out);
 }
 
 .round-button:hover, .round-button:focus-visible,
@@ -1161,8 +1166,8 @@ details[open] > summary.badge-marker::before,
     font-weight: bold;
 }
 
-/* Hover, focus and the current section share the ink text on a quiet ghost pill (a softer
-   secondary button); hover also takes a light press. */
+/* Hover, focus and the current section share the ink text on a quiet ghost pill; active press
+   adds a crisp tactile depression. */
 .site-nav a:hover,
 .site-nav a:focus-visible,
 .site-nav a.is-current {
@@ -1171,9 +1176,10 @@ details[open] > summary.badge-marker::before,
     box-shadow: var(--sh-ghost-quiet);
 }
 
-.site-nav a:hover, .site-nav a:active,
-.footer-col a:hover, .footer-col a:active {
-    transform: scale(var(--press-scale-card));
+.site-nav a:active,
+.footer-col a:active {
+    transform: scale(var(--press-scale));
+    transition-duration: var(--dur-press);
 }
 
 /* Menu toggle: a round icon button (see .round-button); the primary button beside it keeps the
@@ -1281,6 +1287,12 @@ details[open] > summary.badge-marker::before,
 
     .site-header.open .site-nav {
         display: flex;
+        animation: nav-in 0.2s var(--ease-out) both;
+    }
+
+    @keyframes nav-in {
+        from { opacity: 0; transform: translateY(-0.375rem) scale(0.985); }
+        to { opacity: 1; transform: none; }
     }
 
     .site-cta {
@@ -1426,6 +1438,23 @@ details[open] > summary.badge-marker::before,
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .cta-button:hover, .cta-button:focus-visible, .cta-button:active,
+    .btn-ghost:hover, .btn-ghost:focus-visible, .btn-ghost:active,
+    .round-button:hover, .round-button:focus-visible, .round-button:active,
+    .pill-link:active,
+    a.tag:not(.spec-link):active, button.tag:active,
+    .site-menu-toggle:active, #menu:active,
+    .card-hover:hover, .card-hover:has(:focus-visible), .card-hover:active,
+    .site-nav a:active, .footer-col a:active {
+        transform: none;
+    }
+
+    .site-header.open .site-nav {
+        animation: none;
+    }
+}
+
 @media (prefers-color-scheme: dark) {
     :root {
         --bg: var(--realBlack);
@@ -1437,51 +1466,60 @@ details[open] > summary.badge-marker::before,
         --shadow-rgb: 0 0 0;
         --shadow-k: 5;
         --glass-rgb: var(--ink-rgb);
-        --surface: color-mix(in srgb, var(--realBlueDark) 35%, var(--realBlack));
-        --accentTint: rgb(var(--accent-rgb) / 0.15);
+        --bg-glass: rgb(var(--glass-rgb) / 0.84);
+        --surface: color-mix(in srgb, var(--realBlueDark) 38%, var(--realBlack));
+        --border: rgb(var(--line-rgb) / 0.1);
+        --border-strong: rgb(var(--line-rgb) / 0.18);
+        --accentTint: rgb(var(--accent-rgb) / 0.14);
+        --accentLine: rgb(var(--accent-rgb) / 0.55);
         --accentText: var(--themeColor0);
-        --title-tone: color-mix(in srgb, var(--blueLight3) 55%, #ffffff);
+        --title-tone: color-mix(in srgb, var(--blueLight3) 62%, #ffffff);
         --nav-icon-tone: var(--blueLight2);
         --nav-icon-active: var(--blueLight3);
         --signal: var(--blueLight0);
-        /* Secondary buttons lighten instead of darken, by the same small amounts as in light. */
-        --ghost-fill: rgb(var(--sky-rgb) / 0.07);
-        --ghost-fill-hover: rgb(var(--sky-rgb) / 0.1);
-        --ghost-line: rgb(var(--sky-rgb) / 0.045);
-        --ghost-line-hover: rgb(var(--sky-rgb) / 0.08);
-        --fill-ghost: linear-gradient(180deg, rgb(var(--sky-rgb) / 0.035), rgb(var(--sky-rgb) / 0)), var(--ghost-fill);
-        --fill-ghost-hover: linear-gradient(180deg, rgb(var(--sky-rgb) / 0.02), rgb(0 0 0 / 0.06)), var(--ghost-fill-hover);
-        --ghost-shine: inset 0 1px 0 rgb(var(--sky-rgb) / 0.05);
-        --fill-ghost-quiet: linear-gradient(180deg, rgb(var(--sky-rgb) / 0.03), rgb(var(--sky-rgb) / 0)), var(--hover);
-        --ghost-shine-quiet: inset 0 2px 0 rgb(var(--sky-rgb) / 0.06);
+        /* Secondary buttons in dark mode: crisp translucent glass surface with a subtle sky rim. */
+        --ghost-fill: rgb(var(--sky-rgb) / 0.08);
+        --ghost-fill-hover: rgb(var(--sky-rgb) / 0.13);
+        --ghost-line: rgb(var(--sky-rgb) / 0.14);
+        --ghost-line-hover: rgb(var(--sky-rgb) / 0.24);
+        --fill-ghost: linear-gradient(180deg, rgb(var(--sky-rgb) / 0.05), rgb(var(--sky-rgb) / 0)), var(--ghost-fill);
+        --fill-ghost-hover: linear-gradient(180deg, rgb(var(--sky-rgb) / 0.04), rgb(0 0 0 / 0.06)), var(--ghost-fill-hover);
+        --ghost-shine: inset 0 1px 0 rgb(var(--sky-rgb) / 0.1);
+        --fill-ghost-quiet: linear-gradient(180deg, rgb(var(--sky-rgb) / 0.045), rgb(var(--sky-rgb) / 0)), var(--hover);
+        --ghost-shine-quiet: inset 0 2px 0 rgb(var(--sky-rgb) / 0.08);
+        --sh-ghost-quiet: inset 0 0 0 1px rgb(var(--sky-rgb) / 0.09), var(--ghost-shine-quiet), 0 1px 2px rgb(var(--shadow-rgb) / calc(0.025 * var(--shadow-k)));
         --feature-bg: color-mix(in srgb, var(--blueLight2) 9%, var(--surface));
         --feature-line: rgb(var(--sky-rgb) / 0.2);
-        --feature-warm-bg: color-mix(in srgb, var(--accent) 15%, var(--surface));
-        --feature-warm-line: color-mix(in srgb, var(--accent) 26%, var(--surface));
-        --feature-warm-edge: color-mix(in srgb, var(--accent) 42%, var(--surface));
-        --card-shine: inset 0 1px 0 rgb(var(--sky-rgb) / 0.08);
-        /* Inset surfaces lighten instead of darken: the same small step as in light, taken
-           toward the sky tone, and raised states take one more step. */
-        --surface-2: color-mix(in srgb, var(--surface) 96%, var(--blueLight2));
-        --surface-raised: color-mix(in srgb, var(--surface) 92%, var(--blueLight2));
-        /* Icon tiles: a muted celeste that matches the light icon strokes, not the warm tint. */
+        --feature-warm-bg: color-mix(in srgb, var(--accent) 7.5%, var(--surface));
+        --feature-warm-line: color-mix(in srgb, var(--accent) 22%, var(--surface));
+        --feature-warm-edge: color-mix(in srgb, var(--accent) 40%, var(--surface));
+        --card-shine: inset 0 1px 0 rgb(var(--sky-rgb) / 0.1);
+        /* Inset surfaces step subtly toward the sky tone; raised states take one more step. */
+        --surface-2: color-mix(in srgb, var(--surface) 93%, var(--blueLight2));
+        --surface-raised: color-mix(in srgb, var(--surface) 87%, var(--blueLight2));
+        /* Icon tiles: a muted celeste that matches the light icon strokes. */
         --tile-fill: linear-gradient(160deg, var(--surface-2), color-mix(in srgb, var(--surface) 84%, var(--blueLight2)));
-        --tile-ring: rgb(var(--sky-rgb) / 0.14);
-        --tile-fill-warm: linear-gradient(160deg, color-mix(in srgb, var(--surface) 96%, var(--accent)), color-mix(in srgb, var(--surface) 84%, var(--accent)));
-        --tile-ring-warm: rgb(var(--accent-rgb) / 0.14);
-        --warm-inset: rgb(var(--accent-rgb) / 0.06);
-        --warm-inset-solid: color-mix(in srgb, var(--accent) 20%, var(--surface));
-        --warm-raised: color-mix(in srgb, var(--feature-warm-bg) 84%, var(--accent));
+        --tile-ring: rgb(var(--sky-rgb) / 0.16);
+        --tile-fill-warm: linear-gradient(160deg, color-mix(in srgb, var(--surface) 95%, var(--accent)), color-mix(in srgb, var(--surface) 86%, var(--accent)));
+        --tile-ring-warm: rgb(var(--accent-rgb) / 0.2);
+        --warm-inset: rgb(var(--accent-rgb) / 0.05);
+        --warm-inset-solid: color-mix(in srgb, var(--accent) 13%, var(--surface));
+        --warm-raised: color-mix(in srgb, var(--feature-warm-bg) 88%, var(--accent));
         /* Titles are lit from the top: the white of the logo settling into the sky tones. */
-        --display-ink: linear-gradient(180deg, #ffffff 14%, var(--blueLight3) 60%, var(--blueLight2) 100%);
-        /* The same light on a dark surface needs more strength to read the same. */
-        --ambient-cool: rgb(var(--light-rgb) / 0.27);
-        --ambient-warm: rgb(var(--light-warm-rgb) / 0.07);
-        --card-glow: rgb(var(--light-rgb) / 0.11);
+        --display-ink: linear-gradient(180deg, #ffffff 12%, var(--blueLight3) 62%, var(--blueLight2) 100%);
+        /* Zenith atmosphere in dark mode: deep sapphire light without warm/brown cast. */
+        --ambient-top: rgb(var(--light-rgb) / 0.05);
+        --ambient-cool: rgb(var(--light-rgb) / 0.22);
+        --card-glow: rgb(var(--light-rgb) / 0.09);
         --card-glow-cool: rgb(var(--light-rgb) / 0.14);
-        --card-glow-warm: rgb(var(--light-warm-rgb) / 0.07);
-        --spot-k: 0.13;
+        --card-glow-warm: rgb(var(--light-warm-rgb) / 0.06);
+        --spot-k: 0.12;
         --core-glow-k: 0.2;
+    }
+
+    .card-bg {
+        --card-bg-opacity: 0.036;
+        --card-bg-opacity-active: 0.05;
     }
 
     :focus-visible {

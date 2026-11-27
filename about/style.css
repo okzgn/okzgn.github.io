@@ -47,8 +47,8 @@
     content: '';
     position: absolute;
     left: calc(0.375rem - 1px);
-    top: 0.75rem;
-    bottom: -0.25rem;
+    top: 1.125rem;
+    bottom: -0.125rem;
     width: 2px;
     border-radius: 2px;
     background: var(--border-strong);
@@ -69,6 +69,7 @@
     border-radius: var(--r-full);
     border: 2px solid var(--signal);
     background: var(--surface);
+    box-shadow: 0 0 0 4px var(--blueTint);
 }
 
 .timeline-year {
@@ -150,12 +151,13 @@
     max-width: 3rem;
 }
 
-/* Palette: one swatch card per color. The swatches are fixed brand colors in both themes. */
+/* Palette: 12 architectural swatches arranged in complete rows at every breakpoint (4x3, 3x4, 2x6).
+   The swatches show fixed brand hex values across both themes. */
 .about-swatches {
     list-style: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-3);
 }
 
@@ -190,12 +192,16 @@
 
 .about-swatch.is-blue { background: var(--realBlue); }
 .about-swatch.is-blue-bright { background: var(--realBlueLight); }
-.about-swatch.is-blue-deep { background: var(--realBlueDark); }
+.about-swatch.is-celeste { background: var(--blueLight2); }
 .about-swatch.is-sky { background: var(--blueLight3); }
+.about-swatch.is-blue-deep { background: var(--realBlueDark); }
 .about-swatch.is-orange { background: var(--accent); }
 .about-swatch.is-orange-text { background: var(--accentDark2); }
+.about-swatch.is-amber { background: var(--themeColor0); }
 .about-swatch.is-ink { background: var(--realBlack); }
+.about-swatch.is-slate-inset { background: #f2f4f7; }
 .about-swatch.is-paper { background: var(--realWhite); }
+.about-swatch.is-white { background: #ffffff; }
 
 .about-hex {
     font-family: var(--monoFont), ui-monospace, monospace;
@@ -240,6 +246,12 @@
     font-family: var(--monoFont), ui-monospace, monospace;
     font-weight: normal;
     letter-spacing: 0;
+}
+
+@media screen and (max-width: 780px) {
+    .about-swatches {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
 @media screen and (max-width: 560px) {

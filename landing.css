@@ -51,6 +51,11 @@
         border-color: var(--ghost-line-hover);
     }
 
+    .site-header:not(.scrolled):not(.open) .site-cta:hover,
+    .site-header:not(.scrolled):not(.open) .site-cta:focus-visible {
+        box-shadow: var(--sh-2), var(--ghost-shine);
+    }
+
     .site-header:not(.scrolled):not(.open) .site-cta::before {
         border-left-color: var(--muted);
     }
@@ -103,11 +108,11 @@
     overflow: hidden;
     border-radius: var(--r-xl);
     border: 1px solid var(--border);
-    /* A step lighter than the page, so the card stands on the ambient light behind the hero instead
-       of cutting a page-colored hole in it. */
-    background: color-mix(in srgb, var(--surface) 45%, var(--bg));
+    /* A luminous drafting-board surface between the canvas and pure card white, so the node cards
+       and the run window float above it with crisp contrast. */
+    background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 78%, var(--bg)), color-mix(in srgb, var(--surface) 48%, var(--bg)));
     box-shadow: var(--sh-2), var(--card-shine);
-    --hero-grid: rgb(var(--line-rgb) / 0.05);
+    --hero-grid: rgb(var(--line-rgb) / 0.055);
     /* Height of the core's center in the card (the diagram's top plus half its height). */
     --hero-core-y: 27cqw;
 }
@@ -1186,7 +1191,7 @@
 .service-card .price {
     grid-area: price;
     align-self: center;
-    color: var(--muted);
+    color: var(--ink);
     font-size: var(--fs-sm);
     font-weight: bold;
     letter-spacing: var(--ls-grl);
@@ -1213,11 +1218,12 @@
     padding: var(--space-1-5) var(--space-4);
     border-radius: var(--r-full);
     border: 1px solid var(--border-strong);
+    background: var(--surface-2);
     color: var(--ink);
     font-size: var(--fs-sm);
     font-weight: bold;
     white-space: nowrap;
-    transition: color var(--dur), border-color var(--dur), box-shadow var(--dur);
+    transition: color var(--dur), background-color var(--dur), border-color var(--dur), box-shadow var(--dur);
 }
 
 .add-toggle::before {
@@ -1237,9 +1243,10 @@
     content: 'Add';
 }
 
-.service-card:hover .add-toggle,
-.service-card > a:focus-visible .add-toggle {
+.service-card:not(.selected):hover .add-toggle,
+.service-card:not(.selected) > a:focus-visible .add-toggle {
     color: var(--accentText);
+    background: var(--accentTint);
     border-color: var(--accent);
 }
 
@@ -1380,10 +1387,6 @@
     box-shadow: var(--sh-ghost-quiet);
 }
 
-.billing-opt:not(.selected):hover {
-    transform: scale(var(--press-scale-card));
-}
-
 .billing-opt.selected,
 .billing-opt.selected:hover {
     color: var(--on-accent);
@@ -1496,17 +1499,18 @@
 
 /* Fields follow the inset boxes inside cards (.inset-card): a recessed surface at rest (a soft
    inner shadow at the top and a light catch on the lower edge), a firmer edge on hover, and on focus
-   they rise to the raised card surface with the card shine, a soft shadow, the accent edge line on
-   top and a faint neutral ring; the edge itself keeps its color. The warm cart field swaps the surfaces and the edge (see #cart below). */
+   they rise cleanly to the raised card surface with a vivid focus border and soft halo ring. */
 .form-field,
 #cart .cart-client,
 .billing-switch {
     --field-rest: var(--surface-2);
-    --field-raised: var(--card-fill-raised);
+    --field-raised: var(--surface-raised);
     --field-line: var(--border-strong);
     --field-line-hover: rgb(var(--line-rgb) / 0.24);
+    --field-focus-line: var(--signal);
+    --field-focus-ring: rgb(var(--tint-rgb) / 0.14);
     --field-deco: none;
-    --field-recess: inset 0 1px 2px rgb(var(--shadow-rgb) / calc(0.05 * var(--shadow-k))), 0 1px 0 var(--field-catch);
+    --field-recess: inset 0 1px 2px rgb(var(--shadow-rgb) / calc(0.045 * var(--shadow-k))), 0 1px 0 var(--field-catch);
     --field-catch: rgb(255 255 255 / 0.85);
 }
 
@@ -1565,12 +1569,9 @@
 .form-field textarea:focus,
 #cart .cart-client input:focus {
     outline: none;
-    border-color: var(--field-line-hover);
-    background:
-        var(--field-deco),
-        var(--card-edge) top center / calc(100% - 2 * var(--r-md)) 1px no-repeat,
-        var(--field-raised);
-    box-shadow: 0 0 0 0.25rem rgb(var(--line-rgb) / 0.04), var(--sh-1), var(--card-shine);
+    border-color: var(--field-focus-line);
+    background: var(--field-deco), var(--field-raised);
+    box-shadow: 0 0 0 3px var(--field-focus-ring), var(--sh-1), var(--card-shine);
 }
 
 .form-field input:required:invalid:not(:placeholder-shown),
@@ -1857,12 +1858,14 @@
 }
 
 /* The cart field follows the landing fields (inset at rest, raised on focus) in the warm
-   panel's own tones, with a warm edge. */
+   panel's own tones, with a warm focus border and halo. */
 #cart .cart-client {
     --field-rest: var(--warm-inset);
     --field-raised: var(--warm-raised);
     --field-line: var(--feature-warm-line);
     --field-line-hover: var(--feature-warm-edge);
+    --field-focus-line: var(--accent);
+    --field-focus-ring: rgb(var(--accent-rgb) / 0.14);
 }
 
 #cart footer {

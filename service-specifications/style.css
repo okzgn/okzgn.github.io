@@ -23,6 +23,10 @@ summary {
     user-select: none;
 }
 
+details[open] > summary {
+    border-bottom: 1px solid var(--border);
+}
+
 summary::-webkit-details-marker {
     display: none;
 }
@@ -30,10 +34,17 @@ summary::-webkit-details-marker {
 .paragraphs summary h3 {
     margin: 0;
     font-size: var(--fs-lg);
+    transition: color var(--dur);
+}
+
+summary:hover h3,
+summary:focus-visible h3,
+details[open] > summary h3 {
+    color: var(--accentText);
 }
 
 details p,
 details ul,
 details dl {
-    margin-top: var(--space-3);
+    margin-top: var(--space-4);
 }

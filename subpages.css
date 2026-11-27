@@ -17,7 +17,8 @@
     align-items: center;
     gap: var(--space-2);
     margin-bottom: var(--space-5);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.01em;
     color: var(--muted);
 }
 
@@ -32,7 +33,7 @@
 }
 
 .breadcrumb span {
-    opacity: 0.5;
+    opacity: 0.4;
 }
 
 .page-hero h1 {
@@ -52,7 +53,7 @@
 
 .page-layout > .card {
     min-width: 0;
-    padding: clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(1.5rem, 4vw, 3.25rem) clamp(1.5rem, 4.5vw, 3.75rem);
 }
 
 /* Table of contents: a frosted bar under the header that expands into the heading list. */
@@ -144,9 +145,11 @@
     display: block;
     padding: var(--space-1-5) var(--space-3);
     border-left: 2px solid var(--border);
+    border-radius: 0 var(--r-xs) var(--r-xs) 0;
     color: var(--muted);
     font-size: var(--fs-sm);
     line-height: var(--lh-ui);
+    transition: color var(--dur), border-color var(--dur), background-color var(--dur);
 }
 
 .toc a.H3 { padding-left: var(--space-6); }
@@ -157,10 +160,11 @@
 .toc a:focus-visible {
     color: var(--ink);
     border-left-color: var(--border-strong);
+    background: var(--hover);
 }
 
 /* Sections already read keep a blue line, like the reading progress in the header; the current one
-   is set in the title tone with the vivid blue line. */
+   is set in the title tone with the vivid blue line and a whisper-soft horizontal tint. */
 .toc a.is-active {
     color: var(--text);
     border-left-color: var(--mark);
@@ -170,6 +174,7 @@
     color: var(--title-tone);
     font-weight: bold;
     border-left-color: var(--signal);
+    background: linear-gradient(90deg, var(--blueTint), transparent 92%);
 }
 
 @media screen and (max-width: 1099px) {
@@ -181,8 +186,8 @@
 @media screen and (min-width: 1100px) {
     .page-layout {
         display: grid;
-        grid-template-columns: 15rem minmax(0, 1fr);
-        gap: var(--space-12);
+        grid-template-columns: 15.5rem minmax(0, 1fr);
+        gap: clamp(2rem, 4vw, 3.25rem);
         align-items: start;
     }
 
@@ -229,11 +234,13 @@
     }
 }
 
-/* Reading content. */
+/* Reading content: left-aligned prose centered symmetrically inside the article card. */
 .paragraphs {
     display: flex;
     flex-flow: column;
-    max-width: 72ch;
+    width: 100%;
+    max-width: 74ch;
+    margin-inline: auto;
 }
 
 .paragraphs p {
@@ -486,6 +493,7 @@ pre code {
     padding: var(--space-4) 5.5rem var(--space-4) var(--space-5);
     border-radius: var(--r-lg);
     background: var(--surface-2);
+    box-shadow: inset 0 1px 2px rgb(var(--shadow-rgb) / calc(0.03 * var(--shadow-k)));
     font-size: var(--fs-sm);
     line-height: var(--lh-body);
     white-space: pre;
@@ -514,11 +522,15 @@ pre code {
     text-transform: uppercase;
 }
 
+/* Floating copy chip over the recessed code surface: elevated so it stands clear of the block. */
 button.copy {
     position: absolute;
     top: var(--space-3);
     right: var(--space-3);
     z-index: 1;
+    background: var(--surface-raised);
+    border-color: var(--border-strong);
+    box-shadow: var(--sh-1);
 }
 
 /* Footnotes at the end of an article (EXT, POC, GIT): one per line, quieter than the body. */
