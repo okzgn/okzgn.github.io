@@ -93,9 +93,9 @@
     .hero-visual { animation-delay: 0.22s; }
 }
 
-/* Hero visual: a system diagram (an AI core wired to agents, models, apps and infra, with requests
-   going out and results coming back along the links) above a window that traces an agent run step by
-   step. Everything is sized from the card width (container units), so the composition scales as one
+/* Hero visual: a precision silicon core wired to agents, models, apps and infra via rounded PCB
+   traces, unified through a vertical telemetry bus with the live agent.run trace window below.
+   Everything is sized from the card width (container units), so the composition scales as one
    piece. */
 .hero-visual {
     container-type: inline-size;
@@ -108,18 +108,19 @@
     overflow: hidden;
     border-radius: var(--r-xl);
     border: 1px solid var(--border);
-    /* A luminous drafting-board surface between the canvas and pure card white, so the node cards
-       and the run window float above it with crisp contrast. */
-    background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 78%, var(--bg)), color-mix(in srgb, var(--surface) 48%, var(--bg)));
+    /* Luminous porcelain drafting surface with a clean zenith sky glow behind the silicon core,
+       so the ceramic chip, node cards and run window float with crisp architectural separation. */
+    background:
+        radial-gradient(64% 44% at 50% var(--hero-core-y), rgb(var(--sky-rgb) / 0.14), transparent 72%),
+        linear-gradient(180deg, color-mix(in srgb, var(--surface) 84%, var(--bg)), color-mix(in srgb, var(--surface) 50%, var(--bg)));
     box-shadow: var(--sh-2), var(--card-shine);
-    --hero-grid: rgb(var(--line-rgb) / 0.055);
-    /* Height of the core's center in the card (the diagram's top plus half its height). */
-    --hero-core-y: 27cqw;
+    --hero-grid: rgb(var(--line-rgb) / 0.052);
+    /* Height of the core's center in the card (4.5cqw top + (104 - 20) * 0.25cqw). */
+    --hero-core-y: 25.5cqw;
 }
 
-/* Drawing board behind the diagram: a grid of fine hairlines, 16 cells across the card, set so that
-   two lines cross exactly at the core. It fades out around the core, so the window below stands on
-   the clean surface. */
+/* Drawing board behind the diagram: a precision hairline grid, 16 cells across the card, crossing
+   exactly at the core and fading softly before the execution window below. */
 .hero-visual::before {
     content: '';
     position: absolute;
@@ -128,59 +129,90 @@
     background:
         linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px) calc(50cqw - 0.5px) 0 / 6.25cqw 6.25cqw,
         linear-gradient(var(--hero-grid) 1px, transparent 1px) 0 calc(var(--hero-core-y) - 0.5px) / 6.25cqw 6.25cqw;
-    -webkit-mask-image: radial-gradient(54cqw 38cqw at 50% var(--hero-core-y), black 25%, transparent 100%);
-    mask-image: radial-gradient(54cqw 38cqw at 50% var(--hero-core-y), black 25%, transparent 100%);
+    -webkit-mask-image: radial-gradient(54cqw 38cqw at 50% var(--hero-core-y), black 26%, transparent 100%);
+    mask-image: radial-gradient(54cqw 38cqw at 50% var(--hero-core-y), black 26%, transparent 100%);
 }
 
-/* Diagram: the upper part of the card, clear of the window. It spans the card's width, so its node
-   cards line up with the window's edges, and the card keeps one margin all around: 7% at the top,
-   the sides and the bottom, and between the diagram and the window. */
+/* Diagram: spans the card width so the node cards align cleanly to the 7% edges of the run window
+   below, while its central vertical telemetry spine extends smoothly into the window's top edge. */
 .hero-graph {
     position: absolute;
-    top: 6%;
+    top: 4.5%;
     left: 0;
+    z-index: 1;
     width: 100%;
-    height: 42%;
+    height: 47%;
     overflow: visible;
+    /* Architectural silicon & porcelain tokens (inherited by <defs> stops inside the SVG). */
+    --hero-socket-fill: color-mix(in srgb, var(--surface-2) 86%, var(--bg));
+    --hero-socket-line: rgb(var(--line-rgb) / 0.1);
+    --hero-bracket: rgb(var(--blue-rgb) / 0.28);
+    --hero-pin: rgb(var(--blue-rgb) / 0.24);
+    --hero-pin-bus: rgb(var(--blue-rgb) / 0.52);
+    --hero-pkg-0: #ffffff;
+    --hero-pkg-1: #f5f9fe;
+    --hero-pkg-2: #e6eff9;
+    --hero-pkg-line: rgb(var(--blue-rgb) / 0.16);
+    --hero-pkg-dot: rgb(var(--blue-rgb) / 0.42);
+    --hero-die-well: rgb(0 20 45 / 0.18);
+    --hero-die-0: #0b67c4;
+    --hero-die-1: #004e9b;
+    --hero-die-2: #002d5c;
+    --hero-die-sheen: 0.26;
+    --hero-mark-0: #ffffff;
+    --hero-mark-1: #d8ecff;
+    --hero-node-0: #ffffff;
+    --hero-node-1: #fafcff;
+    --hero-node-shine: rgb(255 255 255 / 0.92);
+    --hero-tile-0: #f7fbff;
+    --hero-tile-1: #eaf3fd;
+    --hero-tile-active: #dfeeff;
+    --hero-active-line: rgb(0 101 202 / 0.52);
+    --hero-trace: rgb(var(--blue-rgb) / 0.2);
+    --chip-glow-rgb: var(--light-rgb);
+    --beam-rgb: var(--light-rgb);
 }
 
-/* Soft light behind the core: the site's one light (--light-rgb, style_commons.css). */
+/* Soft ambient light behind the core. */
 .hero-glow {
     fill: url(#hero-core-glow);
 }
 
 .hero-glow-in {
-    stop-color: rgb(var(--light-rgb));
+    stop-color: rgb(var(--chip-glow-rgb));
     stop-opacity: var(--core-glow-k);
 }
 
 .hero-glow-out {
-    stop-color: rgb(var(--light-rgb));
+    stop-color: rgb(var(--chip-glow-rgb));
     stop-opacity: 0;
 }
 
-/* Structural lines of the diagram (rings, links, node cards, ports, halo) share one hairline width,
-   kept at 1px on screen whatever the diagram's scale; the window's edge matches it. */
+/* Structural hairlines share one 1px screen stroke regardless of diagram scale, matching the
+   execution window border below. */
 .hero-ring,
-.hero-links path,
+.hero-ticks,
+.hero-brackets,
+.hero-socket,
+.hero-trace,
 .hero-node-card,
+.hero-node-tile,
+.hero-node-shine,
 .hero-port,
 .hero-halo {
     stroke-width: 1px;
     vector-effect: non-scaling-stroke;
 }
 
-/* Around the core, two rings repeat the concentric O of the logo engraved on the chip: a solid
-   hairline, and a dotted one that turns slowly. Its 72 dots are zero-length dashes with round ends,
-   spaced by the pathLength set in the markup, so the ring closes without a seam. Under them, the
-   surface tone fades out from the center: a soft disc that lifts the core off the grid. */
+/* Concentric precision field around the core: a soft lift disc over the grid, a calibrated inner
+   compass ring with cardinal ticks, and a slow-turning orbital track of 72 fine dots. */
 .hero-disc {
     fill: url(#hero-orbit-fill);
 }
 
 .hero-orbit-in {
     stop-color: var(--surface);
-    stop-opacity: 0.95;
+    stop-opacity: 0.92;
 }
 
 .hero-orbit-out {
@@ -193,141 +225,222 @@
     stroke: var(--border);
 }
 
+.hero-ticks {
+    fill: none;
+    stroke: rgb(var(--line-rgb) / 0.2);
+    stroke-linecap: round;
+}
+
 .hero-orbit {
     fill: none;
-    stroke: rgb(var(--line-rgb) / 0.3);
-    stroke-width: 1.4;
+    stroke: rgb(var(--line-rgb) / 0.26);
+    stroke-width: 1.3;
     stroke-linecap: round;
     stroke-dasharray: 0.001 3.999;
     transform-box: fill-box;
     transform-origin: center;
-    animation: hero-orbit 90s linear infinite;
+    animation: hero-orbit 120s linear infinite;
 }
 
 @keyframes hero-orbit {
     to { transform: rotate(360deg); }
 }
 
-.hero-links path,
-.hero-beams path {
+/* Signal bus traces (4 rounded-elbow subsystem channels + central vertical telemetry spine). */
+.hero-trace,
+.hero-beam-glow,
+.hero-beam-core,
+.hero-spine-glow,
+.hero-spine-core {
     fill: none;
     stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.hero-links path {
-    stroke: var(--blueLine-strong);
+.hero-trace {
+    stroke: var(--hero-trace);
+    transition: stroke 0.35s var(--ease-out);
 }
 
-/* Beams: one soft light per link. It leaves the core, eases into the node's port (which answers with
-   a ripple), rests there and comes back: a request and its result. Each beam is two strokes that
-   move together, a wide faint glow and a thin bright center inside it. The dash pattern is longer
-   than the link, so the light enters and leaves at the ends instead of wrapping around. The four
-   links run the same 7 s cycle a quarter apart, so two lights are in view at most.
-   The whole diagram keeps to the blue family: it is scenery, and moving accent marks would pull the
-   eye from the copy and its button. */
-.hero-beams path {
-    --beam-rest: 24;
-    --beam-far: -100;
-    stroke: rgb(var(--beam-rgb) / 0.2);
-    stroke-width: 4.5;
-    stroke-dasharray: 24 226;
-    stroke-dashoffset: var(--beam-rest);
-    animation: hero-beam 7s infinite;
-    animation-delay: var(--beam-delay, 0s);
+.hero-channel.is-active .hero-trace,
+.hero-spine.is-pulsing .hero-trace {
+    stroke: var(--hero-active-line);
 }
 
-.hero-beams-core path {
-    --beam-rest: 16;
-    --beam-far: -108;
+/* Photonic request/response beams synchronized with agent.run steps by main.js.
+   --beam-start / --beam-end align the 10-unit bright comet dead-center inside the 26-unit glow. */
+.hero-beam-glow,
+.hero-spine-glow {
+    --beam-start: 26;
+    --beam-end: -100;
+    stroke: rgb(var(--beam-rgb) / 0.24);
+    stroke-width: 5;
+    stroke-dasharray: 26 174;
+    stroke-dashoffset: var(--beam-start);
+    opacity: 0;
+}
+
+.hero-beam-core,
+.hero-spine-core {
+    --beam-start: 18;
+    --beam-end: -108;
     stroke: rgb(var(--beam-rgb));
     stroke-width: 1.75;
-    stroke-dasharray: 8 242;
+    stroke-dasharray: 10 190;
+    stroke-dashoffset: var(--beam-start);
+    opacity: 0;
 }
 
-/* A link, its beam and its node's port share one delay (the links and the nodes are listed in the
-   same order in the markup). */
-.hero-beams path:nth-child(2), .hero-nodes > :nth-child(2) { --beam-delay: -3.5s; }
-.hero-beams path:nth-child(3), .hero-nodes > :nth-child(3) { --beam-delay: -5.25s; }
-.hero-beams path:nth-child(4), .hero-nodes > :nth-child(4) { --beam-delay: -1.75s; }
-
-@keyframes hero-beam {
-    0% { stroke-dashoffset: var(--beam-rest); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-    30% { stroke-dashoffset: var(--beam-far); }
-    48% { stroke-dashoffset: var(--beam-far); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-    78%, 100% { stroke-dashoffset: var(--beam-rest); }
+.hero-channel.is-active .hero-beam-glow,
+.hero-channel.is-active .hero-beam-core {
+    animation: hero-beam-out 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Nodes: small cards with an icon tile and a label, lifted off the board by a soft two-layer shadow.
-   Their outer edges line up with the window below. */
+.hero-channel.is-returning .hero-beam-glow,
+.hero-channel.is-returning .hero-beam-core {
+    animation: hero-beam-back 0.46s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.hero-spine.is-pulsing .hero-spine-glow,
+.hero-spine.is-pulsing .hero-spine-core {
+    animation: hero-beam-out 0.48s var(--ease-out) forwards;
+}
+
+@keyframes hero-beam-out {
+    0% { stroke-dashoffset: var(--beam-start); opacity: 0; }
+    14% { opacity: 1; }
+    82% { opacity: 1; }
+    100% { stroke-dashoffset: var(--beam-end); opacity: 0; }
+}
+
+@keyframes hero-beam-back {
+    0% { stroke-dashoffset: var(--beam-end); opacity: 0; }
+    16% { opacity: 1; }
+    84% { opacity: 1; }
+    100% { stroke-dashoffset: var(--beam-start); opacity: 0; }
+}
+
+/* Satellite module cards: porcelain-white cards with an inner top specular catch, unified icon
+   tiles (matching .icon and .hero-run-mark), and flush telemetry sockets. */
+.hero-node-s0 { stop-color: var(--hero-node-0); }
+.hero-node-s1 { stop-color: var(--hero-node-1); }
+.hero-tile-s0 { stop-color: var(--hero-tile-0); }
+.hero-tile-s1 { stop-color: var(--hero-tile-1); }
+
 .hero-node-card {
-    fill: var(--surface);
+    fill: url(#hero-node-fill);
     stroke: var(--border-strong);
     filter:
-        drop-shadow(0 1px 1px rgb(var(--shadow-rgb) / calc(0.04 * var(--shadow-k))))
-        drop-shadow(0 4px 6px rgb(var(--shadow-rgb) / calc(0.05 * var(--shadow-k))));
+        drop-shadow(0 1px 1.5px rgb(var(--shadow-rgb) / calc(0.035 * var(--shadow-k))))
+        drop-shadow(0 5px 10px rgb(var(--shadow-rgb) / calc(0.06 * var(--shadow-k))));
+    transition: stroke 0.3s var(--ease-out), filter 0.35s var(--ease-out);
+}
+
+.hero-node.is-active .hero-node-card {
+    stroke: var(--hero-active-line);
+    filter:
+        drop-shadow(0 1px 2px rgb(var(--shadow-rgb) / calc(0.04 * var(--shadow-k))))
+        drop-shadow(0 6px 12px rgb(var(--beam-rgb) / 0.14));
+    transition-delay: 0.24s;
+}
+
+.hero-node-shine {
+    stroke: var(--hero-node-shine);
+    stroke-linecap: round;
+    pointer-events: none;
 }
 
 .hero-node-tile {
-    fill: var(--blueTint);
+    fill: url(#hero-tile-fill);
+    stroke: var(--tile-ring);
+    transition: fill 0.3s var(--ease-out), stroke 0.3s var(--ease-out);
+}
+
+.hero-node.is-active .hero-node-tile {
+    fill: var(--hero-tile-active);
+    stroke: var(--hero-active-line);
+    transition-delay: 0.24s;
 }
 
 .hero-node-icon {
     fill: none;
     stroke: var(--blue);
-    stroke-width: 2.25;
+    stroke-width: 2.15;
     stroke-linecap: round;
     stroke-linejoin: round;
+    transition: stroke 0.3s var(--ease-out);
 }
 
 .hero-node-icon .fill {
     fill: var(--blue);
     stroke: none;
+    transition: fill 0.3s var(--ease-out);
+}
+
+.hero-node.is-active .hero-node-icon {
+    stroke: var(--signal);
+    transition-delay: 0.24s;
+}
+
+.hero-node.is-active .hero-node-icon .fill {
+    fill: var(--signal);
+    transition-delay: 0.24s;
 }
 
 .hero-node text {
-    fill: var(--ink);
+    fill: var(--title-tone);
     font-family: var(--mainFont), sans-serif;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
+    letter-spacing: -0.01em;
     dominant-baseline: central;
+    transition: fill 0.3s var(--ease-out);
 }
 
-/* Ports: where a link meets its node. A small socket on the card's edge with a status light in it.
-   When the node's beam arrives, the light brightens and a ring ripples out from the socket (the
-   beam's own cycle and delay). */
+.hero-node.is-active text {
+    fill: var(--ink);
+    transition-delay: 0.24s;
+}
+
+/* Flush micro-ports on the inner edge of each satellite card. */
 .hero-port {
     fill: var(--surface);
     stroke: var(--border-strong);
+    transition: stroke 0.3s var(--ease-out);
+}
+
+.hero-node.is-active .hero-port {
+    stroke: var(--hero-active-line);
+    transition-delay: 0.24s;
 }
 
 .hero-port-dot {
     fill: var(--signal);
-    opacity: 0.5;
-    animation: hero-port-dot 7s infinite;
-    animation-delay: var(--beam-delay, 0s);
+    opacity: 0.42;
+    transition: opacity 0.28s var(--ease-out);
+}
+
+.hero-node.is-active .hero-port-dot {
+    opacity: 1;
+    transition-delay: 0.26s;
 }
 
 .hero-port-ring {
     fill: none;
-    stroke: rgb(var(--beam-rgb) / 0.5);
+    stroke: rgb(var(--beam-rgb) / 0.55);
     stroke-width: 1;
     opacity: 0;
     transform-box: fill-box;
     transform-origin: center;
-    animation: hero-port-ring 7s ease-out infinite;
-    animation-delay: var(--beam-delay, 0s);
 }
 
-@keyframes hero-port-dot {
-    0%, 24% { opacity: 0.5; }
-    30%, 48% { opacity: 1; }
-    62%, 100% { opacity: 0.5; }
+.hero-node.is-active .hero-port-ring {
+    animation: hero-port-ping 0.72s ease-out 0.32s forwards;
 }
 
-@keyframes hero-port-ring {
-    0%, 26% { transform: scale(1); opacity: 0; }
-    28% { transform: scale(1); opacity: 1; }
-    46%, 100% { transform: scale(2.6); opacity: 0; }
+@keyframes hero-port-ping {
+    0% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(2.8); opacity: 0; }
 }
 
 /* Pulse of the window's "running" status dot. */
@@ -336,171 +449,171 @@
     50% { opacity: 1; }
 }
 
-/* The core: a blue metal chip with the OKZGN mark, and a halo that breathes out from it. */
+/* Central square chip: a recessed machined socket with optical corner brackets, precision SMD
+   contact leads aligned to the bus traces, a porcelain-ceramic carrier package, and a royal
+   sapphire silicon die bearing the OKZGN concentric-O emblem. */
 .hero-halo {
     fill: none;
-    stroke: rgb(var(--chip-glow-rgb) / 0.25);
+    stroke: rgb(var(--chip-glow-rgb) / 0.22);
     transform-box: fill-box;
     transform-origin: center;
-    animation: hero-halo 3.5s ease-out infinite;
+    animation: hero-halo 4s ease-out infinite;
 }
 
 @keyframes hero-halo {
-    from { transform: scale(0.95); opacity: 1; }
-    to { transform: scale(1.6); opacity: 0; }
+    from { transform: scale(0.96); opacity: 0.9; }
+    to { transform: scale(1.56); opacity: 0; }
 }
 
-/* Pins: plated metal legs, lit from the top. */
-.hero-pins {
+.hero-brackets {
     fill: none;
-    stroke: var(--chip-pin);
-    stroke-width: 2.2;
+    stroke: var(--hero-bracket);
     stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-/* The chip reads as a metal part: an anodized blue body with a diagonal sheen band and a bevelled
-   edge (lit top, shaded bottom), a pin-1 dot, and a brushed steel lid with the mark engraved in it.
-   Every tone comes from the --chip-* tokens below (set on the SVG, so the
-   gradient stops in <defs> inherit them too). */
-.hero-graph {
-    /* Pins are the line color at a low alpha, so they read lighter on the light page and darker on
-       the dark one with no override. */
-    --chip-pin: rgb(var(--line-rgb) / 0.26);
-    /* Brush strokes on the lid: a faint shade on the light lid, a faint light on the dark one. */
-    --chip-brush: rgb(0 36 71 / 0.09);
-    /* The brand blue with a touch of steel gray: an anodized tone rather than a flat fill. The body
-       runs from a lit edge to a soft shade; the lid is the same tone a few steps lighter. Kept light
-       so the chip does not outweigh the CTAs beside it. */
-    --chip-tone: color-mix(in srgb, var(--realBlueLight) 85%, #8c949e);
-    --chip-body-0: color-mix(in srgb, var(--chip-tone) 44%, #ffffff);
-    --chip-body-1: color-mix(in srgb, var(--chip-tone) 66%, #ffffff);
-    --chip-body-2: color-mix(in srgb, var(--chip-tone) 55%, #ffffff);
-    --chip-body-3: color-mix(in srgb, var(--chip-tone) 78%, #ffffff);
-    --chip-body-4: color-mix(in srgb, var(--chip-tone) 88%, #ffffff);
-    --chip-steel-0: color-mix(in srgb, var(--chip-tone) 30%, #ffffff);
-    --chip-steel-1: color-mix(in srgb, var(--chip-tone) 41%, #ffffff);
-    --chip-steel-2: color-mix(in srgb, var(--chip-tone) 25%, #ffffff);
-    --chip-steel-3: color-mix(in srgb, var(--chip-tone) 36%, #ffffff);
-    --chip-steel-4: color-mix(in srgb, var(--chip-tone) 50%, #ffffff);
-    --chip-steel-5: color-mix(in srgb, var(--chip-tone) 39%, #ffffff);
-    --chip-mark-0: color-mix(in srgb, var(--chip-tone) 60%, #ffffff);
-    --chip-mark-1: color-mix(in srgb, var(--chip-tone) 74%, #ffffff);
-    --chip-sheen: 0.35;
-    /* The halo that breathes out from the core follows the chip's blue. */
-    --chip-glow-rgb: var(--blue-rgb);
-    /* The beams that travel along the links are the site's one light. */
-    --beam-rgb: var(--light-rgb);
+.hero-socket {
+    fill: var(--hero-socket-fill);
+    stroke: var(--hero-socket-line);
 }
 
-.hero-core-s0 { stop-color: var(--chip-body-0); }
-.hero-core-s1 { stop-color: var(--chip-body-1); }
-.hero-core-s2 { stop-color: var(--chip-body-2); }
-.hero-core-s3 { stop-color: var(--chip-body-3); }
-.hero-core-s4 { stop-color: var(--chip-body-4); }
+.hero-pins rect {
+    fill: var(--hero-pin);
+}
 
-/* The bevel is even on all sides (a light rim fading to a faint dark one), so the frame around the lid
-   reads the same thickness top and bottom. */
-.hero-bevel-top { stop-color: #ffffff; stop-opacity: 0.28; }
-.hero-bevel-mid { stop-color: #ffffff; stop-opacity: 0.12; }
-.hero-bevel-bottom { stop-color: #000000; stop-opacity: 0.12; }
+.hero-pins rect.is-bus {
+    fill: var(--hero-pin-bus);
+}
 
-.hero-lid-s0 { stop-color: var(--chip-steel-0); }
-.hero-lid-s1 { stop-color: var(--chip-steel-1); }
-.hero-lid-s2 { stop-color: var(--chip-steel-2); }
-.hero-lid-s3 { stop-color: var(--chip-steel-3); }
-.hero-lid-s4 { stop-color: var(--chip-steel-4); }
-.hero-lid-s5 { stop-color: var(--chip-steel-5); }
+.hero-pad {
+    fill: var(--surface);
+    stroke: var(--hero-pin-bus);
+    stroke-width: 1.05;
+    transition: fill 0.25s var(--ease-out), stroke 0.25s var(--ease-out);
+}
 
-.hero-sheen-in { stop-color: #ffffff; stop-opacity: var(--chip-sheen); }
+.hero-channel.is-active .hero-pad,
+.hero-channel.is-returning .hero-pad,
+.hero-spine.is-pulsing .hero-pad {
+    fill: var(--signal);
+    stroke: var(--signal);
+}
+
+.hero-pkg-s0 { stop-color: var(--hero-pkg-0); }
+.hero-pkg-s1 { stop-color: var(--hero-pkg-1); }
+.hero-pkg-s2 { stop-color: var(--hero-pkg-2); }
+
+.hero-pkg-bevel-top { stop-color: #ffffff; stop-opacity: 0.88; }
+.hero-pkg-bevel-mid { stop-color: #ffffff; stop-opacity: 0.1; }
+.hero-pkg-bevel-bot { stop-color: #002447; stop-opacity: 0.14; }
+
+.hero-die-s0 { stop-color: var(--hero-die-0); }
+.hero-die-s1 { stop-color: var(--hero-die-1); }
+.hero-die-s2 { stop-color: var(--hero-die-2); }
+
+.hero-sheen-in { stop-color: #ffffff; stop-opacity: var(--hero-die-sheen); }
 .hero-sheen-out { stop-color: #ffffff; stop-opacity: 0; }
 
-.hero-mark-top { stop-color: var(--chip-mark-0); }
-.hero-mark-bottom { stop-color: var(--chip-mark-1); }
+.hero-die-bevel-top { stop-color: #b8dbff; stop-opacity: 0.52; }
+.hero-die-bevel-mid { stop-color: #ffffff; stop-opacity: 0.06; }
+.hero-die-bevel-bot { stop-color: #000d1a; stop-opacity: 0.36; }
+
+.hero-mark-top { stop-color: var(--hero-mark-0); }
+.hero-mark-bottom { stop-color: var(--hero-mark-1); }
 
 .hero-chip {
-    fill: url(#hero-core-fill);
-    /* Neutral shadows kept close to centered: an accent shadow read as extra frame at the bottom. */
-    filter: drop-shadow(0 0 0.75px rgb(0 0 0 / 0.2)) drop-shadow(0 1px 3px rgb(0 0 0 / 0.14));
+    fill: url(#hero-pkg-fill);
+    stroke: var(--hero-pkg-line);
+    stroke-width: 0.9;
+    filter:
+        drop-shadow(0 1px 2px rgb(var(--shadow-rgb) / calc(0.06 * var(--shadow-k))))
+        drop-shadow(0 6px 14px rgb(var(--shadow-rgb) / calc(0.09 * var(--shadow-k))));
 }
 
 .hero-chip-bevel {
     fill: none;
-    stroke: url(#hero-core-bevel);
-    stroke-width: 1.5;
-}
-
-.hero-chip-dot {
-    fill: rgb(0 0 0 / 0.22);
-    stroke: rgb(255 255 255 / 0.35);
-    stroke-width: 0.5;
-}
-
-/* The core stays the focal point without pulling the eye from the copy: a bit smaller than the
-   drawing. */
-.hero-core {
-    transform-box: view-box;
-    transform-origin: 200px 110px;
-    transform: scale(0.88);
-}
-
-/* The lid sits in a shallow recess: a dark rim below it and a soft shadow on the body. */
-.hero-die {
-    fill: url(#hero-lid-fill);
-    stroke: rgb(0 0 0 / 0.14);
-    stroke-width: 0.75;
-    /* Centered, so the lid casts no thicker shadow on one side of the frame. */
-    filter: drop-shadow(0 0 1.2px rgb(0 0 0 / 0.22));
-}
-
-/* Fine horizontal brush strokes over the steel. */
-.hero-die-brush {
-    fill: url(#hero-lid-brush);
-    stroke: rgb(255 255 255 / 0.7);
-    stroke-width: 0.5;
+    stroke: url(#hero-pkg-bevel);
+    stroke-width: 1;
     pointer-events: none;
 }
 
-/* A soft specular spot near the top left corner, and a bevel on the lid's edge. */
+.hero-chip-dot {
+    fill: var(--hero-pkg-dot);
+}
+
+.hero-die-well {
+    fill: none;
+    stroke: var(--hero-die-well);
+    stroke-width: 0.9;
+}
+
+.hero-die {
+    fill: url(#hero-die-fill);
+    filter:
+        drop-shadow(0 1px 1.5px rgb(0 13 26 / 0.2))
+        drop-shadow(0 3px 8px rgb(0 78 155 / 0.24));
+    transition: filter 0.35s var(--ease-out);
+}
+
+.hero-core.is-ack .hero-die {
+    filter:
+        drop-shadow(0 1px 2px rgb(0 13 26 / 0.22))
+        drop-shadow(0 0 12px rgb(var(--beam-rgb) / 0.55));
+}
+
 .hero-die-sheen {
-    fill: url(#hero-lid-sheen);
+    fill: url(#hero-die-sheen);
     pointer-events: none;
 }
 
 .hero-die-bevel {
     fill: none;
-    stroke: url(#hero-core-bevel);
+    stroke: url(#hero-die-bevel);
     stroke-width: 1;
     pointer-events: none;
 }
 
-.hero-lid-line {
-    fill: var(--chip-brush);
-}
-
-/* Engraved in the body's own tone (a step deeper than the lid), with a light catch on its lower edge,
-   so it reads clearly without pulling focus. */
 .hero-mark {
     fill: url(#hero-mark-fill);
-    filter: drop-shadow(0 0.6px 0 rgb(255 255 255 / 0.4));
+    filter: drop-shadow(0 0.8px 1.4px rgb(0 13 26 / 0.28));
 }
 
-/* Window: an agent run, replayed by main.js. Its header carries the run mark, the name, a clock, the
-   status and, along its bottom edge, the progress line. Each step waits (gray disc), runs (pale blue disc with a
-   spreading halo) and ends (blue disc with a white check, with a pop and a ripple), from top to bottom
-   at uneven intervals; a clock and the status follow, and the run starts over after a pause. main.js marks the window .is-live; without
-   it (no JavaScript, or reduced motion) the window shows the finished run. */
+/* Window: an agent run, replayed and synchronized with the core diagram by main.js. Its top edge
+   docks cleanly with the vertical telemetry spine coming down from the central chip. */
 .hero-run {
     position: absolute;
     left: 7%;
     right: 7%;
     bottom: 7%;
+    z-index: 2;
     overflow: hidden;
     border-radius: var(--r-md);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     background: var(--card-fill);
     box-shadow: var(--sh-2), var(--card-shine);
     font-size: clamp(0.625rem, 2.7cqw, 0.875rem);
     line-height: 1.5;
+}
+
+/* Precision top-center docking highlight where the core's vertical telemetry spine enters the window. */
+.hero-run::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 2;
+    width: 3.75rem;
+    height: 1.5px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, var(--signal), transparent);
+    opacity: 0.42;
+    pointer-events: none;
+    transition: opacity 0.35s var(--ease-out), width 0.35s var(--ease-out);
+}
+
+.hero-run.is-dock-pulse::before {
+    width: 5.5rem;
+    opacity: 1;
 }
 
 .hero-run-bar {
@@ -540,7 +653,7 @@
     width: 1.15em;
     height: 1.15em;
     border-radius: 0.3em;
-    background: var(--blueTint);
+    background: var(--tile-fill);
     box-shadow: inset 0 0 0 1px var(--tile-ring);
 }
 
@@ -554,7 +667,7 @@
 
 .hero-run-bar b {
     margin-left: 0.25em;
-    color: var(--text);
+    color: var(--title-tone);
     font-weight: normal;
 }
 
@@ -565,7 +678,7 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* Status: "running" (neutral, pulsing dot) until the last step ends, then "done" (blue). */
+/* Status: "running" (live blue pulsing dot) until the last step ends, then "done" (blue pill). */
 .hero-run-bar em {
     display: grid;
     margin-left: 0.6em;
@@ -596,15 +709,18 @@
 .hero-run-live {
     color: var(--muted);
     background: var(--hover);
+    box-shadow: inset 0 0 0 1px var(--border);
 }
 
 .hero-run-live::before {
+    background: var(--signal);
     animation: hero-led 1s ease-in-out infinite;
 }
 
 .hero-run-done {
     color: var(--blue);
     background: var(--blueTint);
+    box-shadow: inset 0 0 0 1px var(--tile-ring);
     opacity: 0;
     visibility: hidden;
 }
@@ -623,7 +739,7 @@
 
 .hero-run ol {
     list-style: none;
-    padding: 0.6em 1.1em 0.7em;
+    padding: 0.55em 1.1em 0.65em;
 }
 
 .hero-run li {
@@ -631,14 +747,17 @@
     display: flex;
     align-items: center;
     gap: 0.75em;
-    padding: 0.28em 0;
+    margin: 0 -0.45em;
+    padding: 0.28em 0.45em;
+    border-radius: var(--r-xs);
     color: var(--muted);
     white-space: nowrap;
-    transition: color 0.3s;
+    transition: color 0.3s, background-color 0.3s var(--ease-out);
 }
 
 .hero-run li.is-running {
-    color: var(--text);
+    color: var(--title-tone);
+    background: rgb(var(--tint-rgb) / 0.055);
 }
 
 .hero-run li.is-done,
@@ -651,10 +770,10 @@
 .hero-run li:not(:last-child)::after {
     content: '';
     position: absolute;
-    left: calc(1.15em / 2 - 0.5px);
-    top: calc(50% + 1.15em / 2 + 0.2em);
+    left: calc(0.45em + 1.15em / 2 - 0.5px);
+    top: calc(50% + 1.15em / 2 + 0.16em);
     width: 1px;
-    height: calc(100% - 1.15em - 0.4em);
+    height: calc(100% - 1.15em - 0.32em);
     background: var(--border-strong);
     transition: background-color 0.35s var(--ease-out);
 }
@@ -668,10 +787,18 @@
     margin-left: auto;
     padding: 0 0.5em;
     border-radius: var(--r-xs);
+    border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--muted);
     font-family: var(--monoFont), ui-monospace, monospace;
     font-size: 0.85em;
+    transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+.hero-run li.is-running small {
+    background: var(--blueTint);
+    border-color: var(--tile-ring);
+    color: var(--blue);
 }
 
 /* Step marker: a disc whose check is always drawn. Waiting, it looks disabled: a light gray disc with
@@ -749,40 +876,47 @@
 }
 
 /* On a very small card the window's text keeps its 10px floor, so the window is relatively taller:
-   the diagram gives way (it shrinks, centered), and the grid and its fade follow the core up. */
+   the diagram gives way gently, and the grid and its fade follow the core up. */
 @container (max-width: 21rem) {
     .hero-graph {
-        top: 4%;
-        height: 38%;
+        top: 3.5%;
+        height: 44%;
     }
 
     .hero-run {
-        bottom: 4%;
+        bottom: 4.5%;
     }
 
-    .hero-visual::before {
-        --hero-core-y: 23cqw;
+    .hero-visual {
+        --hero-core-y: 23.15cqw;
     }
 }
 
-/* Reduced motion: no moving parts in the diagram. The window still steps through the run (main.js),
-   but each change is a plain color fade: a running step only breathes in color, with no halo, pop or
-   ripple, and the progress line jumps to its new length. */
+/* Reduced motion: no moving beams, ripples or rings in the diagram. The window and corresponding
+   subsystem nodes still step through the run (main.js) as calm color highlights only. */
 @media (prefers-reduced-motion: reduce) {
-    .hero-beams,
+    .hero-beam-glow,
+    .hero-beam-core,
+    .hero-spine-glow,
+    .hero-spine-core,
     .hero-port-ring,
     .hero-halo {
         display: none;
     }
 
     .hero-orbit,
-    .hero-port-dot,
     .hero-run li.is-done .hero-step {
         animation: none;
     }
 
-    .hero-port-dot {
-        opacity: 1;
+    .hero-node.is-active .hero-node-card,
+    .hero-node.is-active .hero-node-tile,
+    .hero-node.is-active .hero-node-icon,
+    .hero-node.is-active .hero-node-icon .fill,
+    .hero-node.is-active text,
+    .hero-node.is-active .hero-port,
+    .hero-node.is-active .hero-port-dot {
+        transition-delay: 0s;
     }
 
     .hero-run-bar::after {
@@ -1896,37 +2030,63 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    /* Dark mode has its own chip palette instead of a dimmed copy: a deep blue body, a lid one step
-       above it, a mark lit in a soft sky tone, quieter sheen, pins and glow. */
+    /* Dark mode hero visual: obsidian-sapphire drafting surface and machined midnight-sapphire
+       silicon core lit with celeste bevels and sky-blue photonic traces. */
+    .hero-visual {
+        background:
+            radial-gradient(64% 44% at 50% var(--hero-core-y), rgb(var(--light-rgb) / 0.2), transparent 72%),
+            linear-gradient(180deg, color-mix(in srgb, var(--surface) 88%, var(--bg)), color-mix(in srgb, var(--surface) 58%, var(--bg)));
+        --hero-grid: rgb(var(--line-rgb) / 0.07);
+    }
+
     .hero-graph {
-        --chip-brush: rgb(255 255 255 / 0.08);
-        --chip-tone: color-mix(in srgb, var(--realBlue) 80%, var(--realBlack));
-        --chip-body-0: color-mix(in srgb, var(--realBlueLight) 62%, var(--realBlack));
-        --chip-body-1: var(--chip-tone);
-        --chip-body-2: color-mix(in srgb, var(--realBlueLight) 55%, var(--realBlack));
-        --chip-body-3: color-mix(in srgb, var(--realBlue) 58%, var(--realBlack));
-        --chip-body-4: color-mix(in srgb, var(--realBlueDark) 75%, var(--realBlack));
-        --chip-steel-0: color-mix(in srgb, var(--realBlueLight) 52%, var(--realBlack));
-        --chip-steel-1: color-mix(in srgb, var(--realBlueLight) 42%, var(--realBlack));
-        --chip-steel-2: color-mix(in srgb, var(--realBlueLight) 56%, var(--realBlack));
-        --chip-steel-3: color-mix(in srgb, var(--realBlueLight) 48%, var(--realBlack));
-        --chip-steel-4: color-mix(in srgb, var(--realBlueLight) 36%, var(--realBlack));
-        --chip-steel-5: color-mix(in srgb, var(--realBlueLight) 44%, var(--realBlack));
-        --chip-mark-0: color-mix(in srgb, var(--blueLight2) 50%, var(--realBlueLight));
-        --chip-mark-1: color-mix(in srgb, var(--blueLight2) 30%, var(--realBlueLight));
-        --chip-sheen: 0.12;
+        --hero-socket-fill: color-mix(in srgb, var(--realBlack) 68%, var(--realBlueDark));
+        --hero-socket-line: rgb(var(--sky-rgb) / 0.14);
+        --hero-bracket: rgb(var(--sky-rgb) / 0.34);
+        --hero-pin: rgb(var(--sky-rgb) / 0.24);
+        --hero-pin-bus: rgb(var(--sky-rgb) / 0.58);
+        --hero-pkg-0: #123359;
+        --hero-pkg-1: #091f3a;
+        --hero-pkg-2: #041122;
+        --hero-pkg-line: rgb(var(--sky-rgb) / 0.26);
+        --hero-pkg-dot: rgb(var(--sky-rgb) / 0.5);
+        --hero-die-well: rgb(0 0 0 / 0.58);
+        --hero-die-0: #1b7ae0;
+        --hero-die-1: #0054aa;
+        --hero-die-2: #00244a;
+        --hero-die-sheen: 0.2;
+        --hero-mark-0: #ffffff;
+        --hero-mark-1: #b8dbff;
+        --hero-node-0: color-mix(in srgb, var(--surface) 88%, var(--blueLight2));
+        --hero-node-1: var(--surface);
+        --hero-node-shine: rgb(var(--sky-rgb) / 0.18);
+        --hero-tile-0: color-mix(in srgb, var(--surface) 84%, var(--blueLight2));
+        --hero-tile-1: color-mix(in srgb, var(--surface) 92%, var(--blueLight2));
+        --hero-tile-active: color-mix(in srgb, var(--surface) 74%, var(--blueLight2));
+        --hero-active-line: rgb(var(--sky-rgb) / 0.62);
+        --hero-trace: rgb(var(--sky-rgb) / 0.22);
         --chip-glow-rgb: var(--sky-rgb);
-        --beam-rgb: 92 173 255;
+        --beam-rgb: 110 184 255;
     }
 
-    /* The lit mark sits on the darker lid, so its edge catch is a shade below instead of a light. */
+    .hero-pkg-bevel-top { stop-color: #b8dbff; stop-opacity: 0.36; }
+    .hero-pkg-bevel-mid { stop-color: #b8dbff; stop-opacity: 0.06; }
+    .hero-pkg-bevel-bot { stop-color: #000000; stop-opacity: 0.45; }
+
+    .hero-die {
+        filter:
+            drop-shadow(0 1px 2px rgb(0 0 0 / 0.55))
+            drop-shadow(0 0 10px rgb(var(--light-rgb) / 0.32));
+    }
+
     .hero-mark {
-        filter: drop-shadow(0 0.6px 0 rgb(0 0 0 / 0.35));
+        filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.45));
     }
 
-    /* The lid's light rim is quieter too. */
-    .hero-die-brush {
-        stroke: rgb(255 255 255 / 0.22);
+    .hero-node.is-active .hero-node-card {
+        filter:
+            drop-shadow(0 1px 2px rgb(0 0 0 / 0.5))
+            drop-shadow(0 6px 14px rgb(var(--beam-rgb) / 0.24));
     }
 
     /* Fields: the light catch under the recess takes the sky tone. */

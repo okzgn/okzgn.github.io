@@ -543,18 +543,31 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
-/* Hero window: replays an agent run. The first step shows done, and the next ones light up from top to
-   bottom at uneven intervals while a clock runs; after a pause on "done", the run starts over. It also
-   runs with reduced motion: the steps only change state, and the CSS drops the halo, pop and ripple.
-   Without this script the window shows the finished run (the CSS without .is-live).
-   It runs at once (this script loads at the end of the body), so the first paint already shows the run
-   starting rather than the finished one. */
+/* Hero visual: replays an agent run and synchronizes the upper architecture diagram with each live
+   step. As a step runs, a request beam fires from the core to its subsystem node (agents, models,
+   apps or infra); when it completes, the response returns to the core and dispatches a telemetry
+   pulse down the central spine into the execution window. It also works with reduced motion: beams
+   are omitted and active nodes simply highlight cleanly. */
 (function () {
     var run = document.querySelector('.hero-run');
     if (!run) { return; }
 
+    var visual = run.closest ? run.closest('.hero-visual') : run.parentNode;
     var steps = run.querySelectorAll('li');
     var clock = run.querySelector('.hero-run-clock');
+    var core = visual ? visual.querySelector('.hero-core') : null;
+    var spine = visual ? visual.querySelector('.hero-spine') : null;
+    var channels = {};
+    var nodes = {};
+    if (visual) {
+        Array.prototype.forEach.call(visual.querySelectorAll('.hero-channel[data-node]'), function (el) {
+            channels[el.getAttribute('data-node')] = el;
+        });
+        Array.prototype.forEach.call(visual.querySelectorAll('.hero-node[data-node]'), function (el) {
+            nodes[el.getAttribute('data-node')] = el;
+        });
+    }
+
     var timers = [];
     var clockTimer = null;
     var startedAt = 0;
@@ -569,6 +582,58 @@ document.addEventListener('DOMContentLoaded', function () {
         clearInterval(clockTimer);
     }
 
+    function resetGraph() {
+        Object.keys(channels).forEach(function (k) {
+            channels[k].classList.remove('is-active', 'is-returning');
+        });
+        Object.keys(nodes).forEach(function (k) {
+            nodes[k].classList.remove('is-active');
+        });
+        if (core) { core.classList.remove('is-ack'); }
+        if (spine) { spine.classList.remove('is-pulsing'); }
+        run.classList.remove('is-dock-pulse');
+    }
+
+    function pulse(el, cls, ms) {
+        if (!el) { return; }
+        el.classList.remove(cls);
+        el.getBoundingClientRect();
+        el.classList.add(cls);
+        later(function () { el.classList.remove(cls); }, ms);
+    }
+
+    function activateNode(name) {
+        var ch = channels[name];
+        var nd = nodes[name];
+        if (ch) {
+            ch.classList.remove('is-active', 'is-returning');
+            ch.getBoundingClientRect();
+            ch.classList.add('is-active');
+        }
+        if (nd) {
+            nd.classList.remove('is-active');
+            nd.getBoundingClientRect();
+            nd.classList.add('is-active');
+        }
+    }
+
+    function completeNode(name) {
+        var ch = channels[name];
+        var nd = nodes[name];
+        if (nd) { nd.classList.remove('is-active'); }
+        if (ch) {
+            ch.classList.remove('is-active', 'is-returning');
+            ch.getBoundingClientRect();
+            ch.classList.add('is-returning');
+            later(function () { ch.classList.remove('is-returning'); }, 520);
+        }
+        later(function () {
+            pulse(core, 'is-ack', 450);
+            pulse(spine, 'is-pulsing', 520);
+            pulse(run, 'is-dock-pulse', 560);
+        }, 220);
+    }
+
     function tick() {
         if (clock) { clock.textContent = ((Date.now() - startedAt) / 1000).toFixed(1) + 's'; }
     }
@@ -580,6 +645,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function start() {
         stop();
+        resetGraph();
         run.classList.remove('is-complete');
         Array.prototype.forEach.call(steps, function (step) {
             step.classList.remove('is-running', 'is-done');
@@ -589,22 +655,28 @@ document.addEventListener('DOMContentLoaded', function () {
         tick();
         clockTimer = setInterval(tick, 100);
 
-        // The first step is already done; each next one runs for 1.1 to 1.8 s, so the checks light up
-        // one by one at an uneven pace.
+        // The first step is already done; each next one runs for 1.1 to 1.8 s, so the checks and
+        // subsystem channels light up one by one at an uneven pace.
         var at = 0;
         Array.prototype.forEach.call(steps, function (step, i) {
+            var nodeName = step.getAttribute('data-node');
             if (i === 0) {
                 step.classList.add('is-done');
                 progress(1);
-                at = 500;
+                if (nodeName) { completeNode(nodeName); }
+                at = 550;
                 return;
             }
-            later(function () { step.classList.add('is-running'); }, at);
+            later(function () {
+                step.classList.add('is-running');
+                if (nodeName) { activateNode(nodeName); }
+            }, at);
             at += 1100 + Math.round(Math.random() * 700);
             later(function () {
                 step.classList.remove('is-running');
                 step.classList.add('is-done');
                 progress(i + 1);
+                if (nodeName) { completeNode(nodeName); }
             }, at);
         });
 
