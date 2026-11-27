@@ -145,7 +145,6 @@
     overflow: visible;
     /* Architectural silicon & porcelain tokens (inherited by <defs> stops inside the SVG). */
     --hero-socket-fill: color-mix(in srgb, var(--surface-2) 86%, var(--bg));
-    --hero-socket-line: rgb(var(--line-rgb) / 0.1);
     --hero-bracket: rgb(var(--blue-rgb) / 0.28);
     --hero-pin: rgb(var(--blue-rgb) / 0.24);
     --hero-pin-bus: rgb(var(--blue-rgb) / 0.52);
@@ -190,10 +189,7 @@
 
 /* Structural hairlines share one 1px screen stroke regardless of diagram scale, matching the
    execution window border below. */
-.hero-ring,
-.hero-ticks,
 .hero-brackets,
-.hero-socket,
 .hero-trace,
 .hero-node-card,
 .hero-node-tile,
@@ -204,8 +200,8 @@
     vector-effect: non-scaling-stroke;
 }
 
-/* Concentric precision field around the core: a soft lift disc over the grid, a calibrated inner
-   compass ring with cardinal ticks, and a slow-turning orbital track of 72 fine dots. */
+/* Precision field around the core: a soft lift disc over the grid and a slow-turning orbital
+   track of 72 fine dots. */
 .hero-disc {
     fill: url(#hero-orbit-fill);
 }
@@ -218,17 +214,6 @@
 .hero-orbit-out {
     stop-color: var(--surface);
     stop-opacity: 0;
-}
-
-.hero-ring {
-    fill: none;
-    stroke: var(--border);
-}
-
-.hero-ticks {
-    fill: none;
-    stroke: rgb(var(--line-rgb) / 0.2);
-    stroke-linecap: round;
 }
 
 .hero-orbit {
@@ -472,9 +457,10 @@
     stroke-linejoin: round;
 }
 
+/* The socket reads as a recess through its fill and pin row alone: no outline, so it does not add
+   another gray frame around the package. */
 .hero-socket {
     fill: var(--hero-socket-fill);
-    stroke: var(--hero-socket-line);
 }
 
 .hero-pins rect {
@@ -1500,6 +1486,8 @@
 }
 
 .billing-opt {
+    position: relative;
+    isolation: isolate;
     padding: var(--space-2) var(--space-5);
     border-radius: var(--r-full);
     color: var(--muted);
@@ -1507,6 +1495,26 @@
     font-weight: bold;
     user-select: none;
     transition: color var(--dur), background var(--dur), box-shadow var(--dur), transform var(--dur-press);
+}
+
+/* The same fading ghost pill as the header and footer links: the gradient and its edges leave as
+   one layer, with no gray underlay left behind on the way out. Selected options keep their fill. */
+.billing-opt::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--fill-ghost-quiet);
+    box-shadow: var(--sh-ghost-quiet);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+.billing-opt:not(.selected):hover::after,
+.billing-opt:not(.selected):focus-visible::after {
+    opacity: 1;
 }
 
 .billing-opt:active,
@@ -1517,8 +1525,6 @@
 .billing-opt:hover,
 .billing-opt:focus-visible {
     color: var(--ink);
-    background: var(--fill-ghost-quiet);
-    box-shadow: var(--sh-ghost-quiet);
 }
 
 .billing-opt.selected,
@@ -2041,7 +2047,6 @@
 
     .hero-graph {
         --hero-socket-fill: color-mix(in srgb, var(--realBlack) 68%, var(--realBlueDark));
-        --hero-socket-line: rgb(var(--sky-rgb) / 0.14);
         --hero-bracket: rgb(var(--sky-rgb) / 0.34);
         --hero-pin: rgb(var(--sky-rgb) / 0.24);
         --hero-pin-bus: rgb(var(--sky-rgb) / 0.58);

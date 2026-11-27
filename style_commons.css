@@ -1159,11 +1159,36 @@ details[open] > summary.badge-marker::before,
 }
 
 .site-nav a {
+    position: relative;
+    isolation: isolate;
     padding: var(--space-2) var(--space-4);
     border-radius: var(--r-full);
     color: var(--text);
     font-size: var(--fs-sm);
     font-weight: bold;
+}
+
+/* The ghost pill sits on its own layer and fades as one piece. Its fill is a gradient, which cannot
+   be interpolated; painting it directly over the link's background-color made the gradient vanish
+   at once on leave while the gray underlay faded, flashing dark for a moment. Hover, focus and the
+   current section share the pill, and the ink text sits above it. */
+.site-nav a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--fill-ghost-quiet);
+    box-shadow: var(--sh-ghost-quiet);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after,
+.site-nav a.is-current::after {
+    opacity: 1;
 }
 
 /* Hover, focus and the current section share the ink text on a quiet ghost pill; active press
@@ -1172,8 +1197,6 @@ details[open] > summary.badge-marker::before,
 .site-nav a:focus-visible,
 .site-nav a.is-current {
     color: var(--ink);
-    background: var(--fill-ghost-quiet);
-    box-shadow: var(--sh-ghost-quiet);
 }
 
 .site-nav a:active,
@@ -1371,6 +1394,8 @@ details[open] > summary.badge-marker::before,
 }
 
 .footer-col a {
+    position: relative;
+    isolation: isolate;
     display: inline-block;
     margin-left: calc(var(--space-3) * -1);
     padding: var(--space-1) var(--space-3);
@@ -1379,11 +1404,28 @@ details[open] > summary.badge-marker::before,
     white-space: nowrap;
 }
 
+/* Same fading pill layer as the header links, so the gradient and its edges leave together. */
+.footer-col a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--fill-ghost-quiet);
+    box-shadow: var(--sh-ghost-quiet);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+.footer-col a:hover::after,
+.footer-col a:focus-visible::after {
+    opacity: 1;
+}
+
 .footer-col a:hover,
 .footer-col a:focus-visible {
     color: var(--ink);
-    background: var(--fill-ghost-quiet);
-    box-shadow: var(--sh-ghost-quiet);
 }
 
 /* Connect links: an icon before the label, picked by the link target, so the footer markup in every
