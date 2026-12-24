@@ -28,12 +28,8 @@ function attempt() {
     console.log(BASE + ': ' + (problems.length ? problems.length + ' problems.' : 'the same files and headers as this folder, and nothing private in sight.'));
     if (problems.length) { process.exitCode = 1; }
   }, function (error) {
-    if (error.challenge) {
-      // Not a fault of the site: Cloudflare may ask computers of a data center to prove that they are not robots.
-      console.log((process.env.GITHUB_ACTIONS ? '::warning::' : '') + 'Nothing could be checked, because Cloudflare asks this computer to prove that it is not a robot. Run "npm run check:live" on another one.');
-      return;
-    }
-    if (Date.now() < DEADLINE) { tryAgain(error.message + '.'); return; }
+    // Waiting does not help when Cloudflare takes this computer for a robot, as it does with those of GitHub.
+    if (!error.challenge && Date.now() < DEADLINE) { tryAgain(error.message + '.'); return; }
     console.error('Nothing could be checked. ' + error.message + (error.cause ? ' (' + error.cause.message + ')' : ''));
     process.exitCode = 1;
   });
@@ -90,7 +86,7 @@ function sameContent(file, body) {
 function get(address) {
   return fetch(BASE + address, { redirect: 'manual', headers: { 'User-Agent': 'check-live' }, signal: AbortSignal.timeout(30000) }).then(function (response) {
     if (response.headers.get('cf-mitigated') === 'challenge') {
-      var error = new Error('challenge');
+      var error = new Error('Cloudflare asks this computer to prove that it is not a robot: try on another one.');
       error.challenge = true;
       throw error;
     }

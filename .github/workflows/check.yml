@@ -1,6 +1,8 @@
 # Checks every change on GitHub's computers. Cloudflare already runs the first of these checks before it
 # publishes (see "build" in wrangler.jsonc); the rest take longer, so they do not hold back a deployment:
 # if one fails, GitHub sends an email.
+# They cannot look at okzgn.com itself, because Cloudflare takes GitHub's computers for robots: after a push,
+# "node tools/check-live.js --wait" does it from your own computer.
 name: Check
 
 on:
@@ -52,16 +54,3 @@ jobs:
         run: npx --yes pa11y-ci@5.0.0 --config tools/pa11y.js
         env:
           THEME: dark
-
-  live:
-    name: okzgn.com serves this version
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Same files, same headers and nothing private in sight
-        run: node tools/check-live.js --wait
