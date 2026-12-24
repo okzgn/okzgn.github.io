@@ -59,15 +59,13 @@ function initProjects() {
   });
 }
 
-// Returns the cached result while it is fresh. This page is the only user of localStorage on the site
-// (see the privacy statement), so any other entry is a leftover of an older version of this cache
-// and is removed; an expired entry is removed too.
+// Returns the cached result while it is fresh; an expired one is removed. So is what older versions of
+// this cache left behind, known by its names: any other entry of localStorage belongs to someone else.
 function readProjectsCache() {
   try {
-    for (var i = localStorage.length - 1; i >= 0; i--) {
-      var key = localStorage.key(i);
-      if (key !== PROJECTS_CACHE_KEY) { localStorage.removeItem(key); }
-    }
+    Object.keys(localStorage).forEach(function (key) {
+      if (key !== PROJECTS_CACHE_KEY && /^(okzgn-projects-|all-oss-projects)/.test(key)) { localStorage.removeItem(key); }
+    });
 
     var cache = JSON.parse(localStorage.getItem(PROJECTS_CACHE_KEY) || 'null');
     if (cache && cache.expires > Date.now()) { return cache; }
@@ -121,6 +119,12 @@ function visibleTopics(repo) {
   return (repo.topics || []).filter(function (topic) { return topic !== (repo.language || '').toLowerCase(); }).reverse();
 }
 
+// The site is in English, but some descriptions on GitHub are in Spanish. They are marked as such, so
+// that screen readers pronounce them well. Three words that only Spanish uses are enough to tell.
+function isSpanish(text) {
+  return (text.toLowerCase().match(/\b(de|del|el|la|los|una|en|con|para|por|y)\b/g) || []).length > 2;
+}
+
 function projectsHtml(repos) {
   function escape(text) {
     return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -129,7 +133,7 @@ function projectsHtml(repos) {
   function card(repo) {
     return '<li class="inset-card">'
       + '<h3 id="' + escape(repo.name) + '" class="title"><a class="link pill-link" href="' + escape(repo.html_url) + '" target="_blank" rel="noopener noreferrer"><span>' + escape(repo.name) + '</span></a></h3>'
-      + (repo.description ? '<span tabindex="0" role="button" aria-expanded="false" class="description badge-marker collapsed">' + escape(repo.description.trim()) + '</span>' : '')
+      + (repo.description ? '<span' + (isSpanish(repo.description) ? ' lang="es"' : '') + ' tabindex="0" role="button" aria-expanded="false" class="description badge-marker collapsed">' + escape(repo.description.trim()) + '</span>' : '')
       + '<div class="details">'
       + (repo.language ? '<code class="tag language">' + escape(repo.language) + '</code>' : '')
       + visibleTopics(repo).map(function (topic) { return '<code class="tag topic">' + escape(topic) + '</code>'; }).join('')

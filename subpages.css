@@ -175,7 +175,7 @@
     border-left-color: var(--mark);
 }
 
-.toc li:has(> a.is-active):not(:has(~ li > a.is-active)) > a {
+.toc a[aria-current] {
     color: var(--title-tone);
     font-weight: bold;
     border-left-color: var(--signal);
@@ -293,17 +293,6 @@
     margin: var(--space-5) 0 var(--space-2);
 }
 
-.paragraphs h2, .paragraphs h3, .paragraphs h4, .paragraphs h5 {
-    cursor: pointer;
-}
-
-.paragraphs h2:hover::after, .paragraphs h3:hover::after, .paragraphs h4:hover::after, .paragraphs h5:hover::after {
-    content: '#';
-    margin-left: var(--space-2);
-    color: var(--accent);
-    opacity: 0.6;
-}
-
 .paragraphs a:not(.cta-button):not(.pill-link):not(.tag) {
     color: var(--blue);
     text-decoration: underline;
@@ -315,6 +304,26 @@
 .paragraphs a:not(.cta-button):not(.pill-link):not(.tag):focus-visible {
     color: var(--accentText);
     text-decoration-color: currentColor;
+}
+
+/* The text of a heading is a link to the heading itself (main_commons.js). It looks like any heading;
+   the "#" that says what it does shows only with the pointer or the focus on it, and is not read
+   aloud. The title of a collapsible block does the same with its click. The :not() chain is the one of
+   the underline rule, so these win over it. */
+.heading-link,
+.paragraphs a.heading-link:not(.cta-button):not(.pill-link):not(.tag) {
+    color: inherit;
+    text-decoration: none;
+}
+
+.heading-link:hover::after,
+.heading-link:focus-visible::after,
+.paragraphs summary h3:hover::after {
+    content: '#';
+    content: '#' / '';
+    margin-left: var(--space-2);
+    color: var(--accent);
+    opacity: 0.6;
 }
 
 /* Same :not() chain as the underline rule so these win over it. */

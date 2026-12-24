@@ -10,6 +10,7 @@
 document.addEventListener('DOMContentLoaded', function () {
     var STORAGE_KEY = 'okzgn_cart_session';
 
+    // The parts of the cart are all together in index.html, so they are not checked one by one.
     var checkoutButton = document.getElementById('checkout');
     var cart = document.getElementById('cart');
     var cartList = document.getElementById('cart-list');
@@ -18,10 +19,10 @@ document.addEventListener('DOMContentLoaded', function () {
     var cartContact = document.getElementById('cart-contact');
     var cartStatus = document.getElementById('cart-status');
     var clientInput = document.getElementById('cart-client-name');
+    var clientError = document.getElementById('cart-client-error');
     var WHATSAPP_URL = 'https://wa.me/593979522180';
     var currentOrderId = null;
     var lastOrderLines = [];
-    var services = document.querySelectorAll('.services');
 
     var billingSwitch = document.querySelector('.billing-switch');
     var billingOpts = document.querySelectorAll('.billing-opt');
@@ -30,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var billingMode = 'ondemand';
     var BILLING_LABELS = { ondemand: 'On Demand', retainer: 'Retainer', subscription: 'Subscription' };
 
-    Array.prototype.forEach.call(services ? document.querySelectorAll('.services .list li') : [], function (li) {
+    Array.prototype.forEach.call(document.querySelectorAll('.services .list li'), function (li) {
         var price = li.querySelector('.price');
         if (!price) { return; }
         var base = price.textContent;
@@ -80,8 +81,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function applyBilling(btn, mode) {
         billingMode = mode;
-        var _services = btn.closest('.services');
-        if (services) { _services.classList.toggle('billing-retainer', mode === 'retainer'); }
+        btn.closest('.services').classList.toggle('billing-retainer', mode === 'retainer');
         Array.prototype.forEach.call(billingCopies, function (p) {
             p.hidden = p.getAttribute('data-billing-copy') !== mode;
         });
@@ -113,27 +113,24 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function pad2(v) { return (v < 10 ? '0' : '') + v; }
 
-    function newOrderId() {
+    // The visitor's date, as 2026-12-24: the order number and the order message both show it.
+    function localDate() {
         var d = new Date();
-        return 'ORD-' + String(d.getFullYear()).slice(2) + pad2(d.getMonth() + 1) + pad2(d.getDate())
-            + '-' + Date.now().toString(36).toUpperCase().slice(-5);
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+
+    // The date and five random characters, without the ones that look alike (0 and O; 1, I and L).
+    function newOrderId() {
+        var CHARS = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+        var random = Array.prototype.map.call(window.crypto.getRandomValues(new Uint8Array(5)), function (n) {
+            return CHARS[n % CHARS.length];
+        });
+        return 'ORD-' + localDate().slice(2).replace(/-/g, '') + '-' + random.join('');
     }
 
     function selectedItems() {
-        return Array.prototype.slice.call(
-            services ? document.querySelectorAll('.services .list li.selected') : []
-        );
+        return Array.prototype.slice.call(document.querySelectorAll('.services .list li.selected'));
     }
-
-    // The back to top button (main_commons.js) appears past the same offset; lift the cart above it.
-    function updateUp() {
-        var up = window.scrollY > 480;
-        checkoutButton.classList.toggle('up', up);
-        cart.classList.toggle('up', up);
-    }
-
-    window.addEventListener('scroll', updateUp, { passive: true });
-    updateUp();
 
     function isCartOpen() {
         return cart.classList.contains('open');
@@ -145,9 +142,12 @@ document.addEventListener('DOMContentLoaded', function () {
         cart.setAttribute('aria-hidden', 'false');
         checkoutButton.classList.add('open');
         checkoutButton.setAttribute('aria-expanded', 'true');
+        cart.focus({ preventScroll: true });
     }
 
     function closeCart() {
+        // The panel is about to be hidden: the focus goes back to the button that opened it.
+        if (cart.contains(document.activeElement)) { checkoutButton.focus({ preventScroll: true }); }
         cart.classList.remove('open');
         cart.setAttribute('aria-hidden', 'true');
         checkoutButton.classList.remove('open');
@@ -160,10 +160,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Tells screen readers what changed in the cart (hidden text in index.html).
     function announce(li, change) {
-        var name = li.querySelector('b');
-        if (cartStatus) {
-            cartStatus.textContent = (name ? name.textContent : 'Service') + ' ' + change + '. Cart: ' + countText(selectedItems().length) + '.';
-        }
+        cartStatus.textContent = li.querySelector('b').textContent + ' ' + change + '. Cart: ' + countText(selectedItems().length) + '.';
     }
 
     function syncCount() {
@@ -177,28 +174,29 @@ document.addEventListener('DOMContentLoaded', function () {
         checkoutButton.setAttribute('data-count', count);
         checkoutButton.setAttribute('aria-label', 'Cart, ' + countText(count));
         checkoutButton.classList.toggle('show', count > 0);
-        if (cartTotal) {
-            cartTotal.textContent = countText(count);
-        }
-        if (cartOrder) {
-            cartOrder.textContent = currentOrderId || '';
-        }
+        cartTotal.textContent = countText(count);
+        cartOrder.textContent = currentOrderId || '';
         if (count === 0 && isCartOpen()) {
             closeCart();
         }
         saveCartState();
     }
 
+    function select(li, mode) {
+        li.classList.add('selected');
+        li.setAttribute('data-billing', mode);
+        li.querySelector('button').setAttribute('aria-pressed', 'true');
+        syncBillingVisuals();
+    }
+
     function deselect(li) {
         li.classList.remove('selected', 'mode-stale');
         li.removeAttribute('data-billing');
-        var link = li.querySelector('a');
-        if (link) { link.setAttribute('aria-pressed', 'false'); }
+        li.querySelector('button').setAttribute('aria-pressed', 'false');
         syncBillingVisuals();
     }
 
     function renderCart() {
-        if (!cartList) { return; }
         cartList.textContent = '';
         var orderLines = [];
         selectedItems().forEach(function (li) {
@@ -252,11 +250,17 @@ document.addEventListener('DOMContentLoaded', function () {
             remove.className = 'cart-remove';
             remove.setAttribute('aria-label', 'Remove ' + b.textContent);
             remove.innerHTML = TRASH_SVG;
-            remove.addEventListener('click', function () {
+            remove.addEventListener('click', function (event) {
+                var index = Array.prototype.indexOf.call(cartList.children, row);
                 deselect(li);
                 syncCount();
                 renderCart();
                 announce(li, 'removed');
+                // This button is gone: the focus goes to the one of the next service or, when the cart is
+                // empty and closed, to the card of the service just removed. The page follows it only
+                // for the keyboard (a click without mouse has detail 0).
+                var next = cartList.children[Math.min(index, cartList.children.length - 1)] || li;
+                next.querySelector('button').focus({ preventScroll: event.detail > 0 });
             });
             row.appendChild(remove);
 
@@ -270,10 +274,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function updateCheckoutLink() {
-        if (!cartContact) { return; }
-        var client = clientInput ? clientInput.value.trim() : '';
+        var client = clientInput.value.trim();
         var message = 'OKZGN - Service Order\n\n'
-            + 'Date: ' + new Date().toISOString().slice(0, 10) + '\n'
+            + 'Date: ' + localDate() + '\n'
             + 'Order: ' + (currentOrderId || 'N/A') + '\n'
             + 'Client: ' + (client || 'Not provided') + '\n'
             + 'Status: Pending confirmation\n\n'
@@ -284,12 +287,25 @@ document.addEventListener('DOMContentLoaded', function () {
         cartContact.href = WHATSAPP_URL + '?text=' + encodeURIComponent(message);
     }
 
-    if (clientInput) {
-        clientInput.addEventListener('input', function () {
-            updateCheckoutLink();
-            saveCartState();
-        });
+    // Says next to the field what is wrong with the client name; an empty text takes the error away.
+    function setClientError(text) {
+        clientError.textContent = text;
+        if (text) { clientInput.setAttribute('aria-invalid', 'true'); }
+        else { clientInput.removeAttribute('aria-invalid'); }
     }
+
+    function checkClientName() {
+        var length = clientInput.value.trim().length;
+        var valid = length >= 2 && length <= 48;
+        setClientError(valid ? '' : 'Enter the client name (at least 2 characters).');
+        return valid;
+    }
+
+    clientInput.addEventListener('input', function () {
+        if (clientError.textContent) { checkClientName(); }
+        updateCheckoutLink();
+        saveCartState();
+    });
 
     var revealParagraphs = document.querySelectorAll('.services .category > p');
     var HINT_GAP = 650;
@@ -358,58 +374,32 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    if (services) {
-      services.forEach(function(_services) {
-        _services.addEventListener('click', function (event) {
-            if (event.target.closest('.spec-link')) { return; }
-            var link = event.target.closest('.services .list li > a:not(.spec-link)');
-            if (!link) { return; }
+    // A click on a service card adds it to the cart or takes it out.
+    document.addEventListener('click', function (event) {
+        var toggle = event.target.closest('.service-card > button');
+        if (!toggle) { return; }
 
-            event.preventDefault();
-            var li = link.parentElement;
-            var selected = li.classList.toggle('selected');
-            if (selected) {
-                li.classList.remove('mode-stale');
-                li.dataset.billing = li.closest('section.ondemand') ? billingMode : 'subscription';
-            } else {
-                li.classList.remove('mode-stale');
-                li.removeAttribute('data-billing');
-            }
-            syncBillingVisuals();
-            link.setAttribute('aria-pressed', selected ? 'true' : 'false');
-            syncCount();
-            if (isCartOpen()) { renderCart(); }
-            announce(li, selected ? 'added' : 'removed');
-        });
-      });
-    }
+        var li = toggle.parentElement;
+        var adding = !li.classList.contains('selected');
+        if (adding) { select(li, li.closest('section.ondemand') ? billingMode : 'subscription'); }
+        else { deselect(li); }
+        syncCount();
+        if (isCartOpen()) { renderCart(); }
+        announce(li, adding ? 'added' : 'removed');
+    });
 
     checkoutButton.addEventListener('click', function () {
         if (isCartOpen()) { closeCart(); } else { openCart(); }
     });
 
-    if (cart) {
-        cart.addEventListener('click', function (event) {
-            var cta = event.target.closest('a');
-            if (!cta) { return; }
-            var name = clientInput ? clientInput.value.trim() : '';
-            if (cta === cartContact && (name.length < 2 || name.length > 48)) {
-                event.preventDefault();
-                if (clientInput) { clientInput.focus(); }
-                return;
-            }
-            closeCart();
-        });
-    }
+    cartContact.addEventListener('click', function (event) {
+        if (checkClientName()) { closeCart(); return; }
+        event.preventDefault();
+        clientInput.focus();
+    });
 
     document.addEventListener('keydown', function (event) {
-        if (event.target.closest && event.target.closest('.spec-link')) { return; }
-        var link = event.target.closest('.services .list li > a:not(.spec-link)');
-        if (link && (event.key === 'Enter' || event.key === ' ')) {
-          event.preventDefault();
-          link.click();
-        }
-        else if (event.key === 'Escape' && isCartOpen()) { closeCart(); }
+        if (event.key === 'Escape' && isCartOpen()) { closeCart(); }
     });
 
     var contactForm = document.getElementById('contact-form');
@@ -473,9 +463,13 @@ document.addEventListener('DOMContentLoaded', function () {
         modelSelect.addEventListener('change', function () { modelTouched = true; });
     }
 
-    if (contactForm && contactSubmit) {
+    if (contactForm && contactSubmit && window.fetch) {
+        // In the HTML the button is disabled, next to a text that points to WhatsApp and email: that is
+        // what a visitor sees when this script does not run.
+        contactSubmit.disabled = false;
+        setFormStatus('', '');
+
         contactForm.addEventListener('submit', function (event) {
-            if (!window.fetch) { return; }
             event.preventDefault();
             if (!contactForm.checkValidity()) { contactForm.reportValidity(); return; }
             var data = new FormData(contactForm);
@@ -511,7 +505,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
                 // The client name is in the cart, outside the form; syncCount() would store it again.
-                if (clientInput) { clientInput.value = ''; }
+                clientInput.value = '';
+                setClientError('');
                 Array.prototype.forEach.call(selectedItems(), deselect);
                 syncCount();
 
@@ -537,7 +532,7 @@ document.addEventListener('DOMContentLoaded', function () {
             };
         });
 
-        var clientName = clientInput ? clientInput.value.trim() : '';
+        var clientName = clientInput.value.trim();
 
         if (items.length === 0 && !clientName) {
             sessionStorage.removeItem(STORAGE_KEY);
@@ -555,48 +550,39 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
+    // Whether a stored cart is what saveCartState() writes.
+    function isCartState(state) {
+        return !!state
+            && (state.orderId === null || /^ORD-\d{6}-[0-9A-Z]{5}$/.test(state.orderId))
+            && (state.billingMode === 'ondemand' || state.billingMode === 'retainer')
+            && typeof state.clientName === 'string'
+            && Array.isArray(state.items)
+            && state.items.every(function (item) {
+                return !!item && typeof item.title === 'string' && BILLING_LABELS.hasOwnProperty(item.billing);
+            });
+    }
+
+    // Brings back the cart of this tab after a reload. A stored cart with any other content (an older
+    // format, a damaged entry) is thrown away whole, so the cart never comes back half done.
     function restoreCartState() {
-      try {
-        var raw = sessionStorage.getItem(STORAGE_KEY);
-        if (!raw) { return; }
-        var state = JSON.parse(raw);
-        if (!state) { return; }
-
-        if (state.clientName && clientInput) {
-            clientInput.value = state.clientName;
+        var state, billing = Object.create(null);
+        try { state = JSON.parse(sessionStorage.getItem(STORAGE_KEY)); } catch (e) {}
+        if (!isCartState(state)) {
+            try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            return;
         }
 
-        if (state.orderId) {
-            currentOrderId = state.orderId;
+        clientInput.value = state.clientName;
+        currentOrderId = state.orderId;
+        if (state.billingMode !== billingMode) {
+            applyBilling(document.querySelector('.billing-opt[data-billing="' + state.billingMode + '"]'), state.billingMode);
         }
 
-        if (state.billingMode && state.billingMode !== billingMode) {
-            var btn = document.querySelector('.billing-opt[data-billing="' + state.billingMode + '"]');
-            if (btn) {
-                applyBilling(btn, state.billingMode);
-            }
-        }
-
-        if (Array.isArray(state.items) && state.items.length > 0) {
-            var allLis = document.querySelectorAll('.services .list li');
-            var map = {};
-            state.items.forEach(function (it) {
-                if (it.title) { map[it.title] = it.billing; }
-            });
-
-            Array.prototype.forEach.call(allLis, function (li) {
-                var nameEl = li.querySelector('b');
-                var title = nameEl ? nameEl.textContent.trim() : '';
-                if (map[title]) {
-                    li.classList.add('selected');
-                    li.setAttribute('data-billing', map[title]);
-                    var link = li.querySelector('a');
-                    if (link) { link.setAttribute('aria-pressed', 'true'); }
-                }
-            });
-        }
-      } catch (e) {
-      }
+        state.items.forEach(function (item) { billing[item.title] = item.billing; });
+        Array.prototype.forEach.call(document.querySelectorAll('.services .list li'), function (li) {
+            var mode = billing[li.querySelector('b').textContent.trim()];
+            if (mode) { select(li, mode); }
+        });
     }
 });
 

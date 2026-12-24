@@ -1,15 +1,15 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html spellcheck="false" lang="en">
 <head>
 	<meta charset="UTF-8">
 
-	<title>Why not build frontend frameworks on raw HTML, CSS or JS? | OKZGN</title>
+	<title>Why not build frontend frameworks on raw HTML, CSS or JS?</title>
 	<link rel="icon" href="../../icon.png">
 	<link rel="apple-touch-icon" href="../../icon.png">
 	<link rel="canonical" href="https://okzgn.com/articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/">
 
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="It is possible: No endless dependencies, no dev environment setup, no build step, no Web Components required, minimal boilerplate, minimal lock-in. Raw HTML, CSS and JS have everything needed and are web standards, unlike custom syntaxes.">
+	<meta name="description" content="Raw HTML, CSS and JS have everything needed: no endless dependencies, no build step, no Web Components required, minimal boilerplate and minimal lock-in.">
 	<meta name="robots" content="index, follow, max-image-preview:large">
 	<meta name="author" content="OKZGN">
 
@@ -21,8 +21,8 @@
 
 	<meta name="format-detection" content="telephone=no">
 
-	<meta property="og:title" content="Why not build frontend frameworks on raw HTML, CSS or JS? | OKZGN">
-	<meta property="og:description" content="It is possible: No endless dependencies, no dev environment setup, no build step, no Web Components required, minimal boilerplate, minimal lock-in. Raw HTML, CSS and JS have everything needed and are web standards, unlike custom syntaxes.">
+	<meta property="og:title" content="Why not build frontend frameworks on raw HTML, CSS or JS?">
+	<meta property="og:description" content="Raw HTML, CSS and JS have everything needed: no endless dependencies, no build step, no Web Components required, minimal boilerplate and minimal lock-in.">
 	<meta property="og:image" content="https://okzgn.com/landscape.png">
 	<meta property="og:url" content="https://okzgn.com/articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/">
 	<meta property="og:site_name" content="OKZGN">
@@ -30,8 +30,8 @@
 	<meta property="og:locale" content="en_US">
 
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="Why not build frontend frameworks on raw HTML, CSS or JS? | OKZGN">
-	<meta name="twitter:description" content="It is possible: No endless dependencies, no dev environment setup, no build step, no Web Components required, minimal boilerplate, minimal lock-in. Raw HTML, CSS and JS have everything needed and are web standards, unlike custom syntaxes.">
+	<meta name="twitter:title" content="Why not build frontend frameworks on raw HTML, CSS or JS?">
+	<meta name="twitter:description" content="Raw HTML, CSS and JS have everything needed: no endless dependencies, no build step, no Web Components required, minimal boilerplate and minimal lock-in.">
 	<meta name="twitter:image" content="https://okzgn.com/landscape.png">
 
 	<link rel="preload" href="../../fonts/NotoSans-Regular-v1.woff2" as="font" type="font/woff2" crossorigin>
@@ -52,17 +52,17 @@
     "@id": "https://okzgn.com/articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/"
   },
   "headline": "Why not build frontend frameworks on raw HTML, CSS or JS?",
-  "description": "It is possible: No endless dependencies, no dev environment setup, no build step, no Web Components required, minimal boilerplate, minimal lock-in. Raw HTML, CSS and JS have everything needed and are web standards, unlike custom syntaxes.",
+  "description": "Raw HTML, CSS and JS have everything needed: no endless dependencies, no build step, no Web Components required, minimal boilerplate and minimal lock-in.",
   "image": "https://okzgn.com/landscape.png",
   "url": "https://okzgn.com/articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/",
   "datePublished": "2026-09-01T12:00:00Z",
-  "dateModified": "2026-09-01T12:00:00Z",
+  "dateModified": "2026-10-29T18:03:15Z",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
   	"name": "Elías Francisco Alvarado Soshina",
   	"url": "https://okzgn.com",
-  	"jobTitle": "Applied AI, Platform & Software Developer",
+  	"jobTitle": "Senior Software Developer",
   	"sameAs": ["https://github.com/okzgn", "https://www.npmjs.com/~elias_a_soshina"]
   },
   "publisher": {
@@ -228,11 +228,11 @@
                                         <strong>Bypass:</strong><br>
                                         <span>HTML natively provides traditional, broadly compatible mechanisms to load components, which is often sufficient for many scenarios, like <code>script</code> tag attributes <code>defer</code>, <code>async</code>, <code>type="module"</code> (deferred), as well as standard synchronous execution:</span>
                                         <div class="rounded-box">
-                                            <pre tabindex="0"><code class="language-html">&lt;script src="./main.sync.js"&gt;&lt;/script&gt;</code><button class="tag copy" aria-live="polite">Copy</button></pre>
-                                            <pre tabindex="0"><code class="language-html">&lt;script defer src="./html.complete.js"&gt;&lt;/script&gt;</code><button class="tag copy" aria-live="polite">Copy</button></pre>
-                                            <pre tabindex="0"><code class="language-html">&lt;script type="module" src="./html.complete.2.js"&gt;&lt;/script&gt;</code><button class="tag copy" aria-live="polite">Copy</button></pre>
-                                            <pre tabindex="0"><code class="language-html">&lt;script async src="./independent.load.js"&gt;&lt;/script&gt;</code><button class="tag copy" aria-live="polite">Copy</button></pre>
-                                            <pre tabindex="0"><code class="language-html">&lt;script async type="module" src="./independent.load.2.js"&gt;&lt;/script&gt;</code><button class="tag copy" aria-live="polite">Copy</button></pre>
+                                            <pre tabindex="0"><code class="language-html">&lt;script src="./main.sync.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
+                                            <pre tabindex="0"><code class="language-html">&lt;script defer src="./html.complete.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
+                                            <pre tabindex="0"><code class="language-html">&lt;script type="module" src="./html.complete.2.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
+                                            <pre tabindex="0"><code class="language-html">&lt;script async src="./independent.load.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
+                                            <pre tabindex="0"><code class="language-html">&lt;script async type="module" src="./independent.load.2.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
                                         </div>
                                         <span>When precise component synchronization is required (such as managing execution order or inter-component dependencies), patterns like "Shared Resource Resolution System with Barrier/Completion Conditions" can be implemented using ES6+:</span>
                                         <div class="rounded-box">
@@ -379,7 +379,7 @@ class Component {
           configurable: false
         });
     }
-}</code><button class="tag copy" aria-live="polite">Copy</button></pre>
+}</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
                                         </div>
                                         <span>Note that the previous minimal implementation resolves the asynchronous dependency synchronization problem, since each component typically requires logic (JS), markup (HTML), and styling (CSS), which can be loaded via <code>import()</code>, <code>fetch()</code>, or <code>XMLHttpRequest</code> inside of <code>new Component()</code> logic and then wrapped in a <code>Web Component</code> to inject the HTML and CSS via <code>&lt;template&gt;</code> and <code>&lt;style&gt;</code> with <code>Shadow DOM</code> in modern JavaScript.</span>
                                         <strong>Although this can be achieved just as well with ES6, see the additional patterns at the end of the following usage examples.</strong>
@@ -430,7 +430,7 @@ CompC.ok.then((r) =&gt; {
 })
 .catch((e) =&gt; {
     console.error('Error C:', e);
-});</code><button class="tag copy" aria-live="polite">Copy</button></pre>
+});</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
                                         </div>
                                         <span>Optionally, view the "Asynchronous Proxy-Based Synchronization" pattern used where components are declared in HTML index via <code>data-*</code> attributes, and automatically fetched on demand from self-hosted endpoints or CDNs, structured in dedicated directories (<code>name/style.css</code>, <code>name/component.html</code>, <code>name/functionality.js</code>), and automatically synchronized, orchestrated and injected by the prototype framework implemented in <a rel="noopener noreferrer" target="_blank" href="https://github.com/okzgn/componentes-prototype-2025-js"><strong>Components Prototype</strong></a><a href="#POC"><sup>POC</sup></a> (ES6+). Or explore advanced patterns with another implementation in <a href="https://estructura.okzgn.com/extensions/components/"><strong>Components</strong></a><a href="#EXT"><sup>EXT</sup></a> (RC2, ES6+).</span>
                                         <br>
@@ -511,7 +511,7 @@ function State(options = {}, path = [], cache = new WeakMap()) {
     const proxy = new Proxy(data, StateHandlers(options, path, cache));
     cache.set(data, proxy);
     return proxy;
-}</code><button class="tag copy" aria-live="polite">Copy</button></pre>
+}</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
                                         </div>
                                         <span>Combining this previous minimal implementation with <code>CustomEvent</code>, <code>EventTarget</code>, and <code>dispatchEvent()</code> in the state-change hooks natively achieves the Publisher/Subscriber pattern in modern JavaScript.</span>
                                         <h5 id="steps-to-bypass-between-points-2-and-3-efficient-centralized-or-decentralized-state-management-usage-example">Usage Example</h5>
@@ -531,7 +531,7 @@ state.name = 'John';
 
 delete state.name;
 // delete (1)["name"] undefined John
-</code><button class="tag copy" aria-live="polite">Copy</button></pre>
+</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
                                         </div>
                                         <span>Or explore other patterns like "Safe Auto-Vivification", with prototype pollution guards, array mutator tracking, and depth limits implementation in <a rel="noopener noreferrer" target="_blank" href="https://github.com/okzgn/dx-object-js"><strong>DXObject</strong></a><a href="#GIT"><sup>GIT</sup></a> (RC3, ESM, ES6+), and reactivity store patterns implemented in <a href="https://estructura.okzgn.com/extensions/reactive/"><strong>Reactive</strong></a><a href="#EXT"><sup>EXT</sup></a> (RC1, ES6+).</span>
                                     </li>
@@ -781,7 +781,7 @@ function UpdaterStart(targetNode, handlers) {
     catch (e) {
         throw new Error('UpdaterStart &gt; Observer &gt; Initialization: ' + e.message);
     }
-}</code><button class="tag copy" aria-live="polite">Copy</button></pre>
+}</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
                                         </div>
                                         <span>Note that <strong>the previous minimal implementation is mainly intended for initial DOM parsing, mapping, and binding</strong>, followed by a <code>disconnect()</code> call upon full application load. If handling tens of thousands of node-bound reactive variables, <strong>refer to these other demos to evaluate its viability: <a target="_blank" rel="noopener noreferrer" href="./test.updater.x100.html">x100</a>, <a target="_blank" rel="noopener noreferrer" href="./test.updater.x1000.html">x1000</a>, <a target="_blank" rel="noopener noreferrer" href="./test.updater.x5000.html">x5000</a>, <a target="_blank" rel="noopener noreferrer" href="./test.updater.x10000.html">x10000</a>, <a target="_blank" rel="noopener noreferrer" href="./test.updater.x50000.html">x50000</a>.</strong> <strong>Successfully tested up to x10000 without UI jank</strong> on entry-level and legacy hardware (e.g., Samsung A12 and AMD A8 APU notebooks).</span>
                                         <h5 id="steps-to-bypass-between-points-2-and-3-synchronized-granular-dom-updates-usage-example">Usage Example</h5>
@@ -932,7 +932,7 @@ function XStateBatchExecution() {
 
         XStateBatch.clear();
     });
-}</code><button class="tag copy" aria-live="polite">Copy</button></pre>
+}</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
                                         </div>
                                         <div class="rounded-box">
                                             <strong class="code-label">HTML</strong>
@@ -959,7 +959,7 @@ function XStateBatchExecution() {
     &lt;p&gt;&lt;b&gt;Another reactive value:&lt;/b&gt; ${VALUE_3}&lt;/p&gt;
   &lt;/div&gt;
 &lt;/body&gt;
-</code><button class="tag copy" aria-live="polite">Copy</button></pre>
+</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
                                         </div>
                                         <span>Or explore the "Declarative HTML-First DOM Pipelines & Lifecycle Orchestrator Pattern" implementation in <a href="https://estructura.okzgn.com/extensions/handlers/"><strong>Handlers</strong></a><a href="#EXT"><sup>EXT</sup></a> (ES6+), providing an event-delegated, middleware-enabled, clear abstraction between nodes and update logic, and classic direct handling of nodes with utilities implemented in <a href="https://estructura.okzgn.com/extensions/dom/"><strong>DOM</strong></a><a href="#EXT"><sup>EXT</sup></a> (ES5+).</span>
                                     </li>
@@ -1469,7 +1469,7 @@ function RouterStart(options = {}) {
   };
 
   return router;
-}</code><button class="tag copy" aria-live="polite">Copy</button></pre>
+}</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
                                         </div>
                                         <span>Note that <strong>the previous minimal implementation relies on regular expressions for route matching</strong>, which is well-suited for most SPAs. However, when registering over 250 routes, implementing route-matching patterns such as a <code>Radix Tree (Trie)</code> inside the <code>find()</code> function and omitting properties like <code>route.regex</code> and <code>regexSource</code> from <code>_register()</code> (or using alternative algorithms) is recommended to ensure maximum performance.</span>
                                         <h5 id="steps-to-bypass-between-points-2-and-3-routing-control-without-page-reloads-coordinated-with-the-ui-usage-example">Usage Example</h5>
@@ -1522,7 +1522,7 @@ app.add('/dashboard', (ctx) =&gt; {
 const lastSlash = (window.location.pathname.lastIndexOf('/') + 1);
 const currentPathDirname = (lastSlash ? window.location.pathname.substring(0, lastSlash) : window.location.pathname);
 
-app.listen(currentPathDirname);</code><button class="tag copy" aria-live="polite">Copy</button></pre>
+app.listen(currentPathDirname);</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
                                         </div>
                                         <div class="rounded-box">
                                             <strong class="code-label">HTML</strong>
@@ -1564,7 +1564,7 @@ app.listen(currentPathDirname);</code><button class="tag copy" aria-live="polite
   &lt;div id="last-view"&gt;
     Last view.
   &lt;/div&gt;
-&lt;/body&gt;</code><button class="tag copy" aria-live="polite">Copy</button></pre>
+&lt;/body&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
                                         </div>
                                         <span>Or view a more comprehensive implementation that includes error handling and query parameter parsing in <a href="https://estructura.okzgn.com/extensions/routing/"><strong>Routing</strong></a><a href="#EXT"><sup>EXT</sup></a> (ES6+).</span>
                                     </li>

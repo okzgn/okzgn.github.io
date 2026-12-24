@@ -1,0 +1,5 @@
+# UTF-8 without a byte order mark in every file. Git takes care of the line endings (.gitattributes).
+root = true
+
+[*]
+charset = utf-8

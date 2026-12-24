@@ -1276,7 +1276,7 @@ button.hero-run-mark:hover {
    Hover and focus come from the shared .card-hover (style_commons.css, and the title and icon
    above); only the add action and the selected state are its own. */
 
-.service-card > a[role="button"] {
+.service-card > button {
     display: grid;
     grid-template-columns: 1fr auto;
     grid-template-rows: auto 1fr auto auto;
@@ -1286,15 +1286,16 @@ button.hero-run-mark:hover {
         "rule rule"
         "price add";
     gap: var(--space-4) var(--space-3);
+    width: 100%;
     height: 100%;
     padding: var(--space-6);
-    color: inherit;
+    text-align: start;
+    letter-spacing: inherit;
     border-radius: inherit;
-    cursor: pointer;
     user-select: none;
 }
 
-.service-card > a[role="button"]::after {
+.service-card > button::after {
     content: '';
     grid-area: rule;
     height: 1px;
@@ -1390,7 +1391,7 @@ button.hero-run-mark:hover {
 
 /* On hover the plus grows a little, inviting the click (not once added: the check keeps its size). */
 .service-card:not(.selected):hover .add-toggle::before,
-.service-card:not(.selected) > a:focus-visible .add-toggle::before {
+.service-card:not(.selected) > button:focus-visible .add-toggle::before {
     transform: scale(1.1);
 }
 
@@ -1399,7 +1400,7 @@ button.hero-run-mark:hover {
 }
 
 .service-card:not(.selected):hover .add-toggle,
-.service-card:not(.selected) > a:focus-visible .add-toggle {
+.service-card:not(.selected) > button:focus-visible .add-toggle {
     color: var(--accentText);
     background: var(--accentTint);
     border-color: var(--accent);
@@ -1490,35 +1491,26 @@ button.hero-run-mark:hover {
     content: attr(data-retainer-hours) " hrs/mo included";
 }
 
-/* On Demand / Retainer segmented control. It is a taller, framed control than a heading line, so the
-   paragraph below gets more room. */
-.service-group > h2:has(.billing-switch) + p {
-    margin-top: var(--space-5);
-}
-
-/* The billing switch and its copy sit centered at every width, like the category CTAs. */
-.service-group > h2:has(.billing-switch),
+/* The text of the chosen billing mode sits centered under the switch at every width, like the category
+   CTAs. The switch is a taller, framed control than a heading line, so the text gets more room. */
 .service-group > p[data-billing-copy] {
+    margin: var(--space-5) auto 0;
     text-align: center;
 }
 
-.service-group > p[data-billing-copy] {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* The switch is a recessed track like the form fields; options hover as the quiet ghost pill of the
-   header and footer links, and the selected one is the primary button. */
+/* On Demand / Retainer segmented control: a recessed track like the form fields; options hover as the
+   quiet ghost pill of the header and footer links, and the selected one is the primary button. */
 .billing-switch {
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    width: fit-content;
+    margin-inline: auto;
     gap: var(--space-1);
     padding: var(--space-1);
     border-radius: var(--r-full);
     border: 1px solid var(--border-strong);
     background: var(--surface-2);
     box-shadow: var(--field-recess);
-    vertical-align: middle;
 }
 
 .billing-opt {
@@ -1529,6 +1521,7 @@ button.hero-run-mark:hover {
     color: var(--muted);
     font-size: var(--fs-base);
     font-weight: bold;
+    line-height: var(--lh-tight);
     user-select: none;
     transition: color var(--dur), background var(--dur), box-shadow var(--dur), transform var(--dur-press);
 }
@@ -1751,7 +1744,8 @@ button.hero-run-mark:hover {
 }
 
 .form-field input:required:invalid:not(:placeholder-shown),
-.form-field textarea:required:invalid:not(:placeholder-shown) {
+.form-field textarea:required:invalid:not(:placeholder-shown),
+#cart .cart-client input[aria-invalid="true"] {
     border-color: var(--danger);
 }
 
@@ -1829,7 +1823,8 @@ button.hero-run-mark:hover {
     visibility: hidden;
 }
 
-#checkout.up {
+/* The back to top button comes in below: the cart button and its panel make room for it. */
+#up.show ~ #checkout {
     bottom: 5.25rem;
 }
 
@@ -1915,8 +1910,13 @@ button.hero-run-mark:hover {
     transition: transform 0.25s var(--ease-out), opacity var(--dur) ease, visibility 0s linear 0.25s, bottom 0.3s ease;
 }
 
-#cart.up {
+#up.show ~ #cart {
     bottom: 9rem;
+}
+
+/* main.js moves the focus here when the panel opens; the panel itself is not a control. */
+#cart:focus-visible {
+    outline: none;
 }
 
 #cart.open {
@@ -2042,6 +2042,14 @@ button.hero-run-mark:hover {
     --field-line-hover: var(--feature-warm-edge);
     --field-focus-line: var(--accent);
     --field-focus-ring: rgb(var(--accent-rgb) / 0.14);
+}
+
+#cart-client-error {
+    text-align: start;
+}
+
+#cart-client-error:not(:empty) {
+    margin-top: var(--space-2);
 }
 
 #cart footer {

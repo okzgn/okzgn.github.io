@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initToc();
   initReveal();
   initSpotlight();
+  initFooterYear();
 
   // Entrance on scroll: blocks below the fold fade and rise in as they enter the viewport (the .reveal
   // rules in style_commons.css). Blocks that enter together follow each other 60 ms apart. Whatever is
@@ -17,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (reduceMotion || !('IntersectionObserver' in window)) { return; }
 
     var
-      targets = document.querySelectorAll('.section-head, .card-grid > li, .service-group > h2, .service-group > p, .category > h3, .category > p, .service-card, .category-cta, .contact-grid > .card'),
+      targets = document.querySelectorAll('.section-head, .card-grid > li, .service-group > h2:not(.visually-hidden), .billing-switch, .service-group > p, .category > h3, .category > p, .service-card, .category-cta, .contact-grid > .card'),
       viewport = window.innerHeight,
       revealObserver = new IntersectionObserver(function (entries) {
         var order = 0;
@@ -145,12 +146,9 @@ document.addEventListener('DOMContentLoaded', function () {
       entries.forEach(function (entry) {
         var hash = '#' + entry.target.id;
         Array.prototype.forEach.call(links, function (link) {
-          if (entry.isIntersecting) {
-            link.classList.toggle('is-current', link.getAttribute('href') === hash);
-          }
-          else if (link.getAttribute('href') === hash) {
-            link.classList.remove('is-current');
-          }
+          var own = link.getAttribute('href') === hash;
+          if (own && entry.isIntersecting) { link.setAttribute('aria-current', 'true'); }
+          else if (own || entry.isIntersecting) { link.removeAttribute('aria-current'); }
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
@@ -182,31 +180,36 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Code blocks: clicking a block copies its code.
+  // Code blocks: the button copies the code of its block and says how it went. When the browser does not
+  // let it, the code is left selected, ready to be copied by hand.
   function initCopyButtons() {
-    var
-      preCodes = document.getElementsByTagName('pre'),
-      i = preCodes.length;
+    Array.prototype.forEach.call(document.querySelectorAll('pre > button.copy'), function (button) {
+      var code = button.parentElement.querySelector('code'), timer;
 
-    while (i--) {
-      preCodes[i].addEventListener('click', (function(element) {
-        return function (event) {
-          event.preventDefault();
-          var code = element.querySelector('code'), btn = element.querySelector('button.copy');
-          if (!code) { return; }
+      function say(text) {
+        button.textContent = text;
+        clearTimeout(timer);
+        timer = setTimeout(function () { button.textContent = 'Copy'; }, 2000);
+      }
 
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(code.textContent);
-            if (btn) {
-              btn.textContent = 'Copied';
-              setTimeout(function () {
-                btn.textContent = 'Copy';
-              }, 567);
-            }
-          }
-        }
-      })(preCodes[i]));
-    }
+      button.addEventListener('click', function () {
+        var copy = navigator.clipboard ? navigator.clipboard.writeText(code.textContent) : Promise.reject();
+        copy.then(function () { say('Copied'); }, function () {
+          window.getSelection().selectAllChildren(code);
+          say('Copy failed');
+        });
+      });
+    });
+  }
+
+  // Footer: the year written in the HTML is the one of its last edit; once it has passed, the current one
+  // takes its place.
+  function initFooterYear() {
+    var line = document.querySelector('.site-footer small');
+    if (!line) { return; }
+    line.textContent = line.textContent.replace(/\d{4}/, function (year) {
+      return Math.max(year, new Date().getFullYear());
+    });
   }
 
   // Table of contents built from the headings, with scroll-spy (subpages only).
@@ -418,8 +421,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     menu.addEventListener('click', menuOperation);
 
-    // Headings that already have their click handler: the list can be built again (_TOC_OBSERVER_RESET).
+    // Headings that already lead to their own address: the list can be built again (_TOC_OBSERVER_RESET).
     var readyPoints = new WeakSet();
+
+    // The item added last to the list, from which the next heading finds its place.
+    var lastItem = null;
 
     // The id for a heading that has none in the HTML: its text, after the id of its parent heading.
     function createId(point) {
@@ -434,16 +440,38 @@ document.addEventListener('DOMContentLoaded', function () {
       return id;
     }
 
-    // Adds a heading to the list. An id written in the HTML is never changed, so links to it always work.
+    // Makes the text of a heading a link to the heading itself, so its address can be opened, copied or
+    // shared with the mouse and with the keyboard. A heading with a link of its own keeps only that one
+    // (the projects). The title of a collapsible block (the services) is already a control and cannot
+    // hold another: there, a click on the title opens the block and goes to its address.
+    function linkPoint(point) {
+      if (point.closest('summary')) {
+        point.addEventListener('click', function () { window.location = '#' + point.id; });
+        return;
+      }
+      if (point.querySelector('a')) { return; }
+
+      var link = document.createElement('a');
+      link.className = 'heading-link';
+      link.href = '#' + point.id;
+      while (point.firstChild) { link.appendChild(point.firstChild); }
+      point.appendChild(link);
+    }
+
+    // Adds a heading to the list, inside the item of the section it belongs to. An id written in the HTML
+    // is never changed, so links to it always work.
     function setPoint(point) {
       if (!point.id) { point.id = createId(point); }
 
       if (!readyPoints.has(point)) {
         readyPoints.add(point);
-        point.addEventListener('click', function () {
-          window.location = '#' + point.id;
-        });
+        linkPoint(point);
       }
+
+      // Up from the last item to the first one of a higher rank ('H2' < 'H3').
+      var section = lastItem;
+      while (section && section.firstChild.className >= point.tagName) { section = section.parentNode.closest('li'); }
+      var list = section ? section.querySelector('ol') || section.appendChild(document.createElement('ol')) : menuList;
 
       var visibleAnchor = point.textContent.replace(/^[^a-zA-Z0-9]|[^a-zA-Z0-9]$/g, '');
       var menuListItem = document.createElement('li');
@@ -452,7 +480,8 @@ document.addEventListener('DOMContentLoaded', function () {
       menuListItemLink.href = '#' + point.id;
       menuListItemLink.textContent = visibleAnchor;
       menuListItem.appendChild(menuListItemLink);
-      menuList.appendChild(menuListItem);
+      list.appendChild(menuListItem);
+      lastItem = menuListItem;
 
       menuListItemLink.addEventListener('click', function () {
         if (menuState()) { menuOperation(); }
@@ -463,6 +492,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var anchors = document.querySelectorAll('.toc .menu-list a');
     if (!anchors.length) { return; }
+
+    // The links of the sections already read are .is-active; the last of them is the section on screen.
+    function setCurrentAnchor() {
+      var read = iterateByCond(anchors, function () { return this.classList.contains('is-active'); });
+      anchors.forEach(function (anchor) { anchor.removeAttribute('aria-current'); });
+      if (read) { read.current.setAttribute('aria-current', 'true'); }
+    }
 
     function show(scrollXDirection, scrollYDirection, visibleRatio) {
       var id = this.id;
@@ -476,6 +512,7 @@ document.addEventListener('DOMContentLoaded', function () {
         elements.prev.forEach(function (element) {
           element.classList.add('is-active');
         });
+        setCurrentAnchor();
         scrollSituate(menuListContainer, elements.current);
       }, 200);
     }
@@ -493,6 +530,7 @@ document.addEventListener('DOMContentLoaded', function () {
           elements.next.forEach(function (element) {
             element.classList.remove('is-active');
           });
+          setCurrentAnchor();
 
           if (elements.prev.length) {
             scrollSituate(menuListContainer, elements.prev[elements.prev.length - 1]);
@@ -506,6 +544,7 @@ document.addEventListener('DOMContentLoaded', function () {
       observerHandler.disconnect();
       points = document.querySelectorAll('main h2, main h3, main h4, main h5, main h6');
       menuList.textContent = '';
+      lastItem = null;
       points.forEach(setPoint);
       anchors = document.querySelectorAll('.toc .menu-list a');
       observerHandler = observer(points, show, hide);

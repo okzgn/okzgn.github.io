@@ -1202,7 +1202,7 @@ details[open] > summary.badge-marker::before,
 
 .site-nav a:hover::after,
 .site-nav a:focus-visible::after,
-.site-nav a.is-current::after {
+.site-nav a[aria-current]::after {
     opacity: 1;
 }
 
@@ -1210,7 +1210,7 @@ details[open] > summary.badge-marker::before,
    adds a crisp tactile depression. */
 .site-nav a:hover,
 .site-nav a:focus-visible,
-.site-nav a.is-current {
+.site-nav a[aria-current] {
     color: var(--ink);
 }
 
@@ -1312,7 +1312,7 @@ details[open] > summary.badge-marker::before,
 
     .site-nav a:hover::before,
     .site-nav a:focus-visible::before,
-    .site-nav a.is-current::before {
+    .site-nav a[aria-current]::before {
         background: var(--nav-icon-active);
     }
 
