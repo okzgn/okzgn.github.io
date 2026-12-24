@@ -5,7 +5,7 @@
 
 	<title>Why not build frontend frameworks on raw HTML, CSS or JS?</title>
 	<link rel="icon" href="../../icon.png">
-	<link rel="apple-touch-icon" href="../../icon.png">
+	<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 	<link rel="canonical" href="https://okzgn.com/articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/">
 
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -228,11 +228,11 @@
                                         <strong>Bypass:</strong><br>
                                         <span>HTML natively provides traditional, broadly compatible mechanisms to load components, which is often sufficient for many scenarios, like <code>script</code> tag attributes <code>defer</code>, <code>async</code>, <code>type="module"</code> (deferred), as well as standard synchronous execution:</span>
                                         <div class="rounded-box">
-                                            <pre tabindex="0"><code class="language-html">&lt;script src="./main.sync.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
-                                            <pre tabindex="0"><code class="language-html">&lt;script defer src="./html.complete.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
-                                            <pre tabindex="0"><code class="language-html">&lt;script type="module" src="./html.complete.2.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
-                                            <pre tabindex="0"><code class="language-html">&lt;script async src="./independent.load.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
-                                            <pre tabindex="0"><code class="language-html">&lt;script async type="module" src="./independent.load.2.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
+                                            <pre><code tabindex="0" class="language-html">&lt;script src="./main.sync.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
+                                            <pre><code tabindex="0" class="language-html">&lt;script defer src="./html.complete.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
+                                            <pre><code tabindex="0" class="language-html">&lt;script type="module" src="./html.complete.2.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
+                                            <pre><code tabindex="0" class="language-html">&lt;script async src="./independent.load.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
+                                            <pre><code tabindex="0" class="language-html">&lt;script async type="module" src="./independent.load.2.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copy</button></pre>
                                         </div>
                                         <span>When precise component synchronization is required (such as managing execution order or inter-component dependencies), patterns like "Shared Resource Resolution System with Barrier/Completion Conditions" can be implemented using ES6+:</span>
                                         <div class="rounded-box">
@@ -247,7 +247,7 @@
                                         <h5 id="steps-to-bypass-between-points-2-and-3-well-organized-reusable-components-minimal-implementation">Minimal Implementation</h5>
                                         <strong>Coordinated asynchronous component execution, dependency chaining, and error propagation (<a target="_blank" rel="noopener noreferrer" href="./test.component.html">view demonstration</a>).</strong>
                                         <div class="rounded-box">
-<pre tabindex="0"><code class="language-javascript">const Queue = {
+<pre><code tabindex="0" class="language-javascript">const Queue = {
   state: false,
   load: [],
   pending: [],
@@ -385,7 +385,7 @@ class Component {
                                         <strong>Although this can be achieved just as well with ES6, see the additional patterns at the end of the following usage examples.</strong>
                                         <h5 id="steps-to-bypass-between-points-2-and-3-well-organized-reusable-components-usage-example">Usage Example</h5>
                                         <div class="rounded-box">
-<pre tabindex="0"><code class="language-javascript">const CompA = new Component('CompA', () =&gt; {
+<pre><code tabindex="0" class="language-javascript">const CompA = new Component('CompA', () =&gt; {
     console.log('1');
 })
 .load(() =&gt; {
@@ -458,7 +458,7 @@ CompC.ok.then((r) =&gt; {
                                         <h5 id="steps-to-bypass-between-points-2-and-3-efficient-centralized-or-decentralized-state-management-minimal-implementation">Minimal Implementation</h5>
                                         <strong>Observable deep state tree with granular mutation hooks and identity preservation (<a rel="noopener noreferrer" href="#steps-to-bypass-between-points-2-and-3-synchronized-granular-dom-updates-minimal-implementation">view demonstration combined with synchronized DOM updates</a>).</strong>
                                         <div class="rounded-box">
-<pre tabindex="0"><code class="language-javascript">const StateHandlers = (options, path, cache) =&gt; {
+<pre><code tabindex="0" class="language-javascript">const StateHandlers = (options, path, cache) =&gt; {
   return {
     get: (_data, property, receiver) =&gt; {
       const value = Reflect.get(_data, property, receiver);
@@ -516,7 +516,7 @@ function State(options = {}, path = [], cache = new WeakMap()) {
                                         <span>Combining this previous minimal implementation with <code>CustomEvent</code>, <code>EventTarget</code>, and <code>dispatchEvent()</code> in the state-change hooks natively achieves the Publisher/Subscriber pattern in modern JavaScript.</span>
                                         <h5 id="steps-to-bypass-between-points-2-and-3-efficient-centralized-or-decentralized-state-management-usage-example">Usage Example</h5>
                                         <div class="rounded-box">
-<pre tabindex="0"><code class="language-javascript">const state = State({
+<pre><code tabindex="0" class="language-javascript">const state = State({
     onSet: (mutation) =&gt; {
         console.log(mutation.type, mutation.path, mutation.value, mutation.oldValue);
     },
@@ -561,7 +561,7 @@ delete state.name;
                                         <h5 id="steps-to-bypass-between-points-2-and-3-synchronized-granular-dom-updates-minimal-implementation">Minimal Implementation</h5>
                                         <strong>Granular DOM node mapping, state binding, and content updates batching (<a target="_blank" rel="noopener noreferrer" href="./test.updater.html">view demonstration</a>).</strong>
                                         <div class="rounded-box">
-<pre tabindex="0"><code class="language-javascript">const UpdaterExcludedNodes = new Set([
+<pre><code tabindex="0" class="language-javascript">const UpdaterExcludedNodes = new Set([
     '#document-fragment',
 
     'SCRIPT', 'STYLE', 'LINK', 'NOSCRIPT',
@@ -787,7 +787,7 @@ function UpdaterStart(targetNode, handlers) {
                                         <h5 id="steps-to-bypass-between-points-2-and-3-synchronized-granular-dom-updates-usage-example">Usage Example</h5>
                                         <div class="rounded-box">
                                             <strong class="code-label">JavaScript</strong>
-<pre tabindex="0"><code class="language-javascript">const XVars_prefix = '${';
+<pre><code tabindex="0" class="language-javascript">const XVars_prefix = '${';
 const XVars_postfix = '}';
 const XVarsNamesRE = /[^a-z_0-9]/i;
 const XVarsNodes = new WeakMap();
@@ -936,7 +936,7 @@ function XStateBatchExecution() {
                                         </div>
                                         <div class="rounded-box">
                                             <strong class="code-label">HTML</strong>
-<pre tabindex="0"><code class="language-html">&lt;head&gt;
+<pre><code tabindex="0" class="language-html">&lt;head&gt;
   &lt;!-- [Previous STATE Minimal Implementation JavaScript Code File] --&gt;
   &lt;script src="./test/State.js"&gt;&lt;/script&gt;
 
@@ -987,7 +987,7 @@ function XStateBatchExecution() {
                                         <h5 id="steps-to-bypass-between-points-2-and-3-routing-control-without-page-reloads-coordinated-with-the-ui-minimal-implementation">Minimal Implementation</h5>
                                         <strong>Prioritized route matching, sync/async middleware pipelines, History API orchestration, and native link interception (<a target="_blank" rel="noopener noreferrer" href="./test.router.html">view demonstration</a>).</strong>
                                         <div class="rounded-box">
-<pre tabindex="0"><code class="language-javascript">class Router {
+<pre><code tabindex="0" class="language-javascript">class Router {
   constructor() {
     this.routes = [];
   }
@@ -1475,7 +1475,7 @@ function RouterStart(options = {}) {
                                         <h5 id="steps-to-bypass-between-points-2-and-3-routing-control-without-page-reloads-coordinated-with-the-ui-usage-example">Usage Example</h5>
                                         <div class="rounded-box">
                                             <strong class="code-label">JavaScript</strong>
-<pre tabindex="0"><code class="language-javascript">const app = RouterStart({ async: false/*true*/ });
+<pre><code tabindex="0" class="language-javascript">const app = RouterStart({ async: false/*true*/ });
 
 app.use((ctx, next) =&gt; {
     console.log('Navigation event:', ctx.pathname);
@@ -1526,7 +1526,7 @@ app.listen(currentPathDirname);</code><button type="button" class="tag copy" ari
                                         </div>
                                         <div class="rounded-box">
                                             <strong class="code-label">HTML</strong>
-<pre tabindex="0"><code class="language-html">&lt;head&gt;
+<pre><code tabindex="0" class="language-html">&lt;head&gt;
   &lt;!-- [Previous ROUTER Minimal Implementation JavaScript Code File] --&gt;
   &lt;script src="./test/Router.js"&gt;&lt;/script&gt;
 
@@ -1655,9 +1655,9 @@ app.listen(currentPathDirname);</code><button type="button" class="tag copy" ari
                     <p>Point 3 bridges development with bundling (Point 4)—covered in the upcoming article, since it depends on that transition.</p>
                     <p><strong>Key points and bypasses covered in the next article</strong> are bundling (Point 4), the interpreter (Point 5), and the end user (Point 6), where additional tooling is optional.</p>
                     <hr>
-                    <em id="EXT" aria-label="Extension footnote"><a href="#EXT"><sup>EXT</sup></a><strong>AN EXTENSION</strong> of the main <a href="https://estructura.okzgn.com/">Runtime-Type-Driven Multiple Dispatch JS Framework</a> implementation as a TypeScript compile-time alternative using ES3+, maintained by this article's author.</em>
-                    <em id="POC" aria-label="Proof of Concept footnote"><a href="#POC"><sup>POC</sup></a><strong>PROOF OF CONCEPT</strong>, a small-scale demonstration designed to verify that a specific technical idea or theory is feasible and actually works in real life.</em>
-                    <em id="GIT" aria-label="GitHub footnote"><a href="#GIT"><sup>GIT</sup></a><strong>GITHUB</strong> public repository of implementation shown as demonstration.</em>
+                    <em id="EXT" role="note" aria-label="Extension footnote"><a href="#EXT"><sup>EXT</sup></a><strong>AN EXTENSION</strong> of the main <a href="https://estructura.okzgn.com/">Runtime-Type-Driven Multiple Dispatch JS Framework</a> implementation as a TypeScript compile-time alternative using ES3+, maintained by this article's author.</em>
+                    <em id="POC" role="note" aria-label="Proof of Concept footnote"><a href="#POC"><sup>POC</sup></a><strong>PROOF OF CONCEPT</strong>, a small-scale demonstration designed to verify that a specific technical idea or theory is feasible and actually works in real life.</em>
+                    <em id="GIT" role="note" aria-label="GitHub footnote"><a href="#GIT"><sup>GIT</sup></a><strong>GITHUB</strong> public repository of implementation shown as demonstration.</em>
                 </div>
             </article>
 		</div>

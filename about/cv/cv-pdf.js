@@ -4,7 +4,8 @@
   The content is read from the page itself, so the PDF always matches it: each section is an <h2>
   with a data-cv key, followed by its lists, key-value tables, paragraphs or timeline (Experience,
   Education). The PDF uses the standard Helvetica fonts (nothing to embed), real selectable text and
-  clickable links.
+  clickable links, and it carries the structure that screen readers follow: titles, lists, links and
+  language.
 
   Configuration: edit DEFAULTS below, set window.CV_PDF_CONFIG before this script runs, or pass
   overrides to window.okzgnCvPdf.generate({...}) or .download({...}) from the console. Overrides are
@@ -121,6 +122,13 @@
         return '(' + out + ')';
     }
 
+    // A text that is not drawn, only read by programs: UTF-16, which holds any character.
+    function textString(text) {
+        var out = '';
+        for (var i = 0; i < text.length; i++) { out += ('000' + text.charCodeAt(i).toString(16)).slice(-4); }
+        return '<FEFF' + out + '>';
+    }
+
     function rgb(hex) {
         var n = parseInt(hex.replace('#', ''), 16);
         return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(function (v) { return (v / 255).toFixed(3); }).join(' ');
@@ -234,6 +242,21 @@
 
     /* ---------------------------------------------------------------- Layout */
 
+    // What a text is: a title, a paragraph, a list... with the standard names of PDF. The tags form a tree
+    // in reading order; what hangs from them are other tags, pieces of text and the areas of the links.
+    function Tag(type, parent) {
+        this.type = type;
+        this.kids = [];
+        if (parent) { parent.kids.push(this); }
+    }
+
+    function linkTag(parent, text, href) {
+        var tag = new Tag('Link', parent);
+        tag.label = text;
+        tag.href = href;
+        return tag;
+    }
+
     function Layout(cfg) {
         var size = cfg.page === 'a4' ? [595.28, 841.89] : [612, 792];
         this.cfg = cfg;
@@ -245,11 +268,12 @@
         this.lh = cfg.fontSize * cfg.lineHeight;
         this.bottom = this.H - cfg.margin - (cfg.footer ? cfg.fontSize * 1.6 : 0);
         this.pages = [];
+        this.root = new Tag('Document');
         this.newPage();
     }
 
     Layout.prototype.newPage = function () {
-        this.page = { ops: [], annots: [] };
+        this.page = { ops: [], annots: [], texts: [] };
         this.pages.push(this.page);
         this.y = this.cfg.margin;
     };
@@ -259,19 +283,35 @@
         if (this.y + h > this.bottom) { this.newPage(); }
     };
 
-    Layout.prototype.text = function (str, x, baseline, font, size, color, spacing, href) {
+    // What is drawn from here on belongs to this tag. With null it is decoration, and nobody reads it.
+    Layout.prototype.mark = function (tag) {
+        var page = this.page;
+        if (page.tag === tag) { return; }
+        if (page.tag !== undefined) { page.ops.push('EMC'); }
+        page.tag = tag;
+        if (!tag) { page.ops.push('/Artifact BMC'); return; }
+        page.ops.push('/' + tag.type + ' << /MCID ' + page.texts.length + ' >> BDC');
+        tag.kids.push({ page: page, text: page.texts.length });
+        page.texts.push(tag);
+    };
+
+    // link is the tag of the link that the text belongs to; tail, a space that separates it from the next line.
+    Layout.prototype.text = function (str, x, baseline, font, size, color, spacing, link, tail) {
         var y = this.H - baseline;
         this.page.ops.push('BT /F' + font + ' ' + num(size) + ' Tf ' + rgb(color) + ' rg ' +
-            (spacing ? num(spacing) + ' Tc ' : '') + '1 0 0 1 ' + num(x) + ' ' + num(y) + ' Tm ' + pdfString(str) + ' Tj ' +
+            (spacing ? num(spacing) + ' Tc ' : '') + '1 0 0 1 ' + num(x) + ' ' + num(y) + ' Tm ' + pdfString(str + (tail || '')) + ' Tj ' +
             (spacing ? '0 Tc ' : '') + 'ET');
-        if (href) {
+        if (link) {
             var w = textWidth(str, font, size, spacing);
-            this.page.annots.push({ rect: [x, y - size * 0.22, x + w, y + size * 0.78], href: href });
+            var area = { rect: [x, y - size * 0.22, x + w, y + size * 0.78], link: link };
+            this.page.annots.push(area);
+            link.kids.push({ page: this.page, area: area });
         }
     };
 
     Layout.prototype.rule = function (y, color, weight) {
         var py = this.H - y;
+        this.mark(null);
         this.page.ops.push(rgb(color) + ' RG ' + num(weight) + ' w ' + num(this.x) + ' ' + num(py) + ' m ' +
             num(this.x + this.width) + ' ' + num(py) + ' l S');
     };
@@ -279,11 +319,11 @@
     // Splits runs into lines no wider than width (the first line may have its own width).
     Layout.prototype.wrap = function (runs, size, width, firstWidth) {
         var tokens = [];
-        runs.forEach(function (r) {
+        runs.forEach(function (r, i) {
             r.t.split(/(\s+)/).forEach(function (piece) {
                 if (!piece) { return; }
                 var font = r.b ? 'B' : 'R';
-                tokens.push({ t: piece.replace(/\s+/g, ' '), b: r.b, href: r.href, c: r.c, space: /^\s+$/.test(piece),
+                tokens.push({ t: piece.replace(/\s+/g, ' '), b: r.b, href: r.href, c: r.c, run: i, space: /^\s+$/.test(piece),
                     w: textWidth(piece.replace(/\s+/g, ' '), font, size) });
             });
         });
@@ -307,7 +347,8 @@
         return lines.filter(function (l) { return l.length; });
     };
 
-    Layout.prototype.drawLine = function (tokens, x, baseline, size, align, width) {
+    // links gathers the links of the paragraph: one that goes on in the next line is still a single link.
+    Layout.prototype.drawLine = function (tokens, x, baseline, size, align, width, tag, links, tail) {
         var self = this, colors = this.cfg.colors;
         var total = tokens.reduce(function (s, t) { return s + t.w; }, 0);
         if (align === 'center') { x += (width - total) / 2; }
@@ -315,35 +356,54 @@
         var segs = [];
         tokens.forEach(function (t) {
             var last = segs[segs.length - 1];
-            if (last && last.b === t.b && last.href === t.href && last.c === t.c) { last.t += t.t; last.w += t.w; }
-            else { segs.push({ t: t.t, b: t.b, href: t.href, c: t.c, w: t.w }); }
+            if (last && last.b === t.b && last.href === t.href && last.c === t.c && (!t.href || last.run === t.run)) { last.t += t.t; last.w += t.w; }
+            else { segs.push({ t: t.t, b: t.b, href: t.href, c: t.c, w: t.w, run: t.run }); }
         });
-        segs.forEach(function (s) {
+        segs.forEach(function (s, i) {
             var color = s.c ? colors[s.c] : (s.href ? colors.link : colors.text);
-            self.text(s.t, x, baseline, s.b ? 'B' : 'R', size, color, 0, s.href);
+            if (s.href && !links[s.run]) { links[s.run] = linkTag(tag, '', s.href); }
+            var link = s.href ? links[s.run] : null;
+            if (link) { link.label += s.t + (i === segs.length - 1 ? tail : ''); }
+            self.mark(link || tag);
+            self.text(s.t, x, baseline, s.b ? 'B' : 'R', size, color, 0, link, i === segs.length - 1 ? tail : '');
             x += s.w;
         });
     };
 
-    // A block of rich text; indent moves every line, hang moves the lines after the first.
+    // A block of rich text; indent moves every line, hang moves the lines after the first. Without a tag
+    // of its own it is a paragraph.
     Layout.prototype.paragraph = function (runs, opt) {
         opt = opt || {};
         var size = opt.size || this.fs, lh = size * this.cfg.lineHeight;
         var indent = opt.indent || 0, hang = opt.hang || 0;
         // With a marker (a bullet) every line starts after it; otherwise only the lines after the first hang.
         var firstShift = opt.marker ? hang : 0;
+        var tag = opt.tag || new Tag('P', this.root), links = {};
         var lines = this.wrap(runs, size, this.width - indent - hang, this.width - indent - firstShift - (opt.firstReserve || 0));
         var self = this;
         lines.forEach(function (line, i) {
             self.room(lh);
             var baseline = self.y + size;
             if (i === 0 && opt.marker) {
+                self.mark(opt.markerTag);
                 self.text(opt.marker, self.x + indent, baseline, 'R', size, self.cfg.colors.muted);
             }
-            self.drawLine(line, self.x + indent + (i === 0 ? firstShift : hang), baseline, size, opt.align, self.width);
+            self.drawLine(line, self.x + indent + (i === 0 ? firstShift : hang), baseline, size, opt.align, self.width,
+                tag, links, i < lines.length - 1 ? ' ' : '');
             if (i === 0 && opt.onFirstLine) { opt.onFirstLine(baseline); }
             self.y += lh;
         });
+    };
+
+    // An item of a list, with a bullet or without it.
+    Layout.prototype.item = function (list, runs, bullet) {
+        var item = new Tag('LI', list), opt = {};
+        if (bullet) {
+            list.bullets = true;
+            opt = { marker: '•', markerTag: new Tag('Lbl', item), indent: this.fs * 0.4, hang: this.fs * 1.1 };
+        }
+        opt.tag = new Tag('LBody', item);
+        this.paragraph(runs, opt);
     };
 
     Layout.prototype.gap = function (h) { this.y += h; };
@@ -353,6 +413,9 @@
         this.room(size * 2.2 + this.lh * 2); // keep the title with its first lines
         if (this.y > this.cfg.margin + 1) { this.gap(this.fs * 1.05); }
         var baseline = this.y + size;
+        var tag = new Tag('H2', this.root);
+        tag.text = title; // drawn in capitals, but read as it is written
+        this.mark(tag);
         this.text(title.toUpperCase(), this.x, baseline, 'B', size, c.title, 0.6);
         this.rule(baseline + size * 0.45, c.rule, 0.6);
         this.y = baseline + size * 0.45 + this.fs * 0.55;
@@ -362,6 +425,7 @@
         var cfg = this.cfg, c = cfg.colors, fs = this.fs;
         var name = data.details.Name ? data.details.Name.text : document.title;
         var nameSize = fs * 2.05;
+        this.mark(new Tag('H1', this.root));
         this.text(name, this.x + (this.width - textWidth(name, 'B', nameSize)) / 2, this.y + nameSize * 0.8, 'B', nameSize, c.name);
         this.y += nameSize * 1.15;
 
@@ -404,14 +468,17 @@
                 if (e.org) { head.push({ t: '  |  ', c: 'rule' }, { t: e.org }); }
                 self.room(self.lh * 2);
                 self.paragraph(head, {
+                    tag: new Tag('H3', self.root),
                     firstReserve: dateW + 12,
                     onFirstLine: function (baseline) {
+                        self.mark(new Tag('P', self.root));
                         self.text(e.dates, self.x + self.width - dateW, baseline, 'R', fs - 0.5, cfg.colors.muted);
                     }
                 });
+                var bullets = e.bullets.length ? new Tag('L', self.root) : null;
                 e.bullets.forEach(function (runs) {
                     self.gap(fs * 0.12);
-                    self.paragraph(runs, { marker: '•', indent: fs * 0.4, hang: fs * 1.1 });
+                    self.item(bullets, runs, true);
                 });
             });
         } else if (kind === 'inline') {
@@ -423,11 +490,11 @@
                 runs = runs.concat(item);
             });
             this.paragraph(runs);
-        } else {
+        } else if (sec.items.length) {
+            var list = new Tag('L', this.root);
             sec.items.forEach(function (runs, i) {
                 if (i) { self.gap(fs * (kind === 'list' ? 0.22 : 0.12)); }
-                if (kind === 'bullets') { self.paragraph(runs, { marker: '•', indent: fs * 0.4, hang: fs * 1.1 }); }
-                else { self.paragraph(runs); }
+                self.item(list, runs, kind === 'bullets');
             });
         }
 
@@ -442,10 +509,13 @@
     Layout.prototype.footers = function (url) {
         var self = this, c = this.cfg.colors, size = this.cfg.fontSize - 1.5, total = this.pages.length;
         var baseline = this.H - this.cfg.margin + size;
+        var shown = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+        var link = linkTag(new Tag('P', this.root), shown, url);
         this.pages.forEach(function (page, i) {
             self.page = page;
-            var shown = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
-            self.text(shown, self.x, baseline, 'R', size, c.muted, 0, url);
+            self.mark(i ? null : link); // it is on every page, and one time is enough to read it
+            self.text(shown, self.x, baseline, 'R', size, c.muted, 0, link);
+            self.mark(null);
             var label = 'Page ' + (i + 1) + ' of ' + total;
             self.text(label, self.x + self.width - textWidth(label, 'R', size), baseline, 'R', size, c.muted);
         });
@@ -456,32 +526,63 @@
     function serialize(layout, info) {
         var objects = [];
         function add(body) { objects.push(body); return objects.length; }
+        function set(n, body) { objects[n - 1] = body; }
+        function ref(n) { return n + ' 0 R'; }
+        function refs(list) { return '[' + list.map(function (item) { return ref(item.num); }).join(' ') + ']'; }
 
-        var catalog = add(null), pagesObj = add(null);
+        var catalog = add(null), pagesObj = add(null), tree = add(null);
         var fonts = { R: add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),
                       B: add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'),
                       I: add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>') };
-        var kids = [];
-        layout.pages.forEach(function (page) {
+
+        // Pages and tags point at each other, so all of them get their number before any is written.
+        (function number(tag) {
+            tag.num = add(null);
+            tag.kids.forEach(function (kid) { if (kid instanceof Tag) { number(kid); } });
+        })(layout.root);
+        layout.pages.forEach(function (page) { page.num = add(null); });
+
+        // The way back from the page to the tags: first, for each page, the tag of each piece of text; then
+        // the tag of each link.
+        var parents = layout.pages.map(function (page) { return refs(page.texts); });
+
+        layout.pages.forEach(function (page, i) {
+            page.ops.push('EMC');
             var stream = page.ops.join('\n');
             var content = add('<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream');
-            var annots = page.annots.map(function (a) {
-                return add('<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [' + a.rect.map(num).join(' ') +
-                    '] /A << /S /URI /URI ' + pdfString(a.href) + ' >> >>');
+            page.annots.forEach(function (a) {
+                a.num = add('<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [' + a.rect.map(num).join(' ') +
+                    '] /Contents ' + textString(a.link.label) + ' /StructParent ' + parents.length +
+                    ' /A << /S /URI /URI ' + pdfString(a.link.href) + ' >> >>');
+                parents.push(ref(a.link.num));
             });
-            kids.push(add('<< /Type /Page /Parent ' + pagesObj + ' 0 R /MediaBox [0 0 ' + num(layout.W) + ' ' + num(layout.H) +
-                '] /Resources << /Font << /FR ' + fonts.R + ' 0 R /FB ' + fonts.B + ' 0 R /FI ' + fonts.I + ' 0 R >> >> /Contents ' +
-                content + ' 0 R' + (annots.length ? ' /Annots [' + annots.map(function (n) { return n + ' 0 R'; }).join(' ') + ']' : '') + ' >>'));
+            set(page.num, '<< /Type /Page /Parent ' + ref(pagesObj) + ' /MediaBox [0 0 ' + num(layout.W) + ' ' + num(layout.H) +
+                '] /Resources << /Font << /FR ' + ref(fonts.R) + ' /FB ' + ref(fonts.B) + ' /FI ' + ref(fonts.I) + ' >> >> /Contents ' +
+                ref(content) + (page.annots.length ? ' /Annots ' + refs(page.annots) : '') + ' /StructParents ' + i + ' /Tabs /S >>');
         });
-        objects[catalog - 1] = '<< /Type /Catalog /Pages ' + pagesObj + ' 0 R /ViewerPreferences << /DisplayDocTitle true >> >>';
-        objects[pagesObj - 1] = '<< /Type /Pages /Kids [' + kids.map(function (n) { return n + ' 0 R'; }).join(' ') + '] /Count ' + kids.length + ' >>';
+
+        (function write(tag, parent) {
+            var kids = tag.kids.map(function (kid) {
+                if (kid instanceof Tag) { write(kid, tag.num); return ref(kid.num); }
+                if (kid.area) { return '<< /Type /OBJR /Pg ' + ref(kid.page.num) + ' /Obj ' + ref(kid.area.num) + ' >>'; }
+                return '<< /Type /MCR /Pg ' + ref(kid.page.num) + ' /MCID ' + kid.text + ' >>';
+            });
+            set(tag.num, '<< /Type /StructElem /S /' + tag.type + ' /P ' + ref(parent) + (tag.text ? ' /ActualText ' + textString(tag.text) : '') +
+                (tag.bullets ? ' /A << /O /List /ListNumbering /Disc >>' : '') + ' /K [' + kids.join(' ') + '] >>');
+        })(layout.root, tree);
+        set(tree, '<< /Type /StructTreeRoot /K ' + ref(layout.root.num) + ' /ParentTree << /Nums [' +
+            parents.map(function (tag, i) { return i + ' ' + tag; }).join(' ') + '] >> /ParentTreeNextKey ' + parents.length + ' >>');
+
+        set(catalog, '<< /Type /Catalog /Pages ' + ref(pagesObj) + ' /Lang ' + pdfString(info.lang) + ' /MarkInfo << /Marked true >> /StructTreeRoot ' +
+            ref(tree) + ' /ViewerPreferences << /DisplayDocTitle true >> >>');
+        set(pagesObj, '<< /Type /Pages /Kids ' + refs(layout.pages) + ' /Count ' + layout.pages.length + ' >>');
 
         var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
         var stamp = 'D:' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
         var infoObj = add('<< /Title ' + pdfString(info.title) + ' /Author ' + pdfString(info.author) + ' /Subject ' + pdfString(info.subject) +
             ' /Creator ' + pdfString(info.creator) + ' /Producer ' + pdfString('OKZGN CV builder') + ' /CreationDate ' + pdfString(stamp) + ' >>');
 
-        var out = '%PDF-1.4\n%âãÏÓ\n', offsets = [];
+        var out = '%PDF-1.7\n%âãÏÓ\n', offsets = [];
         objects.forEach(function (body, i) {
             offsets.push(out.length);
             out += (i + 1) + ' 0 obj\n' + body + '\nendobj\n';
@@ -539,7 +640,8 @@
             title: name + ' - Curriculum Vitae',
             author: name,
             subject: data.details.Role ? data.details.Role.text : 'Curriculum vitae',
-            creator: url
+            creator: url,
+            lang: document.documentElement.lang || 'en'
         });
     }
 

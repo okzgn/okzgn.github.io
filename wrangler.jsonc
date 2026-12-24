@@ -1,15 +1,13 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "okzgn-webpage",
   "compatibility_date": "2026-06-11",
-  "observability": {
-    "enabled": true
+  // Runs before every deployment: if it finds a problem, nothing is published.
+  "build": {
+    "command": "node tools/check-site.js"
   },
   "assets": {
     "directory": ".",
     "not_found_handling": "404-page"
-  },
-  "compatibility_flags": [
-    "nodejs_compat"
-  ]
+  }
 }

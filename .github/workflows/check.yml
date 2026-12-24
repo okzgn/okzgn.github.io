@@ -1,0 +1,67 @@
+# Checks every change on GitHub's computers. Cloudflare already runs the first of these checks before it
+# publishes (see "build" in wrangler.jsonc); the rest take longer, so they do not hold back a deployment:
+# if one fails, GitHub sends an email.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# With a new push, the check of the previous one is no longer of use.
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: This version
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: false
+      # The accessibility check uses the Chrome that is already on GitHub's computers.
+      PUPPETEER_SKIP_DOWNLOAD: true
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Files, links and security policy
+        run: npm run check
+
+      - name: HTML standard
+        run: npx --yes html-validate@11.30.0 $(git ls-files '*.html')
+
+      - name: Files and headers, as Cloudflare serves them
+        run: |
+          npm ci
+          npx wrangler dev --ip 127.0.0.1 --port 8787 > "$RUNNER_TEMP/wrangler.log" 2>&1 &
+          curl --silent --output /dev/null --retry 90 --retry-delay 1 --retry-connrefused http://127.0.0.1:8787/ || cat "$RUNNER_TEMP/wrangler.log"
+          node tools/check-live.js http://127.0.0.1:8787
+
+      - name: Accessibility, light theme on a computer
+        run: npx --yes pa11y-ci@5.0.0 --config tools/pa11y.js
+
+      - name: Accessibility, dark theme on a phone
+        run: npx --yes pa11y-ci@5.0.0 --config tools/pa11y.js
+        env:
+          THEME: dark
+
+  live:
+    name: okzgn.com serves this version
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Same files, same headers and nothing private in sight
+        run: node tools/check-live.js --wait

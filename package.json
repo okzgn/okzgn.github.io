@@ -1,0 +1,13 @@
+{
+  "name": "okzgn-webpage",
+  "private": true,
+  "scripts": {
+    "start": "wrangler dev",
+    "check": "node tools/check-site.js",
+    "check:live": "node tools/check-live.js",
+    "projects": "node tools/update-projects.js"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

@@ -1588,3 +1588,31 @@ details[open] > summary.badge-marker::before,
         filter: brightness(0) invert(1);
     }
 }
+
+/* Browsers from before color-mix() (2023) lose every color that depends on it, and with it the main titles,
+   the text of the main buttons and the background of the menus. They get the closest plain colors. */
+@supports not (color: color-mix(in srgb, red, red)) {
+    :root {
+        --title-tone: #003e7c;
+        --accent-deep: var(--accentDark3);
+        --blue-deep: var(--realBlueDark);
+        --fill-accent: var(--accentDark2);
+        --fill-blue: var(--realBlue);
+        --fill-ghost: var(--ghost-fill);
+        --surface-2: #f2f4f7;
+        --card-fill: var(--surface);
+        --card-fill-raised: var(--surface-raised);
+        --card-fill-cool: var(--surface);
+        --card-fill-warm: var(--surface);
+        --tile-fill: var(--surface-2);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --title-tone: #d3e9ff;
+            --surface: #00162b;
+            --surface-2: #0a223a;
+            --surface-raised: #122c47;
+        }
+    }
+}

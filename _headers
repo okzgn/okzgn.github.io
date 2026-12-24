@@ -33,6 +33,8 @@
   Cache-Control: public, max-age=86400
 /*.webp
   Cache-Control: public, max-age=86400
+/*.ico
+  Cache-Control: public, max-age=86400
 /*.svg
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'

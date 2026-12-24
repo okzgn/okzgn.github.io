@@ -577,6 +577,7 @@
     border: 1px solid var(--border-strong);
     background: var(--card-fill);
     box-shadow: var(--sh-2), var(--card-shine);
+    font-size: 0.75rem; /* for browsers without container units (before 2023) */
     font-size: clamp(0.625rem, 2.7cqw, 0.875rem);
     line-height: 1.5;
 }
