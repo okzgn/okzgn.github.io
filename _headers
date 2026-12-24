@@ -1,0 +1,5 @@
+# Response headers that Cloudflare adds to the static files.
+
+# Font files never change under the same name (see @font-face in style_commons.css).
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

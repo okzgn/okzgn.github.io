@@ -1,23 +1,25 @@
 /* Shared design system: tokens, base, site header and footer, and the components every page uses.
    Page stylesheets (landing.css, subpages.css) only add their own layouts and parts. */
 
+/* Latin subsets of the full .ttf fonts (.assetsignore has the command that makes them). Browsers keep
+   them for a year (_headers): a changed file needs a new name, here and in every page's preload. */
 @font-face {
     font-family: "NotoSans";
-    src: url('/NotoSans-Regular.ttf') format('truetype');
+    src: url('/fonts/NotoSans-Regular-v1.woff2') format('woff2');
     font-weight: normal;
     font-display: swap;
 }
 
 @font-face {
     font-family: "NotoSans";
-    src: url('/NotoSans-SemiBold.ttf') format('truetype');
+    src: url('/fonts/NotoSans-SemiBold-v1.woff2') format('woff2');
     font-weight: bold;
     font-display: swap;
 }
 
 @font-face {
     font-family: "NotoSansMono";
-    src: url('/NotoSansMono-Regular.ttf') format('truetype');
+    src: url('/fonts/NotoSansMono-Regular-v1.woff2') format('woff2');
     font-weight: normal;
     font-display: swap;
 }

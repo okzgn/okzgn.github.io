@@ -17,7 +17,7 @@
 	<meta name="theme-color" content="#000d1a" media="(prefers-color-scheme: dark)">
 
 	<meta name="format-detection" content="telephone=no">
-	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; child-src 'none'; style-src 'self'; script-src 'self'">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; child-src 'none'; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com/">
 
 	<meta property="og:title" content="Brand Guidelines | OKZGN">
 	<meta property="og:description" content="The OKZGN brand guidelines: name and tagline, logo, color palette, typography and the design system behind the website.">
@@ -32,8 +32,8 @@
 	<meta name="twitter:description" content="The OKZGN brand guidelines: name and tagline, logo, color palette, typography and the design system behind the website.">
 	<meta name="twitter:image" content="https://okzgn.com/landscape.png">
 
-	<link rel="preload" href="../../style_commons.css" as="style">
-	<link rel="preload" href="../../subpages.css" as="style">
+	<link rel="preload" href="../../fonts/NotoSans-Regular-v1.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="../../fonts/NotoSans-SemiBold-v1.woff2" as="font" type="font/woff2" crossorigin>
 
 	<link rel="stylesheet" href="../../style_commons.css">
 	<link rel="stylesheet" href="../../subpages.css">
@@ -171,7 +171,7 @@
 						<div><dt>Signature controls</dt><dd>Primary and elevated secondary buttons carry a geometric arrow that slides from left to right and rotates 45 degrees into horizontal alignment on hover or focus.</dd></div>
 						<div><dt>Tactile motion</dt><dd>Interactive cards (−2 px) and buttons (−1 px) lift gently toward the light on hover or keyboard focus, and depress in place (0.99× and 0.975× scale over 0.12 s) only on physical press. All motion honors reduced-motion preferences.</dd></div>
 						<div><dt>Iconography</dt><dd>Round-cap vector line icons in two families: 80-unit illustrations for services, articles and projects (paired with soft 2.8% corner watermarks and #warm state cross-fading), and 24-unit CSS mask icons for navigation, footer links and table-of-contents controls.</dd></div>
-						<div><dt>Accessibility</dt><dd>WCAG AA/AAA contrast across light and dark themes, explicit keyboard focus rings and field halos, semantic landmarks, forced-colors fallbacks, and zero-cookie deterministic static delivery.</dd></div>
+						<div><dt>Accessibility</dt><dd>WCAG AA/AAA contrast across light and dark themes, explicit keyboard focus rings and field halos, semantic landmarks, forced-colors fallbacks, and deterministic static delivery.</dd></div>
 					</dl>
 				</div>
 			</article>

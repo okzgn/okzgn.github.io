@@ -9,7 +9,7 @@
 	<link rel="canonical" href="https://okzgn.com/privacy/">
 
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Zero tracking, no cookies, hardened infrastructure, and client-side memory execution by design.">
+	<meta name="description" content="No ad tracking, cookie-free analytics, cookies only for security, hardened infrastructure, and client-side memory execution by design.">
 	<meta name="robots" content="index, follow, max-image-preview:large">
 	<meta name="author" content="OKZGN">
 
@@ -17,10 +17,10 @@
 	<meta name="theme-color" content="#000d1a" media="(prefers-color-scheme: dark)">
 
 	<meta name="format-detection" content="telephone=no">
-	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; child-src 'none'; style-src 'self'; script-src 'self'">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; child-src 'none'; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com/">
 
 	<meta property="og:title" content="Privacy Statement | OKZGN">
-	<meta property="og:description" content="Zero tracking, no cookies, hardened infrastructure, and client-side memory execution by design.">
+	<meta property="og:description" content="No ad tracking, cookie-free analytics, cookies only for security, hardened infrastructure, and client-side memory execution by design.">
 	<meta property="og:image" content="https://okzgn.com/landscape.png">
 	<meta property="og:url" content="https://okzgn.com/privacy/">
 	<meta property="og:site_name" content="OKZGN">
@@ -29,11 +29,11 @@
 
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Privacy Statement | OKZGN">
-	<meta name="twitter:description" content="Zero tracking, no cookies, hardened infrastructure, and client-side memory execution by design.">
+	<meta name="twitter:description" content="No ad tracking, cookie-free analytics, cookies only for security, hardened infrastructure, and client-side memory execution by design.">
 	<meta name="twitter:image" content="https://okzgn.com/landscape.png">
 
-	<link rel="preload" href="../style_commons.css" as="style">
-	<link rel="preload" href="../subpages.css" as="style">
+	<link rel="preload" href="../fonts/NotoSans-Regular-v1.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="../fonts/NotoSans-SemiBold-v1.woff2" as="font" type="font/woff2" crossorigin>
 
 	<link rel="stylesheet" href="../style_commons.css">
 	<link rel="stylesheet" href="../subpages.css">
@@ -45,7 +45,7 @@
 		"@type": "WebPage",
 		"name": "Privacy Statement",
 		"headline": "Privacy Statement | OKZGN",
-		"description": "Zero tracking, no cookies, hardened infrastructure, and client-side memory execution by design.",
+		"description": "No ad tracking, cookie-free analytics, cookies only for security, hardened infrastructure, and client-side memory execution by design.",
 		"url": "https://okzgn.com/privacy/",
 		"publisher": {
 			"@type": "Organization",
@@ -78,7 +78,7 @@
 		<div class="container page-hero">
 			<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a></nav>
 			<h1 class="main-title display">Privacy Statement</h1>
-			<p class="lead">Zero tracking, no cookies, hardened infrastructure, and client-side memory execution by design.</p>
+			<p class="lead">No ad tracking, cookie-free analytics, cookies only for security, hardened infrastructure, and client-side memory execution by design.</p>
 		</div>
 		<div class="container page-layout">
 			<nav class="toc" data-nosnippet aria-label="Table of contents">
@@ -89,19 +89,25 @@
 			<article class="card">
 				<div class="paragraphs">
 					<p>Thanks for visiting the website and taking a moment to review privacy and security handling across platforms. As an engineering practice focused on high-performance architecture, applied AI, and clean software standards, it treats privacy as an architectural requirement, not an afterthought.</p>
+					<p>Last updated: <time datetime="2026-12-23">December 23, 2026</time>.</p>
 
-					<h2>Zero Tracking & No Cookies Policy</h2>
-					<p><b>Cookies of any kind are not used.</b></p>
+					<h2>Cookies, Analytics & Bot Detection</h2>
+					<p><b>Cookies are used only for security, never for tracking.</b></p>
 					<ul class="lines">
 						<li>No tracking cookies, no session cookies, no profiling, and no third-party marketing beacons.</li>
-						<li>No embedded third-party widgets, analytics platforms, or social media scripts that track your browsing habits across the web.</li>
-						<li>No browser or device fingerprinting.</li>
+						<li>No embedded third-party widgets or social media scripts that track your browsing habits across the web.</li>
 					</ul>
+					<p>Cloudflare, which hosts the website, adds two services to its pages:</p>
+					<dl class="key-values">
+						<div><dt>Web Analytics</dt><dd>Cloudflare Web Analytics counts page views and measures loading performance. It records data such as the page address, the referring page, the country, the device type, the browser, and the operating system. It uses no cookies or browser storage, and it is not used to identify individual visitors.</dd></div>
+						<div><dt>Bot Detection</dt><dd>Cloudflare may run a script that examines technical characteristics of the browser to tell people from automated programs. When it runs, the result is kept in a security cookie (<code>cf_clearance</code>) for up to one year. The cookie can be blocked or deleted in the browser settings.</dd></div>
+					</dl>
 
 					<h2>Infrastructure & Delivery</h2>
 					<dl class="key-values">
-						<div><dt>Static & Deterministic Delivery</dt><dd>The frontend is delivered with standard web primitives (HTML5, CSS3, and modern vanilla JavaScript) over a hardened HTTPS configuration enforced with a strict Content Security Policy (<code>CSP</code>).</dd></div>
-						<div><dt>Edge & Proxy Security</dt><dd>When traffic routes through edge caching or proxy networks (such as Cloudflare or dedicated edge nodes), requests are processed strictly for delivery acceleration and security (mitigating DDoS and malicious automated attacks). No persistent user-tracking identifiers are attached to user visits or sessions.</dd></div>
+						<div><dt>Static & Deterministic Delivery</dt><dd>The frontend is delivered with standard web primitives (HTML5, CSS3, and modern vanilla JavaScript) over HTTPS. Its pages, except the standalone demos linked from one article, declare a Content Security Policy (<code>CSP</code>) that limits the sources they can load scripts, styles, and data from.</dd></div>
+						<div><dt>Hosting & Edge Security</dt><dd>The website is hosted on Cloudflare, which receives every request with its standard connection metadata (such as IP address and user agent) to deliver the pages and protect them (mitigating DDoS and malicious automated attacks). When a connection to the website fails, the browser may also send Cloudflare an error report (Network Error Logging). Apart from the security cookie described above, no persistent identifiers are attached to user visits or sessions.</dd></div>
+						<div><dt>Code Highlighting</dt><dd>One article loads the highlight.js library from the jsDelivr CDN (<code>cdn.jsdelivr.net</code>) directly from your browser. As with any direct request, jsDelivr receives standard connection metadata (such as IP address and user agent) under its own privacy policy.</dd></div>
 					</dl>
 
 					<h2>Client-Side Operations & Cart State</h2>

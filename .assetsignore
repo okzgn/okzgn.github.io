@@ -1,0 +1,22 @@
+# What Cloudflare must not publish. The site is served from the repository root (see "assets" in
+# wrangler.jsonc), so every file that is not listed here is public. Same syntax as .gitignore.
+
+# Every dotfile and dot folder: .git, .gitignore, .wrangler, .env, .dev.vars, editor settings.
+.*
+!.well-known
+
+# Tooling and repository documents.
+node_modules
+package.json
+package-lock.json
+wrangler.jsonc
+README.md
+
+# Page template, not a real page.
+articles/blank
+
+# Full fonts, kept as the source of the subsets in fonts/. To make one (pip install fonttools brotli):
+#   pyftsubset NotoSans-Regular.ttf --flavor=woff2 --layout-features+=tnum --name-IDs='*' \
+#     --unicodes=U+0020-007E,U+00A0-017F,U+0192,U+0218-021B,U+02C6-02C7,U+02D8-02DD,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+202F,U+2030,U+2039-203A,U+2044,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+2248,U+2260,U+2264-2265 \
+#     --output-file=fonts/NotoSans-Regular-v1.woff2
+*.ttf

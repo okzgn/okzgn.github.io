@@ -451,6 +451,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 modelTouched = false;
 
                 try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+                // The client name is in the cart, outside the form; syncCount() would store it again.
+                if (clientInput) { clientInput.value = ''; }
                 Array.prototype.forEach.call(selectedItems(), deselect);
                 syncCount();
 
