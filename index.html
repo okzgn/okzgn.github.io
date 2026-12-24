@@ -17,7 +17,6 @@
 	<meta name="theme-color" content="#000d1a" media="(prefers-color-scheme: dark)">
 
 	<meta name="format-detection" content="telephone=no">
-	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; child-src 'none'; script-src 'self' https://inquiry.okzgn.com https://static.cloudflareinsights.com/; connect-src 'self' https://inquiry.okzgn.com; form-action 'self' https://inquiry.okzgn.com">
 
 	<meta property="og:title" content="Applied AI, Platform & Software Engineering | OKZGN">
 	<meta property="og:description" content="High-performance, scalable tech for businesses and enterprises: AI automation, agents, architecture, cloud, software, web systems, mobile apps, DevSecOps, and FinOps.">
@@ -168,8 +167,8 @@
 						<a class="btn-ghost btn-lg" href="#services"><span>Explore Services</span></a>
 					</div>
 				</div>
-				<div class="hero-visual" aria-hidden="true">
-					<svg class="hero-graph" viewBox="0 20 400 188" preserveAspectRatio="xMidYMin meet">
+				<div class="hero-visual">
+					<svg class="hero-graph" aria-hidden="true" viewBox="0 20 400 188" preserveAspectRatio="xMidYMin meet">
 						<defs>
 							<radialGradient id="hero-core-glow"><stop stop-color="#0065ca" stop-opacity="0.14" class="hero-glow-in" offset="0"/><stop stop-color="#0065ca" stop-opacity="0" class="hero-glow-out" offset="1"/></radialGradient>
 							<radialGradient id="hero-orbit-fill"><stop stop-color="#ffffff" stop-opacity="0.92" class="hero-orbit-in" offset="0"/><stop stop-color="#ffffff" stop-opacity="0" class="hero-orbit-out" offset="1"/></radialGradient>
@@ -280,8 +279,8 @@
 						</g>
 					</svg>
 					<div class="hero-run">
-						<div class="hero-run-bar"><span class="hero-run-mark"></span><b>agent.run</b><time class="hero-run-clock">5.8s</time><em><i class="hero-run-live">running</i><i class="hero-run-done">done</i></em></div>
-						<ol>
+						<div class="hero-run-bar"><span class="hero-run-mark"></span><b aria-hidden="true">agent.run</b><time class="hero-run-clock" aria-hidden="true">5.8s</time><em aria-hidden="true"><i class="hero-run-live">running</i><i class="hero-run-done">done</i></em></div>
+						<ol aria-hidden="true">
 							<li data-node="agents"><span class="hero-step"></span>Plan the task<small>plan</small></li>
 							<li data-node="models"><span class="hero-step"></span>Retrieve context<small>rag</small></li>
 							<li data-node="infra"><span class="hero-step"></span>Call tool: deploy to staging<small>tool</small></li>
@@ -643,6 +642,8 @@
             <line x1="18" y1="6" x2="6" y2="18"></line>
         </svg>
     </button>
+
+	<div data-nosnippet id="cart-status" class="visually-hidden" role="status"></div>
 
 	<section data-nosnippet id="cart" class="card-warm" role="region" aria-label="Cart summary" aria-hidden="true">
 		<header><h2>Cart Summary</h2><div id="cart-order"></div></header>

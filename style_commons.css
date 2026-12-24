@@ -80,10 +80,11 @@
     --accentLine: rgb(var(--accent-rgb) / 0.46);
     /* A barely-there accent edge for tinted pills at rest (pill links and the +/- toggle). */
     --accentEdge: rgb(var(--accent-rgb) / 0.2);
-    --accentText: var(--accentDark2);
+    /* A step darker than --accentDark2, so that small text reaches a 4.5:1 contrast on the tinted pills. */
+    --accentText: #b8410b;
     --blueTint: rgb(var(--tint-rgb) / 0.065);
     --blueLine-strong: rgb(var(--tint-rgb) / 0.32);
-    --danger: var(--accentDark2);
+    --danger: var(--accentText);
     --autofillBg: var(--surface-2);
     --bg-glass: rgb(var(--glass-rgb) / 0.86);
 
@@ -99,10 +100,11 @@
     --progress-ink: linear-gradient(90deg, rgb(var(--tint-rgb) / 0.3), var(--signal));
     --scroll-thumb: rgb(var(--tint-rgb) / 0.38);
 
-    /* Button fills: the same lighten and darken step for both brand colors, with a crisp top bevel. */
+    /* Button fills: a light and a dark step of each brand color, with a crisp top bevel. The orange one
+       lightens less, so that white text keeps a 4.5:1 contrast on it. */
     --accent-deep: color-mix(in srgb, var(--accentDark2) 88%, #000000);
     --blue-deep: color-mix(in srgb, var(--realBlue) 88%, #000000);
-    --fill-accent: linear-gradient(180deg, color-mix(in srgb, var(--accentDark2) 88%, #ffffff), var(--accentDark2));
+    --fill-accent: linear-gradient(180deg, color-mix(in srgb, var(--accentDark2) 96%, #ffffff), var(--accentDark2));
     --fill-accent-hover: linear-gradient(180deg, var(--accentDark2), var(--accent-deep));
     --fill-blue: linear-gradient(180deg, color-mix(in srgb, var(--realBlue) 88%, #ffffff), var(--realBlue));
     --fill-blue-hover: linear-gradient(180deg, var(--realBlue), var(--blue-deep));
@@ -402,6 +404,17 @@ a {
 
 .skip-link:focus {
     top: 1rem;
+}
+
+/* Text for screen readers only. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 /* Layout primitives. */

@@ -628,11 +628,15 @@
     transform: scaleX(var(--run-progress, 1));
     transform-origin: 0 50%;
     transition: transform 0.6s var(--ease-out);
+    pointer-events: none;
 }
 
 /* Run mark: a small icon tile with the brand's arrow as a "run" sign. It is as wide as the step
-   markers below and sits in their column; the title starts in the column of the step names. */
+   markers below and sits in their column; the title starts in the column of the step names. main.js
+   turns it into the button that pauses and plays the animation: two bars while it plays, the arrow
+   while it is paused. */
 .hero-run-mark {
+    position: relative;
     flex: none;
     display: grid;
     place-items: center;
@@ -649,6 +653,26 @@
     border-left: 0.42em solid var(--blue);
     border-top: 0.27em solid transparent;
     border-bottom: 0.27em solid transparent;
+}
+
+button.hero-run-mark:not(.is-paused)::before {
+    width: 0.46em;
+    height: 0.52em;
+    margin: 0;
+    border: solid var(--blue);
+    border-width: 0 0.15em;
+}
+
+/* The tile is small, so the area to click or touch is larger than the tile. */
+button.hero-run-mark::after {
+    content: '';
+    position: absolute;
+    inset: calc((1.15em - 1.75rem) / 2);
+}
+
+button.hero-run-mark:hover {
+    background: var(--blueTint);
+    box-shadow: inset 0 0 0 1px var(--blue);
 }
 
 .hero-run-bar b {
@@ -859,6 +883,17 @@
 @keyframes hero-pop {
     0%, 100% { transform: none; }
     45% { transform: scale(1.18); }
+}
+
+/* Paused, off screen or in a hidden tab: nothing moves (see main.js). */
+.hero-visual.is-still .hero-orbit,
+.hero-visual.is-still .hero-halo,
+.hero-visual.is-still .hero-run-live::before {
+    animation-play-state: paused;
+}
+
+.hero-visual.is-still .hero-halo {
+    visibility: hidden;
 }
 
 /* On a very small card the window's text keeps its 10px floor, so the window is relatively taller:
@@ -1398,17 +1433,18 @@
     content: 'Added';
 }
 
-/* Spec link: a quiet text link in the corner, not a second button. */
+/* Spec link: a quiet text link in the corner, not a second button. Its padding makes the area to click
+   larger than the text, and the position makes up for it, so the text stays aligned with the icon. */
 .services .spec-link {
     position: absolute;
-    top: calc(var(--space-6) + (2.25rem - 1em) / 2);
-    right: var(--space-6);
+    top: calc(var(--space-6) + (2.25rem - 1em) / 2 - var(--space-2));
+    right: calc(var(--space-6) - var(--space-2));
     z-index: 2;
     gap: var(--space-2);
-    padding: 0;
+    padding: var(--space-2);
     border: 0;
     background: none;
-    font-size: var(--fs-2xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--ls-caps);
     color: var(--muted);
 }

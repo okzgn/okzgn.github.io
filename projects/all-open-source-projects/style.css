@@ -1,61 +1,15 @@
 /* Open source projects: repository cards in a grid. */
 
-.hidden { display: none; }
-
-/* With JavaScript, the static copy of the list waits hidden behind "Updating..." until main.js has the
-   fresh list (or an error) and marks the container ready. */
-.projects-js .projects-container:not(.is-ready) {
-    display: none;
-}
-
-.projects-response.error, .projects-response.loading {
+/* Notice above the list when GitHub does not respond; without one the element is empty. */
+.projects-response:not(:empty) {
     margin-bottom: var(--space-6);
     padding: var(--space-4) var(--space-5);
     border-radius: var(--r-md);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--danger);
+    border-left: 3px solid var(--blue);
     background: var(--surface-2);
-    box-shadow: var(--sh-1);
-    color: var(--danger);
-    font-weight: bold;
-}
-
-.projects-response.loading {
-    border-left-color: var(--blue);
-    color: var(--blue);
-}
-
-.projects-response.loading::before,
-.projects-response.loading::after {
-    content: '';
-    display: inline-block;
-    width: 0.3rem;
-    height: 0.3rem;
-    border-radius: 50%;
-    background: currentColor;
-    position: relative;
-    left: 0;
-    vertical-align: middle;
-}
-
-/* Both dots move from the first frame; the second runs half a swing ahead (a negative delay starts it
-   mid-way instead of waiting). */
-.projects-response.loading::before,
-.projects-response.loading::after {
-    animation: pow 2s ease-in-out infinite alternate;
-}
-
-.projects-response.loading::before {
-    margin-right: var(--space-2);
-}
-
-.projects-response.loading::after {
-    animation-delay: -1s;
-    margin-left: var(--space-2);
-}
-
-@keyframes pow {
-    100% { left: 50%; }
+    color: var(--text);
+    font-size: var(--fs-sm);
 }
 
 .projects-container h2 {
@@ -141,6 +95,18 @@
 .projects-list .description::before {
     margin: calc(var(--space-1) * -1) var(--space-2) 0 0;
     vertical-align: middle;
+}
+
+/* Without JavaScript nothing can open a description, so all of it shows, without the toggle. */
+@media (scripting: none) {
+    .projects-list .description.collapsed {
+        display: block;
+        -webkit-line-clamp: none;
+    }
+
+    .projects-list .description::before {
+        display: none;
+    }
 }
 
 .projects-list .details {

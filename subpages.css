@@ -46,6 +46,11 @@
     margin-top: var(--space-5);
 }
 
+/* A button under the page summary (404 page). */
+.page-hero .lead + p {
+    margin-top: var(--space-6);
+}
+
 /* Reading layout. */
 .page-layout {
     padding-bottom: var(--section-y);
@@ -570,7 +575,7 @@ button.copy {
 }
 
 .hljs-number, .hljs-symbol, .hljs-bullet, .hljs-link {
-    color: var(--accentDark2);
+    color: var(--accentText);
 }
 
 .hljs-deletion {

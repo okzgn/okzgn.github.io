@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
-  console.log('Article Ready.');
+  // Without highlight.js the code reads the same, in one color.
+  if (!window.hljs) { return; }
   hljs.configure({ cssSelector: 'pre code, .inline-code' });
   hljs.highlightAll();
 });

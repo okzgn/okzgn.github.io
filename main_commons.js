@@ -418,37 +418,38 @@ document.addEventListener('DOMContentLoaded', function () {
 
     menu.addEventListener('click', menuOperation);
 
-    function setPoints(point) {
-      this.index = this.index || Object.create(null);
-      this.count = this.count || 1;
+    // Headings that already have their click handler: the list can be built again (_TOC_OBSERVER_RESET).
+    var readyPoints = new WeakSet();
 
-      var anchor = point.id || point.textContent.replace(/['"\(\)\[\]]/g, '').replace(/[^a-zA-Z0-9]/g, '-').replace(/^\-|\-$/g, '').replace(/\-+/g, '-').toLowerCase();
+    // The id for a heading that has none in the HTML: its text, after the id of its parent heading.
+    function createId(point) {
+      var
+        text = point.textContent.replace(/['"()[\]]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase(),
+        parents = menuList.querySelectorAll('.H' + (Number(point.tagName.slice(1)) - 1)),
+        base = (parents.length ? parents[parents.length - 1].getAttribute('href').slice(1) + '-' : '') + text,
+        id = base,
+        count = 1;
+
+      while (document.getElementById(id)) { id = base + '-' + count++; }
+      return id;
+    }
+
+    // Adds a heading to the list. An id written in the HTML is never changed, so links to it always work.
+    function setPoint(point) {
+      if (!point.id) { point.id = createId(point); }
+
+      if (!readyPoints.has(point)) {
+        readyPoints.add(point);
+        point.addEventListener('click', function () {
+          window.location = '#' + point.id;
+        });
+      }
+
       var visibleAnchor = point.textContent.replace(/^[^a-zA-Z0-9]|[^a-zA-Z0-9]$/g, '');
-
-      var upperAnchor;
-      try {
-        upperAnchor = Number(point.tagName.slice(1)) - 1;
-        upperAnchor = isNaN(upperAnchor) ? [] : menuList.querySelectorAll('.H' + upperAnchor);
-        upperAnchor = upperAnchor.length ? upperAnchor[upperAnchor.length - 1].getAttribute('href').replace(/\#/g, '') : '';
-      }
-      catch(e) {
-        console.error(e.message);
-      }
-
-      anchor = (upperAnchor ? upperAnchor + '-' : '') + anchor;
-
-      this.index[anchor] = (!this.index[anchor] ? anchor : (anchor + '-' + this.count++));
-      anchor = this.index[anchor];
-
-      point.id = anchor;
-      point.addEventListener('click', function () {
-        window.location = '#' + anchor;
-      });
-
       var menuListItem = document.createElement('li');
       var menuListItemLink = document.createElement('a');
       menuListItemLink.className = point.tagName;
-      menuListItemLink.href = '#' + anchor;
+      menuListItemLink.href = '#' + point.id;
       menuListItemLink.textContent = visibleAnchor;
       menuListItem.appendChild(menuListItemLink);
       menuList.appendChild(menuListItem);
@@ -458,7 +459,7 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
-    points.forEach(setPoints);
+    points.forEach(setPoint);
 
     var anchors = document.querySelectorAll('.toc .menu-list a');
     if (!anchors.length) { return; }
@@ -505,7 +506,7 @@ document.addEventListener('DOMContentLoaded', function () {
       observerHandler.disconnect();
       points = document.querySelectorAll('main h2, main h3, main h4, main h5, main h6');
       menuList.textContent = '';
-      points.forEach(setPoints);
+      points.forEach(setPoint);
       anchors = document.querySelectorAll('.toc .menu-list a');
       observerHandler = observer(points, show, hide);
       if (!mode) {

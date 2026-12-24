@@ -1,5 +1,47 @@
 # Response headers that Cloudflare adds to the static files.
+#
+# A file gets the headers of every rule that matches it. Cloudflare reads the rules in alphabetical order
+# of their patterns, not in the order written here, and joins repeated headers with a comma: a rule that
+# replaces a header set by an earlier one must remove it first, with "! Name".
 
-# Font files never change under the same name (see @font-face in style_commons.css).
+# Security. The policy lists everything the pages load or contact, so a new outside service (a script, a
+# form, an API) has to be added here or the browser blocks it. static.cloudflareinsights.com is
+# Cloudflare Web Analytics.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; connect-src 'self' https://inquiry.okzgn.com https://api.github.com; form-action 'self' https://inquiry.okzgn.com; child-src 'none'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+
+# The standalone demos of the article have their script inside the page.
+/articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/test.*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; connect-src 'self' https://inquiry.okzgn.com https://api.github.com; form-action 'self' https://inquiry.okzgn.com; child-src 'none'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+
+# Style sheets and scripts change often under the same name, so browsers keep them for ten minutes only:
+# enough to go from page to page without asking for them again. Pages are always checked.
+/*.css
+  Cache-Control: public, max-age=600
+/*.js
+  Cache-Control: public, max-age=600
+
+# Images, one day. The icons carry their own styles inside the SVG file.
+/*.png
+  Cache-Control: public, max-age=86400
+/*.webp
+  Cache-Control: public, max-age=86400
+/*.svg
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'
+  Cache-Control: public, max-age=86400
+
+# Files that never change under the same name: a new version gets a new name (see @font-face in
+# style_commons.css, and the version in the name of each library in vendor/).
 /fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/vendor/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable

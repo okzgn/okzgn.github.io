@@ -16,7 +16,6 @@
 	<meta name="theme-color" content="#000d1a" media="(prefers-color-scheme: dark)">
 
 	<meta name="format-detection" content="telephone=no">
-	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; child-src 'none'; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com/">
 
 	<meta property="og:title" content="Service Specifications & Delivery Scope | OKZGN">
 	<meta property="og:description" content="Technical intake requirements, deliverable formats, execution procedures, realistic timelines, and operational caveats across all OKZGN services.">
@@ -90,7 +89,7 @@
 				<div class="paragraphs">
 					<p>This document details the operational scope, required client inputs, technical delivery standards, handoff formats, realistic turnaround times, and known edge-case constraints across the service catalog. Every engagement is executed under strict software engineering principles: reproducible environments, deterministic delivery, and hardened infrastructure.</p>
 
-					<h2>Standard Engagement Protocol</h2>
+					<h2 id="standard-engagement-protocol">Standard Engagement Protocol</h2>
 					<p>To avoid scope creep, technical friction, and operational bottlenecks, all projects follow an established four-stage intake and delivery lifecycle:</p>
 					<ul class="lines">
 						<li><b>1. Discovery & Technical Pre-flight:</b> Before sending credentials, source code, or payments, consultation is conducted directly via official channels. Exact milestones are defined, system compatibility is verified, and mutual NDAs are executed if proprietary data is involved.</li>
@@ -99,10 +98,10 @@
 						<li><b>4. Final Handoff & Knowledge Transfer:</b> Production sign-off includes tagged Git repositories, infrastructure-as-code manifests, architecture documentation (Markdown), and direct handover support.</li>
 					</ul>
 
-					<h2>1. Applied Artificial Intelligence</h2>
+					<h2 id="1-applied-artificial-intelligence">1. Applied Artificial Intelligence</h2>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Advanced Prompt Engineering</h3></summary>
+						<summary class="badge-marker"><h3 id="1-applied-artificial-intelligence-advanced-prompt-engineering">Advanced Prompt Engineering</h3></summary>
 						<p><b>Scope of Work:</b> Empirical optimization of system prompts, meta-instructions, context windows, and output guardrails to achieve deterministic structure, zero evasion, and high fidelity from foundation LLMs.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Minimum 50–100 real-world input examples with desired ground-truth outputs, failure logs from existing prompts, and target LLM vendor/version constraints (OpenAI, Anthropic, Gemini, Llama).</dd></div>
@@ -114,7 +113,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Autonomous Multimodal Agents</h3></summary>
+						<summary class="badge-marker"><h3 id="1-applied-artificial-intelligence-autonomous-multimodal-agents">Autonomous Multimodal Agents</h3></summary>
 						<p><b>Scope of Work:</b> Engineering autonomous task-oriented agents capable of parsing text, PDFs, audio, and visual data, equipped with secure external tool invocation (APIs, databases, headless web browsers).</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>End-to-end procedural workflow map, sandboxed API credentials for all external tools the agent must invoke, explicit boundary conditions (what the agent is strictly prohibited from doing), and communication channels (WhatsApp, Slack, webhooks).</dd></div>
@@ -126,7 +125,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>High-Throughput AI Architecture</h3></summary>
+						<summary class="badge-marker"><h3 id="1-applied-artificial-intelligence-high-throughput-ai-architecture">High-Throughput AI Architecture</h3></summary>
 						<p><b>Scope of Work:</b> Design and implementation of high-concurrency inference proxies, queuing systems, and asynchronous pipelines designed to handle hundreds or thousands of concurrent model requests without dropping connections.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Peak concurrent user projections (RPS/QPS), payload profiles (average token length, image dimensions), latency SLAs (Time to First Token, total request duration), and cloud/hardware infrastructure budgets.</dd></div>
@@ -138,7 +137,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Custom Model Deployment</h3></summary>
+						<summary class="badge-marker"><h3 id="1-applied-artificial-intelligence-custom-model-deployment">Custom Model Deployment</h3></summary>
 						<p><b>Scope of Work:</b> Production-ready deployment of open-source models (Llama, Mistral, Whisper, Stable Diffusion) on private cloud GPU instances or dedicated bare-metal servers using optimized inference runtimes.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Model identifier (Hugging Face repository or fine-tuned checkpoint weights), target hardware access (AWS EC2, RunPod, Lambda Labs, Hetzner GPU, or on-premises CUDA servers), and internal networking/VPC specifications.</dd></div>
@@ -150,7 +149,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>AI Costs & Reliability</h3></summary>
+						<summary class="badge-marker"><h3 id="1-applied-artificial-intelligence-ai-costs-reliability">AI Costs & Reliability</h3></summary>
 						<p><b>Scope of Work:</b> Implementation of cost-reduction layers, semantic prompt/response caching, fallback routing, and token usage governance to minimize vendor billing while eliminating downstream downtime.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>30–60 days of itemized billing records, API gateway request logs, and acceptable quality degradation thresholds for fallback models.</dd></div>
@@ -161,10 +160,10 @@
 						</dl>
 					</details>
 
-					<h2>2. Platform Development & Architecture</h2>
+					<h2 id="2-platform-development-architecture">2. Platform Development & Architecture</h2>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>System Design</h3></summary>
+						<summary class="badge-marker"><h3 id="2-platform-development-architecture-system-design">System Design</h3></summary>
 						<p><b>Scope of Work:</b> Comprehensive engineering planning for distributed systems, event-driven architectures, monolithic modularization, or microservice topologies designed for horizontal scalability.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Business domain model, entity relationship diagrams (if existing), 1–3 year transaction growth targets, and regulatory/data jurisdiction constraints.</dd></div>
@@ -176,7 +175,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Technical Audits</h3></summary>
+						<summary class="badge-marker"><h3 id="2-platform-development-architecture-technical-audits">Technical Audits</h3></summary>
 						<p><b>Scope of Work:</b> Exhaustive code quality assessment, static security vulnerability scanning, architecture bottleneck diagnosis, and performance profiling across existing applications and cloud infrastructure.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Read-only access to source code repositories (Git), sanitized staging database access, architecture overview documents, and a summary of current pain points or outages.</dd></div>
@@ -188,7 +187,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Tech Stack Advisory</h3></summary>
+						<summary class="badge-marker"><h3 id="2-platform-development-architecture-tech-stack-advisory">Tech Stack Advisory</h3></summary>
 						<p><b>Scope of Work:</b> Strategic evaluation and selection of programming languages, web frameworks, persistence layers, and cloud infrastructure tailored to specific throughput, team talent, and budgetary constraints.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Problem statement, current engineering team skillset matrix, hardware/cloud budget, and anticipated system longevity requirements.</dd></div>
@@ -200,7 +199,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>CI/CD Pipelines</h3></summary>
+						<summary class="badge-marker"><h3 id="2-platform-development-architecture-ci-cd-pipelines">CI/CD Pipelines</h3></summary>
 						<p><b>Scope of Work:</b> Design and implementation of fully automated continuous integration and continuous delivery workflows, incorporating automated testing, linting, security audits, container builds, and zero-downtime deployments.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Repository admin access, deployment target credentials (SSH keys, cloud service account JSON, or container registry tokens), and defined release branching strategy (Gitflow, Trunk-based).</dd></div>
@@ -212,7 +211,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Internal Tooling</h3></summary>
+						<summary class="badge-marker"><h3 id="2-platform-development-architecture-internal-tooling">Internal Tooling</h3></summary>
 						<p><b>Scope of Work:</b> Development of high-performance developer CLIs, operational consoles, migration scripts, and administrative dashboards engineered to eliminate manual human error and accelerate internal developer velocity.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Detailed description of the manual operational routine, target operating systems (Linux, macOS, Windows), access to internal APIs, and required permission roles.</dd></div>
@@ -223,10 +222,10 @@
 						</dl>
 					</details>
 
-					<h2>3. Web & Mobile Development</h2>
+					<h2 id="3-web-mobile-development">3. Web & Mobile Development</h2>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Custom Web Design</h3></summary>
+						<summary class="badge-marker"><h3 id="3-web-mobile-development-custom-web-design">Custom Web Design</h3></summary>
 						<p><b>Scope of Work:</b> Design of responsive, user-centric interfaces crafted with clean aesthetic hierarchy, accessible color contrast (WCAG 2.1 AA), responsive layouts, and zero CSS framework bloat.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Brand assets (logos in SVG/vector, typography files, color palettes), site structural outline, competitor references, and finalized page copy text.</dd></div>
@@ -238,7 +237,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>High-Performance Frontend</h3></summary>
+						<summary class="badge-marker"><h3 id="3-web-mobile-development-high-performance-frontend">High-Performance Frontend</h3></summary>
 						<p><b>Scope of Work:</b> Development of lightning-fast web applications using native web standards (HTML5, CSS3, ESNext) or modern reactive frameworks (Angular, React) optimized for perfect Google Core Web Vitals (95+ score).</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Approved UI designs (Figma or static specs), target browser support requirements, API endpoints/contracts, and localization dictionary files (if multilingual).</dd></div>
@@ -250,7 +249,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Scalable Backend</h3></summary>
+						<summary class="badge-marker"><h3 id="3-web-mobile-development-scalable-backend">Scalable Backend</h3></summary>
 						<p><b>Scope of Work:</b> Engineering resilient server-side architectures, microservices, and APIs (Go, Rust, Node.js, PHP) built to handle variable workloads, concurrent database pooling, and secure transactions.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Functional requirements specification, data domain models, expected concurrent user counts, and external integration requirements.</dd></div>
@@ -262,7 +261,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Cross-Device Compatibility</h3></summary>
+						<summary class="badge-marker"><h3 id="3-web-mobile-development-cross-device-compatibility">Cross-Device Compatibility</h3></summary>
 						<p><b>Scope of Work:</b> Optimization and refactoring of existing web properties to guarantee consistent visual rendering, responsive layouts, and functional parity across all viewport resolutions and operating systems.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Staging URL or code repository of the existing application, prioritized list of defective viewports or devices, and analytics data regarding user device distribution.</dd></div>
@@ -274,7 +273,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Mobile Apps</h3></summary>
+						<summary class="badge-marker"><h3 id="3-web-mobile-development-mobile-apps">Mobile Apps</h3></summary>
 						<p><b>Scope of Work:</b> Cross-platform mobile application development (PWA, React Native, Ionic) for iOS and Android, delivering native performance, push notifications, offline persistence, and secure device feature integration.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Apple Developer Program and Google Play Console access, UI/UX designs or wireframes, backend API specifications, and privacy policy URLs for store compliance.</dd></div>
@@ -286,7 +285,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Feature Integration</h3></summary>
+						<summary class="badge-marker"><h3 id="3-web-mobile-development-feature-integration">Feature Integration</h3></summary>
 						<p><b>Scope of Work:</b> Implementation of targeted platform modules: third-party payment gateways (Stripe, PayPal), authentication flows (OAuth2, Passkeys, JWT), search engines, geolocation/mapping, and database integrations (SQLite, Redis, Cloudflare D1/KV).</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Staging codebase access, sandbox/testing API keys for third-party providers, and business logic workflow specifications.</dd></div>
@@ -297,10 +296,10 @@
 						</dl>
 					</details>
 
-					<h2>4. Infrastructure & Hosting</h2>
+					<h2 id="4-infrastructure-hosting">4. Infrastructure & Hosting</h2>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Domain Management</h3></summary>
+						<summary class="badge-marker"><h3 id="4-infrastructure-hosting-domain-management">Domain Management</h3></summary>
 						<p><b>Scope of Work:</b> End-to-end domain lifecycle administration: registration, registrar transfers, DNSSEC enforcement, nameserver routing, and enterprise mail authentication records (SPF, DKIM, DMARC).</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Registrar access or authorization transfer codes (EPP keys), required mail host destinations, and domain mapping records.</dd></div>
@@ -312,7 +311,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>High-Performance Hosting</h3></summary>
+						<summary class="badge-marker"><h3 id="4-infrastructure-hosting-high-performance-hosting">High-Performance Hosting</h3></summary>
 						<p><b>Scope of Work:</b> Provisioning and operational tuning of bare-metal and dedicated VPS instances engineered for zero-overhead, sub-50ms server response times (TTFB), and hardened Linux environments.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Web application technology stack, projected monthly unique visitors, geographic distribution of traffic, and raw database storage sizing.</dd></div>
@@ -324,7 +323,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Professional Server Solutions</h3></summary>
+						<summary class="badge-marker"><h3 id="4-infrastructure-hosting-professional-server-solutions">Professional Server Solutions</h3></summary>
 						<p><b>Scope of Work:</b> Enterprise cloud infrastructure architecture on AWS, GCP, Azure, Hetzner, or private data centers, including Virtual Private Clouds (VPC), private subnets, bastion gateways, and automated elasticity.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Cloud provider account root/organization access, budget constraints, security compliance mandates (HIPAA, SOC 2, GDPR), and architectural topology requirements.</dd></div>
@@ -336,7 +335,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Security First</h3></summary>
+						<summary class="badge-marker"><h3 id="4-infrastructure-hosting-security-first">Security First</h3></summary>
 						<p><b>Scope of Work:</b> Defense-in-depth platform hardening: Web Application Firewall (WAF) deployment, automated DDoS mitigation, brute-force IP throttling (Fail2ban/iptables), and remediation of top OWASP vulnerabilities.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Target domain names, server IP addresses, ingress traffic schemas, and list of any known prior security incidents or ongoing attack vectors.</dd></div>
@@ -348,7 +347,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>SSL & DNS</h3></summary>
+						<summary class="badge-marker"><h3 id="4-infrastructure-hosting-ssl-dns">SSL & DNS</h3></summary>
 						<p><b>Scope of Work:</b> Enterprise TLS/SSL certificate lifecycle automation, wildcard certificate deployments, HSTS preloading, and ultra-low-latency Anycast DNS architecture.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>DNS control panel credentials or zone delegation authority, list of all apex domains and subdomains requiring encryption.</dd></div>
@@ -359,10 +358,10 @@
 						</dl>
 					</details>
 
-					<h2>5. Optimization, DevOps & FinOps</h2>
+					<h2 id="5-optimization-devops-finops">5. Optimization, DevOps & FinOps</h2>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Server Administration</h3></summary>
+						<summary class="badge-marker"><h3 id="5-optimization-devops-finops-server-administration">Server Administration</h3></summary>
 						<p><b>Scope of Work:</b> Continuous systems administration for Linux distributions (Debian, Ubuntu, AlmaLinux, Alpine), managing kernel parameters, daemon process control, container orchestration, and automated storage snapshots.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Dedicated SSH access with sudo privileges (public key only), server hardware provider panel access, and an inventory of all hosted background processes.</dd></div>
@@ -374,7 +373,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Data Access Control</h3></summary>
+						<summary class="badge-marker"><h3 id="5-optimization-devops-finops-data-access-control">Data Access Control</h3></summary>
 						<p><b>Scope of Work:</b> Implementation of strict Identity and Access Management (IAM), Role-Based Access Control (RBAC), SSH key rotation pipelines, zero-trust overlay networks (WireGuard/Tailscale), and internal audit trails.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Personnel roster, required organizational permission tiers, list of sensitive production resources, and corporate email authentication domains.</dd></div>
@@ -386,7 +385,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Future-Proofing</h3></summary>
+						<summary class="badge-marker"><h3 id="5-optimization-devops-finops-future-proofing">Future-Proofing</h3></summary>
 						<p><b>Scope of Work:</b> Systematic refactoring of legacy codebases, modernization of outdated runtimes, and migration of monolithic components to modern, cost-efficient, or serverless architectures without business interruption.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Legacy source code, historical architecture documentation, test coverage reports (if existing), and defined business goals for the migration.</dd></div>
@@ -398,7 +397,7 @@
 					</details>
 
 					<details class="inset-card">
-						<summary class="badge-marker"><h3>Ongoing Support</h3></summary>
+						<summary class="badge-marker"><h3 id="5-optimization-devops-finops-ongoing-support">Ongoing Support</h3></summary>
 						<p><b>Scope of Work:</b> Retainer-based engineering support, proactive infrastructure monitoring, guaranteed incident triage SLA, minor feature enhancements, and continuous architectural consultation.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Designated internal technical representative, access to internal communications (WhatsApp group, Slack, or email), and active production environment credentials.</dd></div>
@@ -409,7 +408,7 @@
 						</dl>
 					</details>
 
-					<h2>Consultation & Project Initiation</h2>
+					<h2 id="consultation-project-initiation">Consultation & Project Initiation</h2>
 					<p>To initiate a service engagement or request an architectural pre-flight review, prepare high-level requirements and initiate contact directly through official channels:</p>
 					<dl class="key-values">
 						<div><dt>AI Assistant</dt><dd><a href="https://wa.me/593979522180" target="_blank" rel="noopener noreferrer">WhatsApp</a></dd></div>

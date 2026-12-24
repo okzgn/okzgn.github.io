@@ -17,7 +17,6 @@
 	<meta name="theme-color" content="#000d1a" media="(prefers-color-scheme: dark)">
 
 	<meta name="format-detection" content="telephone=no">
-	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; child-src 'none'; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com/">
 
 	<meta property="og:title" content="Privacy Statement | OKZGN">
 	<meta property="og:description" content="No ad tracking, cookie-free analytics, cookies only for security, hardened infrastructure, and client-side memory execution by design.">
@@ -89,9 +88,9 @@
 			<article class="card">
 				<div class="paragraphs">
 					<p>Thanks for visiting the website and taking a moment to review privacy and security handling across platforms. As an engineering practice focused on high-performance architecture, applied AI, and clean software standards, it treats privacy as an architectural requirement, not an afterthought.</p>
-					<p>Last updated: <time datetime="2026-12-23">December 23, 2026</time>.</p>
+					<p>Last updated: <time datetime="2026-12-24">December 24, 2026</time>.</p>
 
-					<h2>Cookies, Analytics & Bot Detection</h2>
+					<h2 id="cookies-analytics-bot-detection">Cookies, Analytics & Bot Detection</h2>
 					<p><b>Cookies are used only for security, never for tracking.</b></p>
 					<ul class="lines">
 						<li>No tracking cookies, no session cookies, no profiling, and no third-party marketing beacons.</li>
@@ -99,25 +98,24 @@
 					</ul>
 					<p>Cloudflare, which hosts the website, adds two services to its pages:</p>
 					<dl class="key-values">
-						<div><dt>Web Analytics</dt><dd>Cloudflare Web Analytics counts page views and measures loading performance. It records data such as the page address, the referring page, the country, the device type, the browser, and the operating system. It uses no cookies or browser storage, and it is not used to identify individual visitors.</dd></div>
+						<div><dt>Web Analytics</dt><dd>Cloudflare Web Analytics counts page views and measures loading performance. It records data such as the page address, the referring page, the country, the device type, the browser, and the operating system. It uses no cookies or browser storage, and it is not used to identify individual visitors. Visitors from the European Union are left out of it.</dd></div>
 						<div><dt>Bot Detection</dt><dd>Cloudflare may run a script that examines technical characteristics of the browser to tell people from automated programs. When it runs, the result is kept in a security cookie (<code>cf_clearance</code>) for up to one year. The cookie can be blocked or deleted in the browser settings.</dd></div>
 					</dl>
 
-					<h2>Infrastructure & Delivery</h2>
+					<h2 id="infrastructure-delivery">Infrastructure & Delivery</h2>
 					<dl class="key-values">
-						<div><dt>Static & Deterministic Delivery</dt><dd>The frontend is delivered with standard web primitives (HTML5, CSS3, and modern vanilla JavaScript) over HTTPS. Its pages, except the standalone demos linked from one article, declare a Content Security Policy (<code>CSP</code>) that limits the sources they can load scripts, styles, and data from.</dd></div>
+						<div><dt>Static & Deterministic Delivery</dt><dd>The frontend is delivered with standard web primitives (HTML5, CSS3, and modern vanilla JavaScript) over HTTPS. Every page is served with a Content Security Policy (<code>CSP</code>) that limits the sources it can load scripts, styles, and data from.</dd></div>
 						<div><dt>Hosting & Edge Security</dt><dd>The website is hosted on Cloudflare, which receives every request with its standard connection metadata (such as IP address and user agent) to deliver the pages and protect them (mitigating DDoS and malicious automated attacks). When a connection to the website fails, the browser may also send Cloudflare an error report (Network Error Logging). Apart from the security cookie described above, no persistent identifiers are attached to user visits or sessions.</dd></div>
-						<div><dt>Code Highlighting</dt><dd>One article loads the highlight.js library from the jsDelivr CDN (<code>cdn.jsdelivr.net</code>) directly from your browser. As with any direct request, jsDelivr receives standard connection metadata (such as IP address and user agent) under its own privacy policy.</dd></div>
 					</dl>
 
-					<h2>Client-Side Operations & Cart State</h2>
+					<h2 id="client-side-operations-cart-state">Client-Side Operations & Cart State</h2>
 					<p>Any dynamic state on this website (such as the on-page service cart or interface state) is handled <b>strictly client-side</b>, without transmitting or persisting unsubmitted cart interactions or form states to any remote database.</p>
 					<dl class="key-values">
 						<div><dt>Cart Session</dt><dd>Selected services, the billing mode, and the optional client name are kept in the browser's <code>sessionStorage</code> on your device, so the cart survives page reloads. This data is discarded when the browser tab is closed and cleared after a successful inquiry submission.</dd></div>
 						<div><dt>Projects Cache</dt><dd>The open source projects page requests the public repository list from the GitHub API (<code>api.github.com</code>) directly from your browser, and caches the public fields it shows (repository name, link, language, topics and description) in <code>localStorage</code> for up to 24 hours to avoid repeated requests. Expired or outdated copies are removed automatically. As with any direct request, GitHub receives standard connection metadata (such as IP address and user agent) under its own privacy policy.</dd></div>
 					</dl>
 
-					<h2>Direct Communication & Data Exchange</h2>
+					<h2 id="direct-communication-data-exchange">Direct Communication & Data Exchange</h2>
 					<p>When reaching out via direct channels:</p>
 					<ul class="lines">
 						<li>You directly control what information is shared.</li>
@@ -127,10 +125,41 @@
 						<li>Use pseudonyms or sanitized code samples if your organization requires strict privacy constraints.</li>
 					</ul>
 
-					<h2>Server Logs & Maintenance</h2>
+					<h2 id="server-logs-maintenance">Server Logs & Maintenance</h2>
 					<p>Standard web server access logs (used strictly to monitor system availability, diagnose technical faults, and defend against malicious traffic) retain minimal technical metadata and are routinely rotated and purged, without correlating logs with personal identities.</p>
 
-					<h2>Contact</h2>
+					<h2 id="legal-basis-retention">Legal Basis & Retention</h2>
+					<dl class="key-values">
+						<div><dt>Inquiries & Projects</dt><dd>The details sent through the form, WhatsApp, or email are used to answer the request, prepare a proposal, and carry out the agreed work. The legal basis is the steps taken at your request before a contract and, later, the contract itself.</dd></div>
+						<div><dt>Retention Period</dt><dd>Inquiries that do not become a project are deleted one year after the last message. The details of a project are kept while it is active, and afterwards only for as long as the law or the contract requires.</dd></div>
+						<div><dt>Security & Analytics</dt><dd>Connection metadata, bot detection, and usage statistics rest on the legitimate interest in keeping the website available, secure, and fast. Cloudflare keeps this data for the periods it sets for each service.</dd></div>
+						<div><dt>Your Choice</dt><dd>Sending an inquiry is voluntary. Without the details marked as required, or with wrong contact details, it may not be possible to respond.</dd></div>
+						<div><dt>Storage & Location</dt><dd>Messages sent through the form or to <a href="mailto:hello@okzgn.com">hello@okzgn.com</a> are stored in a database at Cloudflare and on a server managed by OKZGN. Cloudflare, WhatsApp, and email providers operate in several countries, so data may be processed outside Ecuador.</dd></div>
+					</dl>
+
+					<h2 id="your-rights">Your Rights</h2>
+					<p>Ecuador's Organic Law on Personal Data Protection (LOPDP) gives you these rights over your personal data, free of charge:</p>
+					<ul class="lines">
+						<li><b>Access and portability:</b> know what data is held about you and receive a copy of it in a common format.</li>
+						<li><b>Correction:</b> have wrong or outdated data corrected.</li>
+						<li><b>Deletion:</b> have data deleted, for example when it is no longer needed.</li>
+						<li><b>Objection and suspension:</b> object to a use of your data, or ask to pause it.</li>
+						<li><b>Automated decisions:</b> not be subject to a decision based only on automated processing.</li>
+					</ul>
+					<p>To use any of them, write to <a href="mailto:hello@okzgn.com">hello@okzgn.com</a>. If you do not get an answer within the legal time limit, or it does not resolve your request, you can complain to Ecuador's data protection authority, the <a href="https://www.spdp.gob.ec/" target="_blank" rel="noopener noreferrer" lang="es">Superintendencia de Protección de Datos Personales</a>. Visitors from the European Union can also contact the authority of their own country.</p>
+
+					<h2 id="data-controller">Data Controller</h2>
+					<p>OKZGN is the engineering practice of Elías Francisco Alvarado Soshina, who is responsible for the personal data described on this page.</p>
+					<dl class="key-values">
+						<div><dt>Name</dt><dd>Elías Francisco Alvarado Soshina, natural person</dd></div>
+						<div><dt>Tax ID (RUC)</dt><dd>1722914395001</dd></div>
+						<div><dt>Economic Activity</dt><dd>CIIU J6201.01, computer programming</dd></div>
+						<div><dt>Address</dt><dd><span lang="es">Aurelio Espinoza Polit, Conjunto Salamanca, La Armenia</span>, Quito, Ecuador</dd></div>
+						<div><dt>Phone</dt><dd><a href="tel:+593979522180">+593 97 952 2180</a></dd></div>
+						<div><dt>Email</dt><dd><a href="mailto:hello@okzgn.com">hello@okzgn.com</a></dd></div>
+					</dl>
+
+					<h2 id="contact">Contact</h2>
 					<p>If you have specific security, NDA, or compliance requirements (such as isolated private cloud environments or on-premises model deployments), specify these requirements when initiating contact to accommodate your architecture.</p>
 					<dl class="key-values">
 						<div><dt>AI Assistant</dt><dd><a href="https://wa.me/593979522180" target="_blank" rel="noopener noreferrer">WhatsApp</a></dd></div>

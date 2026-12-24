@@ -11,6 +11,7 @@ package.json
 package-lock.json
 wrangler.jsonc
 README.md
+tools
 
 # Page template, not a real page.
 articles/blank

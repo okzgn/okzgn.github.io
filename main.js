@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var cartTotal = document.getElementById('cart-total');
     var cartOrder = document.getElementById('cart-order');
     var cartContact = document.getElementById('cart-contact');
+    var cartStatus = document.getElementById('cart-status');
     var clientInput = document.getElementById('cart-client-name');
     var WHATSAPP_URL = 'https://wa.me/593979522180';
     var currentOrderId = null;
@@ -153,6 +154,18 @@ document.addEventListener('DOMContentLoaded', function () {
         checkoutButton.setAttribute('aria-expanded', 'false');
     }
 
+    function countText(count) {
+        return count + (count === 1 ? ' service' : ' services');
+    }
+
+    // Tells screen readers what changed in the cart (hidden text in index.html).
+    function announce(li, change) {
+        var name = li.querySelector('b');
+        if (cartStatus) {
+            cartStatus.textContent = (name ? name.textContent : 'Service') + ' ' + change + '. Cart: ' + countText(selectedItems().length) + '.';
+        }
+    }
+
     function syncCount() {
         var count = selectedItems().length;
         if (count > 0 && !currentOrderId) {
@@ -162,9 +175,10 @@ document.addEventListener('DOMContentLoaded', function () {
             currentOrderId = null;
         }
         checkoutButton.setAttribute('data-count', count);
+        checkoutButton.setAttribute('aria-label', 'Cart, ' + countText(count));
         checkoutButton.classList.toggle('show', count > 0);
         if (cartTotal) {
-            cartTotal.textContent = count + (count === 1 ? ' service' : ' services');
+            cartTotal.textContent = countText(count);
         }
         if (cartOrder) {
             cartOrder.textContent = currentOrderId || '';
@@ -242,6 +256,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 deselect(li);
                 syncCount();
                 renderCart();
+                announce(li, 'removed');
             });
             row.appendChild(remove);
 
@@ -364,6 +379,7 @@ document.addEventListener('DOMContentLoaded', function () {
             link.setAttribute('aria-pressed', selected ? 'true' : 'false');
             syncCount();
             if (isCartOpen()) { renderCart(); }
+            announce(li, selected ? 'added' : 'removed');
         });
       });
     }
@@ -402,11 +418,55 @@ document.addEventListener('DOMContentLoaded', function () {
     var modelSelect = document.getElementById('cf-model');
     var modelTouched = false;
     var CONTACT_ENDPOINT = 'https://inquiry.okzgn.com/';
+    var CONTACT_TIMEOUT = 15000;
 
     function setFormStatus(kind, text) {
         if (!contactStatus) { return; }
         contactStatus.textContent = text;
         contactStatus.className = 'form-status' + (kind ? ' form-' + kind : '');
+    }
+
+    // What to tell the visitor when the server answers but does not take the inquiry. It explains its
+    // reason as {"error": "..."}.
+    function rejectionText(status, body) {
+        var reason = '';
+        try { reason = JSON.parse(body).error; } catch (e) {}
+        reason = typeof reason === 'string' && reason.length <= 160 ? reason.trim().replace(/[.\s]+$/, '') : '';
+
+        if (status === 429) { return 'Too many inquiries in a short time. Wait a few minutes and retry, or use WhatsApp or email.'; }
+        if (status >= 500) { return 'The server has a problem right now. Retry in a few minutes, or use WhatsApp or email.'; }
+        return 'The inquiry was not accepted' + (reason ? ': ' + reason : '') + '. Review the details and retry, or use WhatsApp or email.';
+    }
+
+    // Sends the inquiry. Resolves with an empty text when the server takes it, or with the message to show
+    // when it does not, when there is no connection, or when there is no answer in time.
+    function sendInquiry(payload) {
+        var controller = window.AbortController ? new AbortController() : null;
+        var timer;
+
+        var request = fetch(CONTACT_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
+        }).then(function (res) {
+            if (res.ok) { return ''; }
+            return res.text().then(function (body) { return rejectionText(res.status, body); });
+        }).catch(function () {
+            return 'Connection failed. Check your connection and retry, or use WhatsApp or email.';
+        });
+
+        var timeout = new Promise(function (resolve) {
+            timer = setTimeout(function () {
+                resolve('The server is taking too long, so the inquiry may not have arrived. Retry, or use WhatsApp or email.');
+                if (controller) { controller.abort(); }
+            }, CONTACT_TIMEOUT);
+        });
+
+        return Promise.race([request, timeout]).then(function (failure) {
+            clearTimeout(timer);
+            return failure;
+        });
     }
 
     if (modelSelect) {
@@ -441,12 +501,11 @@ document.addEventListener('DOMContentLoaded', function () {
             };
             contactSubmit.disabled = true;
             setFormStatus('info', 'Sending...');
-            fetch(CONTACT_ENDPOINT, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify(payload)
-            }).then(function (res) {
-                if (!res.ok) { throw new Error('HTTP ' + res.status); }
+            sendInquiry(payload).then(function (failure) {
+                contactSubmit.disabled = false;
+                // The form keeps what was written, to retry.
+                if (failure) { setFormStatus('err', failure); return; }
+
                 contactForm.reset();
                 modelTouched = false;
 
@@ -457,10 +516,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 syncCount();
 
                 setFormStatus('ok', 'Inquiry sent. A response typically arrives within 1–2 business days.');
-            }).catch(function () {
-                setFormStatus('err', 'Connection failed. Retry, or use WhatsApp or email.');
-            }).then(function () {
-                contactSubmit.disabled = false;
             });
         });
     }
@@ -549,26 +604,25 @@ document.addEventListener('DOMContentLoaded', function () {
    step. As a step runs, a request beam fires from the core to its subsystem node (agents, models,
    apps or infra); when it completes, the response returns to the core and dispatches a telemetry
    pulse down the central spine into the execution window. It also works with reduced motion: beams
-   are omitted and active nodes simply highlight cleanly. */
+   are omitted and active nodes simply highlight cleanly. The run mark is the button that pauses it. */
 (function () {
-    var run = document.querySelector('.hero-run');
+    var visual = document.querySelector('.hero-visual');
+    var run = visual ? visual.querySelector('.hero-run') : null;
     if (!run) { return; }
 
-    var visual = run.closest ? run.closest('.hero-visual') : run.parentNode;
     var steps = run.querySelectorAll('li');
     var clock = run.querySelector('.hero-run-clock');
-    var core = visual ? visual.querySelector('.hero-core') : null;
-    var spine = visual ? visual.querySelector('.hero-spine') : null;
+    var mark = run.querySelector('.hero-run-mark');
+    var core = visual.querySelector('.hero-core');
+    var spine = visual.querySelector('.hero-spine');
     var channels = {};
     var nodes = {};
-    if (visual) {
-        Array.prototype.forEach.call(visual.querySelectorAll('.hero-channel[data-node]'), function (el) {
-            channels[el.getAttribute('data-node')] = el;
-        });
-        Array.prototype.forEach.call(visual.querySelectorAll('.hero-node[data-node]'), function (el) {
-            nodes[el.getAttribute('data-node')] = el;
-        });
-    }
+    Array.prototype.forEach.call(visual.querySelectorAll('.hero-channel[data-node]'), function (el) {
+        channels[el.getAttribute('data-node')] = el;
+    });
+    Array.prototype.forEach.call(visual.querySelectorAll('.hero-node[data-node]'), function (el) {
+        nodes[el.getAttribute('data-node')] = el;
+    });
 
     var timers = [];
     var clockTimer = null;
@@ -640,6 +694,13 @@ document.addEventListener('DOMContentLoaded', function () {
         if (clock) { clock.textContent = ((Date.now() - startedAt) / 1000).toFixed(1) + 's'; }
     }
 
+    function resetSteps() {
+        run.classList.remove('is-complete');
+        Array.prototype.forEach.call(steps, function (step) {
+            step.classList.remove('is-running', 'is-done');
+        });
+    }
+
     // Share of the steps that have ended, read by the progress line under the window's header.
     function progress(done) {
         run.style.setProperty('--run-progress', (done / steps.length).toFixed(3));
@@ -648,10 +709,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function start() {
         stop();
         resetGraph();
-        run.classList.remove('is-complete');
-        Array.prototype.forEach.call(steps, function (step) {
-            step.classList.remove('is-running', 'is-done');
-        });
+        resetSteps();
+        run.classList.add('is-live');
 
         startedAt = Date.now();
         tick();
@@ -691,12 +750,57 @@ document.addEventListener('DOMContentLoaded', function () {
         later(start, at + 4000);
     }
 
-    // No replay in a hidden tab; it starts over when the tab is shown again.
-    document.addEventListener('visibilitychange', function () {
-        if (document.hidden) { stop(); }
-        else { start(); }
-    });
+    // The finished run, as the page shows it without JavaScript.
+    function rest() {
+        stop();
+        resetGraph();
+        resetSteps();
+        run.classList.remove('is-live');
+        run.style.removeProperty('--run-progress');
+        if (clock) { clock.textContent = restTime; }
+    }
 
-    run.classList.add('is-live');
-    start();
+    // It plays while the card is on screen, the tab is visible and the visitor has not paused it (with
+    // reduced motion it starts paused). Each time it plays again, it starts over.
+    var restTime = clock ? clock.textContent : '';
+    var paused = !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var onScreen = true;
+    var playing = false;
+
+    function update() {
+        var play = !paused && onScreen && !document.hidden;
+        if (play === playing) { return; }
+        playing = play;
+        visual.classList.toggle('is-still', !play);
+        if (play) { start(); } else { rest(); }
+    }
+
+    if (mark) {
+        var toggle = document.createElement('button');
+        var label = function () {
+            toggle.classList.toggle('is-paused', paused);
+            toggle.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+        };
+        toggle.type = 'button';
+        toggle.className = 'hero-run-mark';
+        toggle.addEventListener('click', function () {
+            paused = !paused;
+            label();
+            update();
+        });
+        label();
+        mark.parentNode.replaceChild(toggle, mark);
+    }
+
+    document.addEventListener('visibilitychange', update);
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+            onScreen = entries[entries.length - 1].isIntersecting;
+            update();
+        }).observe(visual);
+    }
+
+    visual.classList.toggle('is-still', paused);
+    update();
 })();

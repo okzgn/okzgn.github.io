@@ -17,7 +17,6 @@
 	<meta name="theme-color" content="#000d1a" media="(prefers-color-scheme: dark)">
 
 	<meta name="format-detection" content="telephone=no">
-	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; child-src 'none'; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com/">
 
 	<meta property="og:title" content="Brand Guidelines | OKZGN">
 	<meta property="og:description" content="The OKZGN brand guidelines: name and tagline, logo, color palette, typography and the design system behind the website.">
@@ -107,12 +106,12 @@
 			</nav>
 			<article class="card">
 				<div class="paragraphs">
-					<h2>Name and Tagline</h2>
+					<h2 id="name-and-tagline">Name and Tagline</h2>
 					<p>In text, the name is always written in capitals, as one word: OKZGN. Lowercase appears only in handles and addresses, such as github.com/okzgn. Where it comes from is told in <a href="/about/#the-name">The Name</a>.</p>
 					<p class="about-tagline">Every byte matters.</p>
 					<p>The tagline is written in sentence case, with a final period: only the first word is capitalized. What it means is told in <a href="/about/#tagline">Tagline</a>.</p>
 
-					<h2>Logo</h2>
+					<h2 id="logo">Logo</h2>
 					<div class="about-logo">
 						<figure class="about-logo-tile is-light"><img src="../../okzgn_logo_desktop.svg" width="305" height="70" alt="OKZGN logotype in Brand Blue on a light background" loading="lazy" decoding="async"></figure>
 						<figure class="about-logo-tile is-dark"><img src="../../okzgn_logo_desktop.svg" width="305" height="70" alt="OKZGN logotype in white on a dark background" loading="lazy" decoding="async"></figure>
@@ -126,7 +125,7 @@
 						<li>Where the full logotype would be under 24 px tall, the symbol is used alone.</li>
 					</ul>
 
-					<h2>Color Palette</h2>
+					<h2 id="color-palette">Color Palette</h2>
 					<p>Calibrated neutrals carry roughly 70 percent of every page, brand blues establish structural identity across 20 percent, and warm orange accents reserve the remaining 10 percent strictly for actions, selections and interactive states. Orange never tints page backgrounds or passive ambient lighting, keeping neutral surfaces crisp and unclouded in both themes.</p>
 					<ul class="about-swatches" role="list">
 						<li><span class="about-swatch is-blue"></span><b>Brand Blue</b><span class="about-hex">#004E9B</span><small>Logo, display ink anchor, links, blue CTAs.</small></li>
@@ -135,7 +134,7 @@
 						<li><span class="about-swatch is-sky"></span><b>Sky</b><span class="about-hex">#B8DBFF</span><small>Headings, inline links and rims in dark mode.</small></li>
 						<li><span class="about-swatch is-blue-deep"></span><b>Deep Blue</b><span class="about-hex">#002447</span><small>Sapphire base mixed into dark-mode cards.</small></li>
 						<li><span class="about-swatch is-orange"></span><b>Signal Orange</b><span class="about-hex">#F26522</span><small>Interactive hover rings, selection edges, beams.</small></li>
-						<li><span class="about-swatch is-orange-text"></span><b>Burnt Orange</b><span class="about-hex">#C6460C</span><small>Primary CTA fill, warm links and icons in light.</small></li>
+						<li><span class="about-swatch is-orange-text"></span><b>Burnt Orange</b><span class="about-hex">#C6460C</span><small>Primary CTA fill, icons in light; text in #B8410B.</small></li>
 						<li><span class="about-swatch is-amber"></span><b>Amber</b><span class="about-hex">#FF962E</span><small>Warm text links, pills and icons in dark mode.</small></li>
 						<li><span class="about-swatch is-ink"></span><b>Ink</b><span class="about-hex">#000D1A</span><small>Primary text in light mode; canvas in dark mode.</small></li>
 						<li><span class="about-swatch is-slate-inset"></span><b>Slate Inset</b><span class="about-hex">#F2F4F7</span><small>Recessed fields, code blocks, tracks and tags.</small></li>
@@ -143,7 +142,7 @@
 						<li><span class="about-swatch is-white"></span><b>Pure White</b><span class="about-hex">#FFFFFF</span><small>Elevated cards, secondary buttons, solid-fill ink.</small></li>
 					</ul>
 
-					<h2>Typography</h2>
+					<h2 id="typography">Typography</h2>
 					<div class="about-type">
 						<div class="about-type-card"><span class="about-type-sample" aria-hidden="true">Aa</span><b>Noto Sans</b><small>Regular and SemiBold. Headings, interface and body text.</small></div>
 						<div class="about-type-card"><span class="about-type-sample is-mono" aria-hidden="true">Aa</span><b>Noto Sans Mono</b><small>Regular. Code, data, labels and figures.</small></div>
@@ -155,7 +154,7 @@
 						<div><dt>Labels &amp; figures</dt><dd>Uppercase metadata and tags at 11 to 13 px (+0.04 em tracking); Noto Sans Mono for code, order IDs and runtime traces; tabular numerals on prices, timers and metrics.</dd></div>
 					</dl>
 
-					<h2>Surfaces and Lighting</h2>
+					<h2 id="surfaces-and-lighting">Surfaces and Lighting</h2>
 					<dl class="key-values">
 						<div><dt>Three-plane depth</dt><dd>Every view separates into three clear planes: the page Canvas (#F7F9FC in light, #000D1A in dark), Elevated Cards (#FFFFFF in light, midnight sapphire in dark), and Recessed Insets (#F2F4F7 in light, sky-lifted slate in dark) for inputs, code blocks, segmented switches and nested accordions.</dd></div>
 						<div><dt>Zenith atmosphere</dt><dd>A single centered overhead sky canopy paired with a soft daylight wash illuminates the top of each page without warm ambient casts, preserving crisp contrast across the canvas.</dd></div>
@@ -164,7 +163,7 @@
 						<div><dt>Shadows &amp; edges</dt><dd>Two-layer shadows pair a 1 px contact shadow with wide low-opacity diffusion, topped by a 1 px inner highlight. Interactive cards and accordions reveal a monochromatic warm specular beam along their top edge only when hovered, focused or open.</dd></div>
 					</dl>
 
-					<h2>Design System</h2>
+					<h2 id="design-system">Design System</h2>
 					<dl class="key-values">
 						<div><dt>Tokens</dt><dd>Every color channel, surface, shadow, radius, type step and timing curve is defined once in root custom properties; dark mode remaps channel tokens without duplicating component rules.</dd></div>
 						<div><dt>Shape &amp; spacing</dt><dd>Corner radii follow a fixed scale of 6, 8, 14, 20 and 28 px, with full pills (999 px) for buttons, tags and toggles. Layout spacing runs on a 4 px grid (4, 8, 12, 16, 20, 24, 32, 48 px) inside a 1200 px container.</dd></div>
