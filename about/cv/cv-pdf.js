@@ -10,6 +10,9 @@
   Configuration: edit DEFAULTS below, set window.CV_PDF_CONFIG before this script runs, or pass
   overrides to window.okzgnCvPdf.generate({...}) or .download({...}) from the console. Overrides are
   merged one level deep, so { titles: { skills: 'Skills' } } changes only that title.
+
+  Languages: DEFAULTS is for the English page. What another language changes (the texts of the PDF, and
+  the labels under which its page writes the same details) is in LOCALES, by the lang of the page.
 */
 (function () {
     'use strict';
@@ -48,11 +51,15 @@
         },
         // Paragraphs that follow a section's list are printed as a note only for these sections.
         notes: ['certifications'],
+        // The labels of the name and the role in Details.
+        labels: { name: 'Name', role: 'Role' },
         headline: null,             // null: the Role from Details
         // Header contact line, by label, from Details or Professional Links.
         contact: ['Email', 'Website', 'GitHub', 'LinkedIn', 'Based in'],
         extraContact: [],           // more items for the contact line, e.g. a phone not shown on the site
         footer: true,               // the page URL and the page number
+        pageNumber: 'Page {page} of {total}',
+        documentTitle: 'Curriculum Vitae',
         colors: {
             name: '#004E9B',
             title: '#004E9B',
@@ -60,6 +67,27 @@
             muted: '#667383',
             rule: '#D5DEE8',
             link: '#0065CA'
+        }
+    };
+
+    // The Spanish page (/es/about/cv/).
+    var LOCALES = {
+        es: {
+            fileName: 'Elias_Alvarado_Soshina_CV_ES.pdf',
+            titles: {
+                profile: 'Resumen profesional',
+                skills: 'Competencias técnicas',
+                experience: 'Experiencia profesional',
+                projects: 'Proyectos de código abierto',
+                education: 'Formación académica',
+                certifications: 'Certificaciones',
+                languages: 'Idiomas',
+                tools: 'Herramientas digitales'
+            },
+            labels: { name: 'Nombre', role: 'Cargo' },
+            contact: ['Correo', 'Sitio web', 'GitHub', 'LinkedIn', 'Ubicación'],
+            pageNumber: 'Página {page} de {total}',
+            documentTitle: 'Currículum vítae'
         }
     };
 
@@ -423,13 +451,14 @@
 
     Layout.prototype.header = function (data) {
         var cfg = this.cfg, c = cfg.colors, fs = this.fs;
-        var name = data.details.Name ? data.details.Name.text : document.title;
+        var nameDetail = data.details[cfg.labels.name], roleDetail = data.details[cfg.labels.role];
+        var name = nameDetail ? nameDetail.text : document.title;
         var nameSize = fs * 2.05;
         this.mark(new Tag('H1', this.root));
         this.text(name, this.x + (this.width - textWidth(name, 'B', nameSize)) / 2, this.y + nameSize * 0.8, 'B', nameSize, c.name);
         this.y += nameSize * 1.15;
 
-        var role = cfg.headline || (data.details.Role ? data.details.Role.text : '');
+        var role = cfg.headline || (roleDetail ? roleDetail.text : '');
         if (role) {
             role = role.replace(/;\s*/g, ' | ').replace(/\|\s+([a-z])/, function (m, ch) { return '| ' + ch.toUpperCase(); });
             this.paragraph([{ t: role, c: 'muted' }], { size: fs + 1.5, align: 'center' });
@@ -516,7 +545,7 @@
             self.mark(i ? null : link); // it is on every page, and one time is enough to read it
             self.text(shown, self.x, baseline, 'R', size, c.muted, 0, link);
             self.mark(null);
-            var label = 'Page ' + (i + 1) + ' of ' + total;
+            var label = self.cfg.pageNumber.replace('{page}', i + 1).replace('{total}', total);
             self.text(label, self.x + self.width - textWidth(label, 'R', size), baseline, 'R', size, c.muted);
         });
     };
@@ -610,6 +639,11 @@
         return out;
     }
 
+    // DEFAULTS, then the language of the page, then window.CV_PDF_CONFIG, then the overrides of the call.
+    function configure(overrides) {
+        return merge(merge(merge(DEFAULTS, LOCALES[document.documentElement.lang]), window.CV_PDF_CONFIG), overrides);
+    }
+
     function layoutAll(cfg, data, url) {
         var layout = new Layout(cfg);
         layout.header(data);
@@ -619,7 +653,7 @@
     }
 
     function generate(overrides) {
-        var cfg = merge(merge(DEFAULTS, window.CV_PDF_CONFIG), overrides);
+        var cfg = configure(overrides);
         var data = readPage();
         var canonical = document.querySelector('link[rel="canonical"]');
         var url = canonical ? canonical.href : location.href;
@@ -635,18 +669,19 @@
             }
             if (fitted) { layout = fitted; }
         }
-        var name = data.details.Name ? data.details.Name.text : 'Curriculum Vitae';
+        var nameDetail = data.details[cfg.labels.name], roleDetail = data.details[cfg.labels.role];
+        var name = nameDetail ? nameDetail.text : cfg.documentTitle;
         return serialize(layout, {
-            title: name + ' - Curriculum Vitae',
+            title: name + ' - ' + cfg.documentTitle,
             author: name,
-            subject: data.details.Role ? data.details.Role.text : 'Curriculum vitae',
+            subject: roleDetail ? roleDetail.text : cfg.documentTitle,
             creator: url,
             lang: document.documentElement.lang || 'en'
         });
     }
 
     function download(overrides) {
-        var cfg = merge(merge(DEFAULTS, window.CV_PDF_CONFIG), overrides);
+        var cfg = configure(overrides);
         var blob = new Blob([generate(overrides)], { type: 'application/pdf' });
         var href = URL.createObjectURL(blob);
         var a = document.createElement('a');
@@ -658,7 +693,7 @@
         setTimeout(function () { URL.revokeObjectURL(href); }, 4000);
     }
 
-    window.okzgnCvPdf = { defaults: DEFAULTS, generate: generate, download: download, readPage: readPage };
+    window.okzgnCvPdf = { defaults: DEFAULTS, locales: LOCALES, generate: generate, download: download, readPage: readPage };
 
     // The button stays hidden without this script, so the page never shows a control that does nothing.
     document.addEventListener('DOMContentLoaded', function () {

@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html spellcheck="false" lang="es">
+<head>
+	<meta charset="UTF-8">
+
+	<title>¿Por qué no construir frameworks de frontend sobre HTML, CSS o JS puros?</title>
+	<link rel="icon" href="../../../icon.png">
+	<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+	<link rel="canonical" href="https://okzgn.com/es/articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/">
+	<link rel="alternate" hreflang="en" href="https://okzgn.com/articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/">
+	<link rel="alternate" hreflang="es" href="https://okzgn.com/es/articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/">
+	<link rel="alternate" hreflang="x-default" href="https://okzgn.com/articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/">
+
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="HTML, CSS y JS puros tienen todo lo necesario: sin dependencias interminables, sin paso de compilación, sin Web Components y con un mínimo de ataduras.">
+	<meta name="robots" content="index, follow, max-image-preview:large">
+	<meta name="author" content="OKZGN">
+
+	<meta property="article:published_time" content="2026-09-01T12:00:00Z">
+	<meta property="article:author" content="Elías Francisco Alvarado Soshina">
+
+	<meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#000d1a" media="(prefers-color-scheme: dark)">
+
+	<meta name="format-detection" content="telephone=no">
+
+	<meta property="og:title" content="¿Por qué no construir frameworks de frontend sobre HTML, CSS o JS puros?">
+	<meta property="og:description" content="HTML, CSS y JS puros tienen todo lo necesario: sin dependencias interminables, sin paso de compilación, sin Web Components y con un mínimo de ataduras.">
+	<meta property="og:image" content="https://okzgn.com/landscape.png">
+	<meta property="og:url" content="https://okzgn.com/es/articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/">
+	<meta property="og:site_name" content="OKZGN">
+	<meta property="og:type" content="article">
+	<meta property="og:locale" content="es_LA">
+	<meta property="og:locale:alternate" content="en_US">
+
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="¿Por qué no construir frameworks de frontend sobre HTML, CSS o JS puros?">
+	<meta name="twitter:description" content="HTML, CSS y JS puros tienen todo lo necesario: sin dependencias interminables, sin paso de compilación, sin Web Components y con un mínimo de ataduras.">
+	<meta name="twitter:image" content="https://okzgn.com/landscape.png">
+
+	<link rel="preload" href="../../../fonts/NotoSans-Regular-v1.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="../../../fonts/NotoSans-SemiBold-v1.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="../../../style_commons.css">
+	<link rel="stylesheet" href="../../../subpages.css">
+
+	<script src="../../../main_commons.js" defer></script>
+	<script src="../../../vendor/highlight-11.12.0.min.js" defer></script>
+	<script src="../../../articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/main.js" defer></script>
+
+	<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://okzgn.com/es/articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/"
+  },
+  "headline": "¿Por qué no construir frameworks de frontend sobre HTML, CSS o JS puros?",
+  "description": "HTML, CSS y JS puros tienen todo lo necesario: sin dependencias interminables, sin paso de compilación, sin Web Components y con un mínimo de ataduras.",
+  "image": "https://okzgn.com/landscape.png",
+  "url": "https://okzgn.com/es/articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/",
+  "datePublished": "2026-09-01T12:00:00Z",
+  "dateModified": "2026-10-29T18:03:15Z",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+  	"name": "Elías Francisco Alvarado Soshina",
+  	"url": "https://okzgn.com",
+  	"jobTitle": "Desarrollador de software sénior",
+  	"sameAs": ["https://github.com/okzgn", "https://www.npmjs.com/~elias_a_soshina"]
+  },
+  "publisher": {
+    "@type": "Organization",
+  	"name": "OKZGN",
+  	"url": "https://okzgn.com",
+  	"logo": {
+  	  "@type": "ImageObject",
+  	  "url": "https://okzgn.com/icon.png"
+  	}
+  }
+}
+	</script>
+
+</head>
+<body>
+	<a href="#content" class="cta-button skip-link">Saltar al contenido</a>
+	<header class="site-header" data-nosnippet>
+		<div class="container site-header-inner">
+			<a class="brand" href="/es/" aria-label="Inicio de OKZGN"><img src="../../../okzgn_logo_desktop.svg" width="315" height="70" alt="Logotipo de OKZGN"></a>
+			<nav class="site-nav" id="site-nav" aria-label="Principal">
+				<a href="/es/#articles">Artículos</a>
+				<a href="/es/#services">Servicios</a>
+				<a href="/es/#projects">Proyectos</a>
+				<a href="/es/#contact">Contacto</a>
+				<a class="site-lang" href="/articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/" hreflang="en" lang="en">English</a>
+			</nav>
+			<a class="cta-button btn-sm site-cta" href="/es/#contact"><span>Agendar consulta</span></a>
+			<button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir navegación"></button>
+		</div>
+	</header>
+	<main id="content" class="page">
+		<div class="container page-hero">
+			<nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/es/">Inicio</a><span aria-hidden="true">/</span><a href="/es/#articles">Artículos</a></nav>
+			<h1 class="main-title display">¿Por qué no construir frameworks de frontend sobre HTML, CSS o JS puros?</h1>
+			<p class="lead">Es posible: sin dependencias interminables, sin configurar un entorno de desarrollo, sin paso de compilación, sin necesidad de Web Components, con un mínimo de código repetitivo y de ataduras tecnológicas. HTML, CSS y JS puros tienen todo lo necesario y son estándares web, a diferencia de las sintaxis propias.</p>
+		</div>
+		<div class="container page-layout">
+			<nav class="toc" data-nosnippet aria-label="Tabla de contenido">
+				<div class="nav-title" aria-live="polite" aria-atomic="true">Tabla de contenido</div>
+				<button id="menu" type="button" aria-label="Abrir menú" aria-expanded="false"></button>
+				<div class="menu-list"><ol></ol></div>
+			</nav>
+            <article class="card">
+                <div class="paragraphs">
+                    <h2 id="it-is-possible">Es posible</h2>
+                    <p>Sin dependencias interminables, sin configurar un entorno de desarrollo, sin paso de compilación, sin necesidad de Web Components, con un mínimo de código repetitivo y de ataduras tecnológicas.</p>
+                    <p><strong>HTML, CSS y JS puros tienen todo lo necesario y son estándares web, a diferencia de las sintaxis propias.</strong></p>
+                    <h2 id="key-benefits">Beneficios clave</h2>
+                    <div>
+                        <ul role="list" class="lines lines-condensed">
+                            <li>Tamaño del bundle proporcional a la lógica.</li>
+                            <li>Hidratación consistente.</li>
+                            <li>Sin cambios incompatibles innecesarios.</li>
+                            <li>Mucha menos reactividad de caja negra.</li>
+                            <li>Menor riesgo de ataques a la cadena de suministro.</li>
+                            <li>Accesibilidad semántica nativa.</li>
+                            <li>Favorable para el SEO y con mejor indexación.</li>
+                            <li>Sin nichos: se aprenden estándares web transferibles.</li>
+                        </ul>
+                    </div>
+                    <h2 id="what-this-article-is-not">Lo que este artículo no es</h2>
+                    <p>Un llamado a cambiar de framework o a descartar otras técnicas; al fin y al cabo, las sintaxis propias de hoy pueden ser los estándares de mañana. Tampoco ignora los enormes desafíos, las necesidades serias de negocios y empresas, ni el valor real de las herramientas y los métodos actuales.</p>
+                    <h2 id="perspective">Perspectiva</h2>
+                    <p><strong>Los fundamentos del frontend moderno se analizaron desde este punto de vista:</strong> el de haber escrito código cercano al hardware (XDP, memoria compartida, C), profundizado en sistemas de bajo nivel (flujos de protocolos, interacciones con la RAM, Go), trabajado en optimizar operaciones centrales e identificar algoritmos de alto rendimiento (BM25, HNSW, djb2) y comparado el rendimiento de varios entornos de ejecución (PHP, Lua, Node, Wasm, Rust).</p>
+                    <h2 id="simplified-solution">Solución simplificada</h2>
+                    <p>Lo mencionado al principio (sobre lo que es posible) podría resolverse si la mayoría de los navegadores modernos o de los motores de JavaScript se actualizaran a una especificación reciente de ECMAScript con anotaciones de tipos (Type Annotations) nativas y retrocompatibilidad.<br> Pero las sintaxis propietarias o propias que se han inventado no son JS ni TS estándar; requieren transpiladores, optimizadores, compiladores, empaquetadores y demás (entender su funcionamiento interno y sus mecanismos es, sin duda, fascinante).</p>
+                    <h2 id="the-proposition">La propuesta</h2>
+                    <p><strong>Hay varios pasos que pueden omitirse entre el lenguaje de scripting, el framework y el desarrollo</strong> (tratados hasta aquí en este artículo, sin requerir ninguna actualización de las especificaciones de ES/TS), y entre el empaquetado, el intérprete y el usuario final (que siguen en un próximo artículo, donde las herramientas adicionales son opcionales).</p>
+                    <h2 id="focus-points">Puntos de enfoque</h2>
+                    <div>
+                        <ul role="list" class="lines">
+                            <li><strong>Punto 1:</strong> JavaScript/TypeScript como el lenguaje de scripting que hace el trabajo real y crea el framework que va por encima.</li>
+                            <li><strong>Punto 2:</strong> el framework, que ayuda a evitar el código repetitivo y hace más fácil y eficiente el trabajo con el lenguaje de scripting.</li>
+                            <li><strong>Punto 3:</strong> el desarrollo de componentes interrelacionados o independientes con el framework, para abstraer aún más la lógica, reducir el código repetitivo y reutilizar procesos.</li>
+                            <li><strong>Punto 4:</strong> la preparación y el empaquetado de los recursos del frontend en una salida optimizada para producción.</li>
+                        </ul>
+                    </div>
+                    <h2 id="steps-to-bypass">Pasos que se pueden omitir</h2>
+                    <i><strong>Nota:</strong> los enlaces marcados con <a href="#EXT"><sup>EXT</sup></a>, junto con los repositorios de GitHub referidos a lo largo del texto como <a href="#POC"><sup>POC</sup></a> o <a href="#GIT"><sup>GIT</sup></a>, apuntan a implementaciones que se muestran como evidencia de que el enfoque funciona, no como recomendaciones de herramientas de terceros; todas fueron desarrolladas por el autor de este artículo.</i>
+                    <h3 id="steps-to-bypass-between-points-1-and-2">Entre los puntos 1 y 2</h3>
+                    <div>
+                        <ul role="list" class="lines">
+                            <li>
+                                <strong>Contexto:</strong><br>
+                                <span>Para que un framework permita construir frontends e interfaces dinámicos, en tiempo real o interconectados, necesita estado, reactividad, componentes, enrutamiento, manejo de eventos, manipulación del DOM, capacidades HTTP y demás. Para lograrlo, ECMAScript y las API web ofrecen estas funciones de forma nativa desde ES5, ES6, ES2016+ y DOM Level 1–4.</span>
+                            </li>
+                            <li>
+                                <strong>Atajo:</strong><br>
+                                <span>Uso avanzado de primitivas nativas, de características y funciones ampliamente disponibles (Baseline) y de API, como las siguientes.</span>
+                                <ul role="list">
+                                    <li><h4 id="steps-to-bypass-between-points-1-and-2-state-reactivity">Estado y reactividad</h4><br>
+                                        <div class="rounded-box">
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy" target="_blank" rel="noopener noreferrer">Proxy</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Reflect" target="_blank" rel="noopener noreferrer">Reflect</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol" target="_blank" rel="noopener noreferrer">Symbol</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap" target="_blank" rel="noopener noreferrer">WeakMap</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakSet" target="_blank" rel="noopener noreferrer">WeakSet</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map" target="_blank" rel="noopener noreferrer">Map</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set" target="_blank" rel="noopener noreferrer">Set</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create" target="_blank" rel="noopener noreferrer">Object.create</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty" target="_blank" rel="noopener noreferrer">Object.defineProperty</a></code>,
+                                            <code>...</code>
+                                        </div>
+                                        <em>Implementado en <a href="https://estructura.okzgn.com/extensions/reactive/"><strong>Reactive</strong></a><a href="#EXT"><sup>EXT</sup></a> con ES6+.</em>
+                                    </li>
+                                    <li><h4 id="steps-to-bypass-between-points-1-and-2-dom-events-templating">DOM, eventos y plantillas</h4><br>
+                                        <div class="rounded-box">
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver" target="_blank" rel="noopener noreferrer">MutationObserver</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver" target="_blank" rel="noopener noreferrer">IntersectionObserver</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment" target="_blank" rel="noopener noreferrer">DocumentFragment</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLTemplateElement" target="_blank" rel="noopener noreferrer">HTMLTemplateElement</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/TreeWalker" target="_blank" rel="noopener noreferrer">TreeWalker</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter" target="_blank" rel="noopener noreferrer">NodeFilter</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node" target="_blank" rel="noopener noreferrer">Node</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget" target="_blank" rel="noopener noreferrer">EventTarget</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/getComputedStyle" target="_blank" rel="noopener noreferrer">getComputedStyle</a></code>,
+                                            <code>...</code>
+                                        </div>
+                                        <em>Implementado en <a href="https://estructura.okzgn.com/extensions/dom/"><strong>DOM</strong></a><a href="#EXT"><sup>EXT</sup></a>, <a href="https://estructura.okzgn.com/extensions/events/"><strong>Events</strong></a><a href="#EXT"><sup>EXT</sup></a> y <a href="https://estructura.okzgn.com/extensions/handlers/"><strong>Handlers</strong></a><a href="#EXT"><sup>EXT</sup></a> con ES6+.</em>
+                                    </li>
+                                    <li><h4 id="steps-to-bypass-between-points-1-and-2-routing-navigation">Enrutamiento y navegación</h4><br>
+                                        <div class="rounded-box">
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/History_API" target="_blank" rel="noopener noreferrer">History API</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/Location" target="_blank" rel="noopener noreferrer">Location</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/URL" target="_blank" rel="noopener noreferrer">URL</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams" target="_blank" rel="noopener noreferrer">URLSearchParams</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/popstate_event" target="_blank" rel="noopener noreferrer">popstate</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/decodeURIComponent" target="_blank" rel="noopener noreferrer">decodeURIComponent</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/structuredClone" target="_blank" rel="noopener noreferrer">structuredClone</a></code>,
+                                            <code>...</code>
+                                        </div>
+                                        <em>Implementado en <a href="https://estructura.okzgn.com/extensions/routing/"><strong>Routing</strong></a><a href="#EXT"><sup>EXT</sup></a> con ES6+.</em>
+                                    </li>
+                                    <li><h4 id="steps-to-bypass-between-points-1-and-2-asynchronous-orchestration">Asincronía y orquestación</h4><br>
+                                        <div class="rounded-box">
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener noreferrer">Promise</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/queueMicrotask" target="_blank" rel="noopener noreferrer">queueMicrotask</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame" target="_blank" rel="noopener noreferrer">requestAnimationFrame</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/fetch" target="_blank" rel="noopener noreferrer">fetch</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController" target="_blank" rel="noopener noreferrer">AbortController</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/Blob" target="_blank" rel="noopener noreferrer">Blob</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/URL" target="_blank" rel="noopener noreferrer">URL</a></code>,
+                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest" target="_blank" rel="noopener noreferrer">XMLHttpRequest</a></code>,
+                                            <code>...</code>
+                                        </div>
+                                        <em>Implementado en <a href="https://estructura.okzgn.com/extensions/http/"><strong>HTTP</strong></a><a href="#EXT"><sup>EXT</sup></a> y <a href="https://estructura.okzgn.com/extensions/components/"><strong>Components</strong></a><a href="#EXT"><sup>EXT</sup></a> con ES6+.</em>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <h3 id="steps-to-bypass-between-points-2-and-3">Entre los puntos 2 y 3</h3>
+                    <div>
+                        <ul role="list" class="lines">
+                            <li><strong>Contexto:</strong><br> Los problemas recurrentes del desarrollo de interfaces se resuelven con componentes bien organizados y reutilizables; una gestión eficiente del estado, centralizada o descentralizada; actualizaciones del DOM sincronizadas y granulares; control del enrutamiento sin recargar la página, coordinado con la interfaz; y convenciones que facilitan la colaboración interoperable.<br><strong>Eso puede lograrse sin fricciones con:</strong> HTML nativo, datos en memoria con ámbito de JS, reactividad del DOM basada en eventos y por lotes, interfaces aisladas y completas del ciclo de vida del enrutamiento, y convenciones de HTML, CSS y JS conformes a los estándares, con un mínimo de pautas.</li>
+                            <li><h4 id="steps-to-bypass-between-points-2-and-3-well-organized-reusable-components">Componentes bien organizados y reutilizables</h4><br>
+                                <ul role="list">
+                                    <li>
+                                        <strong>Contexto específico:</strong><br>
+                                        <span>«Componentes bien organizados» es una expresión ambigua y subjetiva. Muchos prefieren componentes precompilados o empaquetados y fusionados en un único recurso (lo que optimiza el rendimiento de red), pero el bundle resultante no es reutilizable por sí mismo (normalmente por la minificación y la ofuscación); solo lo son los componentes fuente previos al empaquetado.<br><br>También hay otros factores que considerar según la complejidad de la aplicación que forman estos componentes, o incluso el estilo de organización, como estructurarlos de modo que tanto los modelos o agentes de IA como los equipos de desarrollo puedan aprovecharlos de manera consistente, coherente y escalable.<br><br><strong>Los datos que consumen los componentes son, en definitiva, más valiosos que los propios componentes.</strong> Además, los componentes pueden obtenerse bajo demanda mediante solicitudes firmadas o autenticadas cuando haga falta proteger el origen del código fuente, la propiedad intelectual o los recursos, de forma totalmente desacoplada de cómo se organizan o reutilizan.<br><br>Aunque los Web Components son una solución sólida, son menos flexibles que el HTML puro. Por ejemplo, limitar los estilos a un solo componente no siempre es deseable: a menudo los estilos deben propagarse en cascada de forma global o afectar a otros componentes (como los contenedores de áreas específicas de la maquetación o los elementos residuales). El HTML estándar también tiene una curva de aprendizaje menor y es favorable para el SEO por naturaleza, lo que evita capas adicionales de prerrenderizado o la necesidad de «enseñar» a los navegadores web, bots y scrapers qué significan realmente los elementos.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Atajo:</strong><br>
+                                        <span>HTML ofrece de forma nativa mecanismos tradicionales y ampliamente compatibles para cargar componentes, lo que suele bastar en muchos escenarios, como los atributos <code>defer</code>, <code>async</code> y <code>type="module"</code> (diferido) de la etiqueta <code>script</code>, además de la ejecución síncrona estándar:</span>
+                                        <div class="rounded-box">
+                                            <pre><code tabindex="0" class="language-html">&lt;script src="./main.sync.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                            <pre><code tabindex="0" class="language-html">&lt;script defer src="./html.complete.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                            <pre><code tabindex="0" class="language-html">&lt;script type="module" src="./html.complete.2.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                            <pre><code tabindex="0" class="language-html">&lt;script async src="./independent.load.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                            <pre><code tabindex="0" class="language-html">&lt;script async type="module" src="./independent.load.2.js"&gt;&lt;/script&gt;</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                        </div>
+                                        <span>Cuando se requiere una sincronización precisa de los componentes (como gestionar el orden de ejecución o las dependencias entre componentes), pueden implementarse con ES6+ patrones como el «sistema de resolución de recursos compartidos con condiciones de barrera y de finalización»:</span>
+                                        <div class="rounded-box">
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/class" target="_blank" rel="noopener noreferrer">class</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener noreferrer">Promise</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all" target="_blank" rel="noopener noreferrer">Promise.all</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/queueMicrotask" target="_blank" rel="noopener noreferrer">queueMicrotask</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener noreferrer">Array</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty" target="_blank" rel="noopener noreferrer">Object.defineProperty</a></code>,
+                                          <code>...</code>
+                                        </div>
+                                        <h5 id="steps-to-bypass-between-points-2-and-3-well-organized-reusable-components-minimal-implementation">Implementación mínima</h5>
+                                        <strong>Ejecución asíncrona coordinada de componentes, encadenamiento de dependencias y propagación de errores (<a target="_blank" rel="noopener noreferrer" href="../../../articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/test.component.html">ver demostración</a>).</strong>
+                                        <div class="rounded-box">
+<pre><code tabindex="0" class="language-javascript">const Queue = {
+  state: false,
+  load: [],
+  pending: [],
+  fail: [],
+
+  unlockQueue: () =&gt; {
+    Queue.state = false;
+    if (Queue.load.length &gt; 0 || Queue.pending.length &gt; 0) {
+      Queue.process();
+    }
+  },
+
+  flushLoad: () =&gt; {
+    const gates = Queue.load.splice(0);
+    for (const loadFn of gates) {
+      try {
+        Queue.pending.push(loadFn());
+      }
+      catch (e) {
+        console.error('Component error:', e);
+      }
+    }
+  },
+
+  execute: () =&gt; {
+    const toProcess = Queue.pending.splice(0);
+
+    return Promise.all(toProcess).then(() =&gt; {
+      if (Queue.load.length &gt; 0 || Queue.pending.length &gt; 0) {
+        Queue.flushLoad();
+        return Queue.execute();
+      }
+
+      const fails = Queue.fail.splice(0);
+      return fails.reduce((promise, failFn) =&gt; {
+        return promise.then(() =&gt; failFn()).catch(Queue.unhandledFail);
+      }, Promise.resolve());
+    });
+  },
+
+  process: () =&gt; {
+    Queue.flushLoad();
+
+    if (!Queue.state &amp;&amp; Queue.pending.length &gt; 0) {
+      Queue.state = true;
+
+      queueMicrotask(() =&gt; {
+        Queue.execute()
+        .then(Queue.unlockQueue, (errorResponse) =&gt; {
+          Queue.unlockQueue();
+          Queue.unhandledFail(errorResponse);
+        });
+      });
+    }
+  },
+
+  unhandledFail: (errorResponse) =&gt; {
+    console.error('Unhandled Fail:', errorResponse);
+  }
+};
+
+class Component {
+    constructor(name, fn) {
+        this.name = name;
+
+        const fails = [];
+        this.fail = (failFn) =&gt; {
+          fails.push(failFn);
+
+          return this;
+        };
+
+        let current = Promise.resolve(name);
+        let error = false;
+        let lastError = null;
+
+        this.load = (loadFn) =&gt; {
+          let openGate;
+          const gate = new Promise((resolve) =&gt; {
+            openGate = resolve;
+          });
+
+          const currentFirst = (current = current
+          .then((prevResult) =&gt; gate.then(() =&gt; prevResult))
+          .then((result) =&gt; {
+            if (error) {
+              return;
+            }
+            return loadFn(result);
+          })
+          .catch((e) =&gt; {
+            if (!error) {
+              error = true;
+              lastError = e;
+
+              Queue.fail.push(() =&gt; {
+                return fails.reduce(
+                  (promise, failFn) =&gt; promise.then((prevResult) =&gt; {
+                    return Promise.resolve(failFn(prevResult)).then((errorResult) =&gt; {
+                      return errorResult === undefined ? prevResult : errorResult;
+                    });
+                  }),
+                  Promise.resolve(e)
+                );
+              });
+            }
+          }));
+
+          Queue.load.push(() =&gt; {
+            openGate();
+            return currentFirst;
+          });
+
+          Queue.process();
+          return this;
+        }
+
+        if (typeof fn === 'function') {
+          this.load(fn);
+        }
+
+        Object.defineProperty(this, 'ok', {
+          get: () =&gt; current.then((result) =&gt; {
+            if (error) {
+              return Promise.reject(lastError);
+            }
+            return result;
+          }),
+          configurable: false
+        });
+    }
+}</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                        </div>
+                                        <span>Nótese que la implementación mínima anterior resuelve el problema de sincronizar dependencias asíncronas, ya que cada componente suele requerir lógica (JS), marcado (HTML) y estilos (CSS), que pueden cargarse mediante <code>import()</code>, <code>fetch()</code> o <code>XMLHttpRequest</code> dentro de la lógica de <code>new Component()</code> y luego envolverse en un <code>Web Component</code> para inyectar el HTML y el CSS mediante <code>&lt;template&gt;</code> y <code>&lt;style&gt;</code> con <code>Shadow DOM</code>, en JavaScript moderno.</span>
+                                        <strong>Esto también puede lograrse igual de bien con ES6: véanse los patrones adicionales al final de los siguientes ejemplos de uso.</strong>
+                                        <h5 id="steps-to-bypass-between-points-2-and-3-well-organized-reusable-components-usage-example">Ejemplo de uso</h5>
+                                        <div class="rounded-box">
+<pre><code tabindex="0" class="language-javascript">const CompA = new Component('CompA', () =&gt; {
+    console.log('1');
+})
+.load(() =&gt; {
+    const CompB = new Component('CompB', () =&gt; {
+        console.log('2');
+        throw new Error('Something went wrong.');
+    });
+
+    return CompB.ok;
+});
+
+// This example uses async/await (ES2017+) for convenience,
+// but it is not required.
+const CompC = new Component('CompC', async () =&gt; {
+    const req = await fetch('./test/data.json');
+
+    if (!req.ok) {
+        throw new Error('Request failed: ' + req.status);
+    }
+
+    return await req.json();
+})
+.load((r) =&gt; {
+    console.log(3);
+    console.info('JSON Request:', r, '...');
+    return r;
+})
+.fail((e) =&gt; {
+    console.warn('CompC failed:', e);
+});
+
+// Listen to component completion or errors via the .ok promise
+CompA.ok.then((r) =&gt; {
+    console.info('Result A:', r);
+})
+.catch((e) =&gt; {
+    console.error('Error A:', e);
+});
+
+CompC.ok.then((r) =&gt; {
+    console.info('Result C:', r);
+})
+.catch((e) =&gt; {
+    console.error('Error C:', e);
+});</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                        </div>
+                                        <span>Opcionalmente, puede verse el patrón de «sincronización asíncrona basada en Proxy», en el que los componentes se declaran en el HTML principal mediante atributos <code>data-*</code>, se obtienen automáticamente bajo demanda desde endpoints autoalojados o CDN, se estructuran en directorios dedicados (<code>name/style.css</code>, <code>name/component.html</code>, <code>name/functionality.js</code>) y son sincronizados, orquestados e inyectados automáticamente por el framework prototipo implementado en <a rel="noopener noreferrer" target="_blank" href="https://github.com/okzgn/componentes-prototype-2025-js"><strong>Components Prototype</strong></a><a href="#POC"><sup>POC</sup></a> (ES6+). También pueden explorarse patrones avanzados con otra implementación en <a href="https://estructura.okzgn.com/extensions/components/"><strong>Components</strong></a><a href="#EXT"><sup>EXT</sup></a> (RC2, ES6+).</span>
+                                        <br>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li><h4 id="steps-to-bypass-between-points-2-and-3-efficient-centralized-or-decentralized-state-management">Gestión eficiente del estado, centralizada o descentralizada</h4><br>
+                                <ul role="list">
+                                    <li>
+                                        <strong>Contexto específico:</strong><br>
+                                        <span>En esencia, <strong>la gestión del estado recibe e integra datos, controla cómo se leen y se escriben (aplicando reglas, opcionalmente) y suele emitir eventos para notificar las mutaciones</strong>, sin contar paradigmas avanzados como las máquinas de estados finitos, el modelo de actores, el event sourcing u otros que implican programación declarativa.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Atajo:</strong><br>
+                                        <span><code>Proxy</code> ofrece todo lo necesario para establecer un ciclo de vida del estado completo y predecible, y evita recrear objetos innecesariamente durante las mutaciones. Los árboles de estado observables en profundidad, los interceptores del ciclo de vida (<code>onGet</code>, <code>onSet</code>, <code>onDelete</code>) y la caché de referencias pueden implementarse de forma nativa con ES6+:</span>
+                                        <div class="rounded-box">
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy" target="_blank" rel="noopener noreferrer">Proxy</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Reflect" target="_blank" rel="noopener noreferrer">Reflect</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap" target="_blank" rel="noopener noreferrer">WeakMap</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create" target="_blank" rel="noopener noreferrer">Object.create</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign" target="_blank" rel="noopener noreferrer">Object.assign</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol" target="_blank" rel="noopener noreferrer">Symbol</a></code>,
+                                          <code>...</code>
+                                        </div>
+                                        <h5 id="steps-to-bypass-between-points-2-and-3-efficient-centralized-or-decentralized-state-management-minimal-implementation">Implementación mínima</h5>
+                                        <strong>Árbol de estado profundo y observable, con hooks granulares de mutación y preservación de la identidad (<a rel="noopener noreferrer" href="#steps-to-bypass-between-points-2-and-3-synchronized-granular-dom-updates-minimal-implementation">ver demostración combinada con las actualizaciones sincronizadas del DOM</a>).</strong>
+                                        <div class="rounded-box">
+<pre><code tabindex="0" class="language-javascript">const StateHandlers = (options, path, cache) =&gt; {
+  return {
+    get: (_data, property, receiver) =&gt; {
+      const value = Reflect.get(_data, property, receiver);
+
+      // Pass symbols through unmodified
+      if (typeof property === 'symbol') {
+          return value;
+      }
+
+      (!options.onGet || options.onGet({ type: 'get', value, path: path.concat(property) }));
+
+      if (value !== null &amp;&amp; typeof value === 'object') {
+          return State(Object.assign({}, options, { data: value }), path.concat(property), cache);
+      }
+      return value;
+    },
+
+    set: (_data, property, value, receiver) =&gt; {
+      const oldValue = _data[property];
+      const success = Reflect.set(_data, property, value, receiver);
+
+      if (success &amp;&amp; oldValue !== value) {
+          (!options.onSet || options.onSet({ type: 'set', oldValue, value, path: path.concat(property) }));
+      }
+      return success;
+    },
+
+    deleteProperty: (_data, property) =&gt; {
+      const exists = property in _data;
+      const oldValue = _data[property];
+      const success = Reflect.deleteProperty(_data, property);
+
+      if (exists &amp;&amp; success) {
+          (!options.onDelete || options.onDelete({ type: 'delete', oldValue, path: path.concat(property) }));
+      }
+      return success;
+    }
+  }
+};
+
+function State(options = {}, path = [], cache = new WeakMap()) {
+    // In-scope secure state with flexibility to use external objects (risk of external mutation)
+    const data = options.data || Object.create(null);
+
+    // Reuse existing proxy for identity preservation and to avoid memory leaks
+    if (cache.has(data)) {
+        return cache.get(data);
+    }
+
+    const proxy = new Proxy(data, StateHandlers(options, path, cache));
+    cache.set(data, proxy);
+    return proxy;
+}</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                        </div>
+                                        <span>Combinar la implementación mínima anterior con <code>CustomEvent</code>, <code>EventTarget</code> y <code>dispatchEvent()</code> en los hooks de cambio de estado logra de forma nativa el patrón publicador/suscriptor en JavaScript moderno.</span>
+                                        <h5 id="steps-to-bypass-between-points-2-and-3-efficient-centralized-or-decentralized-state-management-usage-example">Ejemplo de uso</h5>
+                                        <div class="rounded-box">
+<pre><code tabindex="0" class="language-javascript">const state = State({
+    onSet: (mutation) =&gt; {
+        console.log(mutation.type, mutation.path, mutation.value, mutation.oldValue);
+    },
+
+    onDelete: (mutation) =&gt; {
+        console.log(mutation.type, mutation.path, mutation.value, mutation.oldValue);
+    }
+});
+
+state.name = 'John';
+// set (1)["name"] John undefined
+
+delete state.name;
+// delete (1)["name"] undefined John
+</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                        </div>
+                                        <span>También pueden explorarse otros patrones, como la «autovivificación segura», con protecciones contra la contaminación de prototipos, seguimiento de los métodos mutadores de arreglos y límites de profundidad, implementada en <a rel="noopener noreferrer" target="_blank" href="https://github.com/okzgn/dx-object-js"><strong>DXObject</strong></a><a href="#GIT"><sup>GIT</sup></a> (RC3, ESM, ES6+), y los patrones de almacén reactivo implementados en <a href="https://estructura.okzgn.com/extensions/reactive/"><strong>Reactive</strong></a><a href="#EXT"><sup>EXT</sup></a> (RC1, ES6+).</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li><h4 id="steps-to-bypass-between-points-2-and-3-synchronized-granular-dom-updates">Actualizaciones del DOM sincronizadas y granulares</h4><br>
+                                <ul role="list">
+                                    <li>
+                                        <strong>Contexto específico:</strong><br>
+                                        <span>Este patrón suele usarse para vincular nodos del DOM con las variables de estado internas de la aplicación y gestionar su ciclo de vida a través del montaje, el desmontaje y los cambios de estado. <strong>Las implementaciones defectuosas pueden causar rápidamente tirones en la interfaz o fugas de memoria graves</strong>, sobre todo en ciclos de montaje y desmontaje de nodos de alta frecuencia, lo que exige una optimización rigurosa. <strong>Las actualizaciones granulares requieren un seguimiento preciso de las referencias y una limpieza automática cuando los elementos salen del árbol del DOM</strong>.<br><br>Más allá de la vinculación básica del estado, también se usa con frecuencia para integrar bibliotecas imperativas de terceros, gestionar API del navegador (como los Observers), manejar el confinamiento del foco y los flujos de accesibilidad, implementar interacciones complejas, como la detección de clics fuera de un elemento y el arrastrar y soltar, y ejecutar animaciones imperativas para evitar la sobrecarga del renderizado.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Atajo:</strong><br>
+                                        <span><code>MutationObserver</code> puede usarse para recorrer el HTML inicial, analizar los nodos y mapearlos, ya que no depende de <code>DOMContentLoaded</code> y permite capturar la fase de creación de todos los nodos del <code>document</code>. Con los ajustes y optimizaciones necesarios, puede controlar con precisión todo lo que ocurre en el DOM de forma asíncrona, pero síncrona para las actualizaciones por lotes con <code>queueMicrotask</code> o <code>requestAnimationFrame</code>, según el tipo de actualización. Esto puede implementarse de forma nativa (<strong>solo para HTML</strong>) con ES6+:</span>
+                                        <div class="rounded-box">
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver" target="_blank" rel="noopener noreferrer">MutationObserver</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame" target="_blank" rel="noopener noreferrer">requestAnimationFrame</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/queueMicrotask" target="_blank" rel="noopener noreferrer">queueMicrotask</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node" target="_blank" rel="noopener noreferrer">Node</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Reflect" target="_blank" rel="noopener noreferrer">Reflect</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap" target="_blank" rel="noopener noreferrer">WeakMap</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakSet" target="_blank" rel="noopener noreferrer">WeakSet</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map" target="_blank" rel="noopener noreferrer">Map</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set" target="_blank" rel="noopener noreferrer">Set</a></code>,
+                                          <code>...</code>
+                                        </div>
+                                        <h5 id="steps-to-bypass-between-points-2-and-3-synchronized-granular-dom-updates-minimal-implementation">Implementación mínima</h5>
+                                        <strong>Mapeo granular de nodos del DOM, vinculación del estado y actualizaciones de contenido por lotes (<a target="_blank" rel="noopener noreferrer" href="../../../articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/test.updater.html">ver demostración</a>).</strong>
+                                        <div class="rounded-box">
+<pre><code tabindex="0" class="language-javascript">const UpdaterExcludedNodes = new Set([
+    '#document-fragment',
+
+    'SCRIPT', 'STYLE', 'LINK', 'NOSCRIPT',
+    'META', 'BASE', 'TITLE',
+    'TEMPLATE', 'SLOT',
+    'IFRAME', 'OBJECT', 'EMBED',
+    'SOURCE', 'TRACK', 'PORTAL',
+    'CANVAS', 'SVG', 'MATH', 'svg', 'math',
+    'semantics', 'annotation', 'annotation-xml',
+
+    'script', 'style', 'link', 'desc', 'title',
+    'metadata', 'defs', 'symbol', 'clipPath',
+    'mask', 'pattern', 'foreignObject', 'g',
+    'path', 'rect', 'circle', 'line', 'polygon',
+    'use', 'text', 'polyline', 'ellipse', 'image',
+    'tspan', 'linearGradient', 'radialGradient',
+    'stop', 'marker', 'filter',
+]);
+
+function UpdaterStart(targetNode, handlers) {
+    function Updater(mutations) {
+        for (const mutation of mutations) {
+            let target = mutation.target;
+            switch (mutation.type) {
+                case 'attributes': {
+                    if (!IncludedNodes.has(target)) {
+                        break;
+                    }
+
+                    const attributeName = mutation.attributeName;
+                    const nodeAttributes = IncludedAttrs.get(target);
+                    const oldValue = nodeAttributes[attributeName];
+                    const newValue = target.getAttribute(attributeName);
+
+                    if (oldValue === newValue) {
+                        break;
+                    }
+
+                    if (oldValue === undefined) {
+                        nodeAttributes[attributeName] = newValue;
+                        handlers.attributes.added(target, attributeName, newValue, oldValue);
+                    }
+                    else if (newValue === null) {
+                        Reflect.deleteProperty(nodeAttributes, attributeName);
+                        handlers.attributes.removed(target, attributeName, newValue, oldValue);
+                    }
+                    else {
+                        nodeAttributes[attributeName] = newValue;
+                        handlers.attributes.modified(target, attributeName, newValue, oldValue);
+                    }
+                    break;
+                }
+
+                case 'characterData': {
+                    if (!IncludedNodes.has(target)) {
+                        break;
+                    }
+
+                    let oldValue = IncludedCommentsAndTexts.get(target);
+
+                    if (oldValue === target.data || !handlers.characterData[target.nodeType]) {
+                        break;
+                    }
+
+                    IncludedCommentsAndTexts.set(target, target.data);
+                    handlers.characterData[target.nodeType].modified(target, target.data, oldValue);
+                    break;
+                }
+
+                case 'childList': {
+                    if (UpdaterExcludedNodes.has(target.nodeName) || !IncludedNodes.has(target)) {
+                        break;
+                    }
+
+                    if (mutation.removedNodes.length) {
+                        ProcessNodes(target, mutation.removedNodes, 'removed');
+                    }
+
+                    if (mutation.addedNodes.length) {
+                        ProcessNodes(target, mutation.addedNodes, 'added');
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+    function ProcessNodes(parentNode, nodes, action) {
+        for (let i = 0; i &lt; nodes.length; i++) {
+            ProcessTree(parentNode, nodes[i], action);
+        }
+    }
+
+    function ProcessTree(parentNode, rootNode, action) {
+        const added = (action === 'added');
+        if (UpdaterExcludedNodes.has(rootNode.nodeName) ||
+            (added &amp;&amp; IncludedNodes.get(rootNode) === parentNode) ||
+            (!added &amp;&amp; !IncludedNodes.has(rootNode))) {
+            return;
+        }
+
+        const type = rootNode.nodeType;
+        switch (type) {
+            case Node.COMMENT_NODE:
+            case Node.TEXT_NODE:
+                if (added) {
+                    IncludedNodes.set(rootNode, parentNode);
+                    IncludedCommentsAndTexts.set(rootNode, rootNode.data);
+                    handlers.childList[type][action](rootNode, parentNode, rootNode.data);
+                }
+                else {
+                    handlers.childList[type][action](rootNode, parentNode, IncludedCommentsAndTexts.get(rootNode));
+                    IncludedCommentsAndTexts.delete(rootNode);
+                    IncludedNodes.delete(rootNode);
+                }
+            break;
+
+            case Node.ELEMENT_NODE:
+                const hasAttrs = handlers.attributes &amp;&amp; rootNode.hasAttributes();
+
+                if (added) {
+                    IncludedNodes.set(rootNode, parentNode);
+                    handlers.childList[type][action](rootNode, parentNode);
+
+                    let attrs = Object.create(null);
+                    IncludedAttrs.set(rootNode, attrs);
+
+                    if (hasAttrs) {
+                        for (const attr of rootNode.attributes) {
+                            attrs[attr.name] = attr.value;
+                            handlers.attributes.added(rootNode, attr.name, attr.value, undefined);
+                        }
+                    }
+                }
+
+                try {
+                    let child = rootNode.firstChild;
+                    while (child) {
+                        const current = child.nextSibling;
+                        ProcessTree(rootNode, child, action);
+                        child = current;
+                    }
+                }
+                catch (e) {
+                    if (e instanceof RangeError) {
+                        throw new Error('Updater &gt; ProcessTree: ' + e.message);
+                    }
+                    throw e;
+                }
+
+                if (!added) {
+                    if (hasAttrs) {
+                        for (const attr of rootNode.attributes) {
+                            handlers.attributes.removed(rootNode, attr.name, null, attr.value);
+                        }
+                    }
+
+                    IncludedAttrs.delete(rootNode);
+
+                    handlers.childList[type][action](rootNode, parentNode);
+                    IncludedNodes.delete(rootNode);
+                }
+        }
+    }
+
+    const IncludedCommentsAndTexts = new WeakMap();
+    const IncludedAttrs = new WeakMap();
+    const IncludedNodes = new WeakMap();
+
+    try {
+        const ObserverConfig = Object.create(null);
+        ObserverConfig.subtree = true;
+
+        try {
+            ObserverConfig.attributes = !!handlers.attributes;
+            if (ObserverConfig.attributes) {
+                if(!(handlers.attributes.added &amp;&amp; handlers.attributes.removed &amp;&amp; handlers.attributes.modified)) {
+                    throw new Error('attributes: added, removed, modified required functions.');
+                }
+            }
+
+            ObserverConfig.characterData = !!handlers.characterData;
+            if (ObserverConfig.characterData) {
+                if (!(handlers.characterData[Node.COMMENT_NODE].modified &amp;&amp; handlers.characterData[Node.TEXT_NODE].modified)) {
+                    throw new Error('characterData: [Node.COMMENT_NODE].modified &amp;&amp; [Node.TEXT_NODE].modified required functions.');
+                }
+            }
+
+            ObserverConfig.childList = !!handlers.childList;
+            if (ObserverConfig.childList) {
+                if (!(handlers.childList[Node.COMMENT_NODE].added &amp;&amp; handlers.childList[Node.COMMENT_NODE].removed &amp;&amp;
+                    handlers.childList[Node.TEXT_NODE].added &amp;&amp; handlers.childList[Node.TEXT_NODE].removed &amp;&amp;
+                    handlers.childList[Node.ELEMENT_NODE].added &amp;&amp; handlers.childList[Node.ELEMENT_NODE].removed)
+                ) {
+                    throw new Error('childList: [Node.ELEMENT_NODE], [Node.TEXT_NODE], [Node.COMMENT_NODE] each with added &amp;&amp; removed required functions.');
+                }
+            }
+        }
+        catch (e) {
+            throw new Error('ObserverConfig: ' + e.message);
+        }
+
+        const Observer = new MutationObserver(Updater);
+        Observer.observe(targetNode, ObserverConfig);
+
+        if (targetNode.nodeType === Node.DOCUMENT_NODE) {
+            IncludedNodes.set(targetNode, null);
+            if (targetNode.documentElement) {
+                ProcessTree(targetNode, targetNode.documentElement, 'added');
+            }
+            return Observer;
+        }
+
+        ProcessTree(targetNode.parentNode, targetNode, 'added');
+        return Observer;
+    }
+    catch (e) {
+        throw new Error('UpdaterStart &gt; Observer &gt; Initialization: ' + e.message);
+    }
+}</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                        </div>
+                                        <span>Nótese que <strong>la implementación mínima anterior está pensada sobre todo para el análisis, el mapeo y la vinculación iniciales del DOM</strong>, seguidos de una llamada a <code>disconnect()</code> una vez cargada por completo la aplicación. Si se manejan decenas de miles de variables reactivas vinculadas a nodos, <strong>conviene consultar estas otras demostraciones para evaluar su viabilidad: <a target="_blank" rel="noopener noreferrer" href="../../../articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/test.updater.x100.html">x100</a>, <a target="_blank" rel="noopener noreferrer" href="../../../articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/test.updater.x1000.html">x1000</a>, <a target="_blank" rel="noopener noreferrer" href="../../../articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/test.updater.x5000.html">x5000</a>, <a target="_blank" rel="noopener noreferrer" href="../../../articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/test.updater.x10000.html">x10000</a>, <a target="_blank" rel="noopener noreferrer" href="../../../articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/test.updater.x50000.html">x50000</a>.</strong> <strong>Probada con éxito hasta x10000 sin tirones en la interfaz</strong> en hardware de gama de entrada y antiguo (por ejemplo, un Samsung A12 y portátiles con APU AMD A8).</span>
+                                        <h5 id="steps-to-bypass-between-points-2-and-3-synchronized-granular-dom-updates-usage-example">Ejemplo de uso</h5>
+                                        <div class="rounded-box">
+                                            <strong class="code-label">JavaScript</strong>
+<pre><code tabindex="0" class="language-javascript">const XVars_prefix = '${';
+const XVars_postfix = '}';
+const XVarsNamesRE = /[^a-z_0-9]/i;
+const XVarsNodes = new WeakMap();
+const XVarsSuscriptors = new Map();
+const XElementDataStr = 'data-x';
+const XElements = new WeakSet();
+
+const UpdaterObserver = UpdaterStart(document, {
+    childList: {
+        [Node.ELEMENT_NODE]: {
+            added: (elementNode, parentNode) =&gt; {
+                const hasX = elementNode.hasAttribute(XElementDataStr);
+                if (hasX) {
+                console.log('X ELEMENT ADDED:', elementNode);
+                XElements.add(elementNode);
+                }
+            },
+            removed: (elementNode, parentNode) =&gt; {
+                if (XElements.has(elementNode)) {
+                XElements.delete(elementNode);
+                console.log('X ELEMENT REMOVED:', elementNode);
+                }
+            }
+        },
+
+        [Node.COMMENT_NODE]: {
+            added: (commentNode, parentNode, newValue) =&gt; {
+                // console.log('COMMENT ADD:', commentNode, parentNode, newValue);
+            },
+            removed: (commentNode, parentNode, oldValue) =&gt; {
+                // console.log('COMMENT DEL:', commentNode, parentNode, oldValue);
+            }
+        },
+
+        [Node.TEXT_NODE]: {
+            added: (textNode, parentNode, newValue) =&gt; {
+                if (newValue.trim() === '') { return; }
+
+                const XParent = parentNode.closest('[' + XElementDataStr + ']');
+                if (XParent &amp;&amp; XElements.has(XParent) &amp;&amp; newValue.includes(XVars_prefix)) {
+                const varsList = [];
+                const varsTemplate = [];
+                const vars = newValue
+                    .split(XVars_prefix)
+                    .reduce((array, str) =&gt; {
+                    if (str.includes(XVars_postfix)){
+                        let varPos = str.indexOf(XVars_postfix) + 1;
+                        let varName = str.slice(0, varPos - 1);
+
+                        if (!XVarsNamesRE.test(varName)) {
+                        varsList.push(varName);
+                        varsTemplate.push(() =&gt; { return XState[varName]; });
+                        varsTemplate.push(str.slice(varPos));
+                        return array.concat(str);
+                        }
+                    }
+
+                    varsTemplate.push(str);
+                    return array.concat(str);
+                    }, []);
+
+                if (varsList.length) {
+                    for (let varName of varsList) {
+                    if (!XVarsSuscriptors.has(varName)) {
+                        XVarsSuscriptors.set(varName, new Set());
+                    }
+
+                    const xVarSuscriptor = XVarsSuscriptors.get(varName);
+                    if (!xVarSuscriptor.has(textNode)){
+                        xVarSuscriptor.add(textNode);
+                    }
+
+                    if (!XVarsNodes.has(textNode)) {
+                        XVarsNodes.set(textNode, varsTemplate);
+                    }
+                    }
+
+                    console.log('X TEXT ADD:', varsList, varsTemplate);
+                    for (let varName of varsList) {
+                    XState[varName] = XState[varName] || '';
+                    }
+                }
+                }
+            },
+            removed: (textNode, parentNode, oldValue) =&gt; {
+                // console.log('TEXT DEL:', textNode, parentNode, oldValue);
+                for (const [varName, nodeSet] of XVarsSuscriptors.entries()) {
+                    nodeSet.delete(textNode);
+                    if (nodeSet.size === 0) {
+                        XVarsSuscriptors.delete(varName);
+                    }
+                }
+            }
+        }
+    }
+});
+
+let XStateBatchState = false;
+let XStateBatch = new Set();
+const XState = State({
+    onSet: (mutation) =&gt; {
+    const xVarName = mutation.path[0];
+
+    if (XVarsSuscriptors.has(xVarName)) {
+        const subs = XVarsSuscriptors.get(xVarName);
+        if (subs) {
+            for (const node of subs) {
+                XStateBatch.add(node);
+            }
+        }
+    }
+
+    XStateBatchExecution();
+    },
+
+    onDelete: (mutation) =&gt; {
+
+    }
+});
+
+function XStateBatchExecution() {
+    if (XStateBatchState) {
+        return;
+    }
+
+    XStateBatchState = true;
+
+    requestAnimationFrame(() =&gt; {
+        XStateBatchState = false;
+
+        for (const suscriptor of XStateBatch.values()) {
+            if (XVarsNodes.has(suscriptor)) {
+                const varValue = XVarsNodes.get(suscriptor).map((varPart) =&gt; (typeof varPart === 'function' ? varPart() : varPart)).join('');
+
+                switch (suscriptor.nodeType) {
+                case Node.TEXT_NODE:
+                    suscriptor.data = varValue;
+                break;
+                }
+            }
+        }
+
+        XStateBatch.clear();
+    });
+}</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                        </div>
+                                        <div class="rounded-box">
+                                            <strong class="code-label">HTML</strong>
+<pre><code tabindex="0" class="language-html">&lt;head&gt;
+  &lt;!-- [Previous STATE Minimal Implementation JavaScript Code File] --&gt;
+  &lt;script src="./test/State.js"&gt;&lt;/script&gt;
+
+  &lt;!-- [Previous UPDATER Minimal Implementation JavaScript Code File] --&gt;
+  &lt;script src="./test/Updater.js"&gt;&lt;/script&gt;
+  &lt;!-- [Previous UPDATER Usage Example JavaScript Code] --&gt;
+  &lt;script src="./test/Updater.usage.js"&gt;&lt;/script&gt;
+  &lt;script&gt;
+    // TESTING REACTIVE VALUES
+    setInterval(() =&gt; {
+      XState['VALUE_1'] = Math.round(Math.random() * Date.now());
+      XState['VALUE_2'] = Math.round(Math.random() * Date.now());
+      XState['VALUE_3'] = Math.round(Math.random() * Date.now());
+    }, 567);
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div data-x&gt;
+    &lt;p&gt;&lt;b&gt;Reactive value:&lt;/b&gt; ${VALUE_1}, ${VALUE_2}&lt;/p&gt;
+    &lt;p&gt;&lt;b&gt;Another reactive value:&lt;/b&gt; ${VALUE_3}&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                        </div>
+                                        <span>También puede explorarse la implementación del patrón de «pipelines declarativos del DOM con prioridad en el HTML y orquestador del ciclo de vida» en <a href="https://estructura.okzgn.com/extensions/handlers/"><strong>Handlers</strong></a><a href="#EXT"><sup>EXT</sup></a> (ES6+), que ofrece una abstracción clara entre los nodos y la lógica de actualización, con delegación de eventos y soporte de middleware, y el manejo directo clásico de los nodos con las utilidades implementadas en <a href="https://estructura.okzgn.com/extensions/dom/"><strong>DOM</strong></a><a href="#EXT"><sup>EXT</sup></a> (ES5+).</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li><h4 id="steps-to-bypass-between-points-2-and-3-routing-control-without-page-reloads-coordinated-with-the-ui">Control del enrutamiento sin recargar la página, coordinado con la interfaz</h4><br>
+                                <ul role="list">
+                                    <li>
+                                        <strong>Contexto específico:</strong><br>
+                                        <span>Los mecanismos centrales de control del enrutamiento permiten cambiar la URL sin recargar toda la página, normalmente aprovechando la History API e interceptando las etiquetas de enlace (<code>&lt;a&gt;</code>) del DOM para manejar la navegación del lado del cliente. Las rutas se definen mediante objetos de configuración, una sintaxis propia o un enrutamiento basado en el sistema de archivos (transformado en código compatible con SPA en tiempo de compilación).<br><br>Además, estos sistemas permiten la carga de módulos bajo demanda, las transiciones visuales controladas, la precarga de rutas y datos (activada por eventos del usuario o por la visibilidad en el viewport mediante <code>IntersectionObserver</code>) y la restauración del desplazamiento del navegador.<br><br>El soporte de rutas anidadas evita que los elementos padre se vuelvan a renderizar innecesariamente y preserva el estado lógico de la aplicación y el historial de navegación. Los motores de enrutamiento también ofrecen guardas de navegación, obtención de datos por ruta síncrona o diferida, caché opcional, manejo robusto de errores, restauración del estado de la interfaz al recargar la página y gestión de la accesibilidad (<code>a11y</code>) entre transiciones.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Atajo:</strong><br>
+                                        <span>Con un motor de enrutamiento agnóstico y declarativo que aprovecha <code>window.location.hash</code> junto con anclas basadas en ID para la restauración nativa del desplazamiento, transiciones de CSS puro (<code>transition</code> o <code>animation</code>), patrones de middleware entre rutas, soporte de carga síncrona y asíncrona según el manejador, caché inteligente del lado del servidor y HTML estándar para la accesibilidad (<code>role</code>, <code>tabindex</code>, <code>aria-*</code>), la mayoría de los requisitos de enrutamiento quedan resueltos de manera efectiva.<br><br>Además, la restauración de la interfaz al recargar y la gestión del estado entre vistas pueden manejarse por código con varios enfoques, como el encadenamiento condicional de rutas anidadas, el seguimiento de la actividad del usuario con persistencia en <code>localStorage</code> o <code>sessionStorage</code> y la configuración declarativa de rutas mediante JS o HTML vinculado a datos; todo ello puede implementarse de forma nativa con ES6+ y las API web estándar, entre ellas:</span>
+                                        <div class="rounded-box">
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/History_API" target="_blank" rel="noopener noreferrer">History API</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/URL" target="_blank" rel="noopener noreferrer">URL</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp" target="_blank" rel="noopener noreferrer">RegExp</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget" target="_blank" rel="noopener noreferrer">EventTarget</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/decodeURIComponent" target="_blank" rel="noopener noreferrer">decodeURIComponent</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener noreferrer">Promise</a></code>,
+                                          <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign" target="_blank" rel="noopener noreferrer">Object.assign</a></code>,
+                                          <code>...</code>
+                                        </div>
+                                        <h5 id="steps-to-bypass-between-points-2-and-3-routing-control-without-page-reloads-coordinated-with-the-ui-minimal-implementation">Implementación mínima</h5>
+                                        <strong>Coincidencia de rutas con prioridad, pipelines de middleware síncronos y asíncronos, orquestación de la History API e interceptación nativa de enlaces (<a target="_blank" rel="noopener noreferrer" href="../../../articles/why-not-build-frontend-frameworks-on-raw-html-css-or-js/test.router.html">ver demostración</a>).</strong>
+                                        <div class="rounded-box">
+<pre><code tabindex="0" class="language-javascript">class Router {
+  constructor() {
+    this.routes = [];
+  }
+
+  _safeDecode(val) {
+    if (typeof val !== 'string') {
+      return val;
+    }
+
+    try {
+      return decodeURIComponent(val);
+    }
+    catch (e) {
+      return val;
+    }
+  }
+
+  _flattenCallbacks(callbacks) {
+    const flat = callbacks.reduce((array, fn) =&gt; {
+      return array.concat(Array.isArray(fn) ? this._flattenCallbacks(fn) : [fn]);
+    }, []);
+
+    for (let i = 0; i &lt; flat.length; i++) {
+      if (typeof flat[i] !== 'function') {
+        throw new TypeError('Middleware handlers must be functions');
+      }
+    }
+    return flat;
+  }
+
+  _register(pattern, callbacks, isMiddleware) {
+    if (typeof pattern !== 'string') {
+      throw new TypeError('Route pattern must be a string');
+    }
+
+    const flatCallbacks = this._flattenCallbacks(callbacks);
+    if (flatCallbacks.length === 0) {
+      throw new Error('At least one middleware/handler is required');
+    }
+
+    const cleanPattern = pattern.split(/[?#]/)[0].replace(/\/+/g, '/').replace(/^\/+|\/+$/g, '');
+    const normalizedPattern = '/' + cleanPattern;
+    const segments = (cleanPattern === '' ? [] : cleanPattern.split('/'));
+
+    const score = [];
+    const paramNames = [];
+    let wildcardCount = 0;
+    let regexSource = '^';
+    let hasOptional = false;
+
+    if (segments.length === 0) {
+      regexSource += '\\/?$';
+      score.push(3);
+    }
+    else {
+      for (let i = 0; i &lt; segments.length; i++) {
+        const seg = segments[i];
+        const isLast = i === segments.length - 1;
+        const isOptional = seg.charCodeAt(0) === 58 &amp;&amp; seg.endsWith('?');
+
+        if (hasOptional &amp;&amp; !isOptional) {
+          throw new Error(`Optional parameter in pattern "${pattern}" must be at the end of the route`);
+        }
+
+        if (seg === '*') {
+          const name = wildcardCount === 0 ? 'wildcard' : `wildcard_${wildcardCount}`;
+          paramNames.push(name);
+          wildcardCount++;
+          regexSource += isLast ? '\\/(.*)' : '\\/(.*?)';
+          score.push(1);
+        }
+        else if (isOptional) {
+          hasOptional = true;
+          const paramName = seg.slice(1, -1);
+
+          if (!paramName) {
+            throw new Error(`Invalid optional parameter format in pattern "${pattern}"`);
+          }
+
+          regexSource += '(?:\\/([^\\/]+))?';
+          paramNames.push(paramName);
+          score.push(1.5);
+        }
+        else if (seg.charCodeAt(0) === 58) {
+          const paramName = seg.slice(1);
+          if (!paramName) {
+            throw new Error(`Invalid parameter format in pattern "${pattern}"`);
+          }
+
+          regexSource += '\\/([^\\/]+)';
+          paramNames.push(paramName);
+          score.push(2);
+        }
+        else {
+          regexSource += '\\/' + seg.replace(/[.*+?^${}()|[\]\\]/g, '\\$&amp;');
+          score.push(3);
+        }
+      }
+      regexSource += '\\/?$';
+    }
+
+    this.routes.push({
+      index: this.routes.length,
+      isMiddleware: isMiddleware,
+      pattern: normalizedPattern,
+      regex: new RegExp(regexSource),
+      paramNames: paramNames,
+      score: score,
+      callbacks: flatCallbacks
+    });
+
+    return this;
+  }
+
+  use(...args) {
+    if (args.length === 0) {
+      throw new TypeError('use() requires at least one middleware handler');
+    }
+
+    if (typeof args[0] === 'string') {
+      const pattern = args[0];
+      const callbacks = args.slice(1);
+      const clean = pattern.split(/[?#]/)[0].replace(/\/+/g, '/').replace(/^\/+|\/+$/g, '');
+
+      if (clean === '' || clean === '*') {
+        return this._register('*', callbacks, true);
+      }
+
+      this._register(`/${clean}`, callbacks, true);
+      return this._register(`/${clean}/*`, callbacks, true);
+    }
+
+    return this._register('*', args, true);
+  }
+
+  add(pattern, ...callbacks) {
+    return this._register(pattern, callbacks, false);
+  }
+
+  find(targetPath) {
+    const matches = [];
+
+    for (let i = 0; i &lt; this.routes.length; i++) {
+      const route = this.routes[i];
+      const match = route.regex.exec(targetPath);
+
+      if (match) {
+        const params = {};
+
+        for (let j = 0; j &lt; route.paramNames.length; j++) {
+          const rawVal = match[j + 1];
+          params[route.paramNames[j]] = rawVal !== undefined ? this._safeDecode(rawVal) : undefined;
+        }
+
+        matches.push({
+          index: route.index,
+          isMiddleware: route.isMiddleware,
+          pattern: route.pattern,
+          score: route.score,
+          params: params,
+          callbacks: route.callbacks
+        });
+      }
+    }
+
+    return matches;
+  }
+
+  score(matches) {
+    matches.sort((a, b) =&gt; {
+      if (a.isMiddleware &amp;&amp; !b.isMiddleware) {
+        return -1;
+      }
+
+      if (!a.isMiddleware &amp;&amp; b.isMiddleware) {
+        return 1;
+      }
+
+      if (a.isMiddleware &amp;&amp; b.isMiddleware) {
+        return a.index - b.index;
+      }
+
+      const minLen = Math.min(a.score.length, b.score.length);
+      for (let i = 0; i &lt; minLen; i++) {
+        if (b.score[i] !== a.score[i]) {
+          return b.score[i] - a.score[i];
+        }
+      }
+
+      if (a.score.length !== b.score.length) {
+        return a.score.length - b.score.length;
+      }
+
+      return a.index - b.index;
+    });
+
+    return matches;
+  }
+
+  dispatch(rawPath, contextExtra = {}, options = {}) {
+    if (typeof rawPath !== 'string') {
+      throw new TypeError('The path must be a string');
+    }
+
+    const cleanPath = '/' + rawPath.split(/[?#]/)[0].replace(/\/+/g, '/').replace(/^\/+|\/+$/g, '');
+    const targetPath = cleanPath === '/' ? '/' : cleanPath;
+
+    const matches = this.score(this.find(targetPath));
+
+    const pipeline = [];
+    for (let i = 0; i &lt; matches.length; i++) {
+      const match = matches[i];
+      for (let j = 0; j &lt; match.callbacks.length; j++) {
+        pipeline.push({
+          fn: match.callbacks[j],
+          params: match.params,
+          pattern: match.pattern
+        });
+      }
+    }
+
+    const initialParams = (contextExtra &amp;&amp; typeof contextExtra.params === 'object' &amp;&amp; contextExtra.params !== null) ? Object.assign({}, contextExtra.params) : {};
+    const initialRoutePath = (contextExtra &amp;&amp; contextExtra.routePath !== undefined) ? contextExtra.routePath : '';
+
+    const ctx = Object.assign({
+        pathname: cleanPath,
+        rawPath: rawPath,
+        params: Object.assign({}, initialParams),
+        routePath: initialRoutePath
+      },
+      contextExtra
+    );
+
+    const isAsync = Boolean((options &amp;&amp; options.async === true) || (contextExtra &amp;&amp; contextExtra.async === true));
+
+    let lastIndex = -1;
+
+    if (isAsync) {
+      const runAsync = (index) =&gt; {
+        if (index &lt;= lastIndex) {
+          return Promise.reject(new Error('next() called multiple times within the same middleware'));
+        }
+        lastIndex = index;
+
+        if (index &gt;= pipeline.length) {
+          return Promise.resolve();
+        }
+
+        const current = pipeline[index];
+        const prevParams = ctx.params;
+        const prevRoutePath = ctx.routePath;
+
+        ctx.params = Object.assign({}, current.params);
+        ctx.routePath = current.pattern;
+
+        try {
+          const result = current.fn(ctx, () =&gt; runAsync(index + 1));
+
+          return Promise.resolve(result).then(
+            (val) =&gt; {
+              ctx.params = prevParams;
+              ctx.routePath = prevRoutePath;
+              return val;
+            },
+            (e) =&gt; {
+              ctx.params = prevParams;
+              ctx.routePath = prevRoutePath;
+              return Promise.reject(e);
+            }
+          );
+        }
+        catch (e) {
+          ctx.params = prevParams;
+          ctx.routePath = prevRoutePath;
+          return Promise.reject(e);
+        }
+      };
+
+      return runAsync(0).then(
+        (finalVal) =&gt; {
+          ctx.params = initialParams;
+          ctx.routePath = initialRoutePath;
+          return finalVal;
+        },
+        (e) =&gt; {
+          ctx.params = initialParams;
+          ctx.routePath = initialRoutePath;
+          return Promise.reject(e);
+        }
+      );
+    }
+
+    const runSync = (index) =&gt; {
+      if (index &lt;= lastIndex) {
+        throw new Error('next() called multiple times within the same middleware');
+      }
+
+      lastIndex = index;
+
+      if (index &gt;= pipeline.length) {
+        return;
+      }
+
+      const current = pipeline[index];
+      const prevParams = ctx.params;
+      const prevRoutePath = ctx.routePath;
+
+      ctx.params = Object.assign({}, current.params);
+      ctx.routePath = current.pattern;
+
+      try {
+        return current.fn(ctx, () =&gt; runSync(index + 1));
+      }
+      finally {
+        ctx.params = prevParams;
+        ctx.routePath = prevRoutePath;
+      }
+    };
+
+    try {
+      return runSync(0);
+    }
+    finally {
+      ctx.params = initialParams;
+      ctx.routePath = initialRoutePath;
+    }
+  }
+}
+
+function RouterStart(options = {}) {
+  const router = new Router();
+
+  const normalizeBase = (base) =&gt; {
+    if (!base || typeof base !== 'string'){
+      return '';
+    }
+
+    const clean = base.split(/[?#]/)[0].replace(/\/+/g, '/').replace(/^\/+|\/+$/g, '');
+    return clean ? '/' + clean : '';
+  };
+
+  let basePath = normalizeBase(options.basePath);
+
+  const extractInternalPath = (fullPath) =&gt; {
+    if (!fullPath || typeof fullPath !== 'string') return '/';
+
+    let path = fullPath;
+
+    try {
+      if (path.startsWith('http://') || path.startsWith('https://')) {
+        const urlObj = new URL(path);
+        path = urlObj.pathname + urlObj.search + urlObj.hash;
+      }
+    }
+    catch (e) {}
+
+    if (!path.startsWith('/')) {
+      path = '/' + path;
+    }
+
+    if (basePath) {
+      if (path === basePath || path === basePath + '/') {
+        path = '/';
+      }
+      else if (path.startsWith(basePath + '/') || path.startsWith(basePath + '?') || path.startsWith(basePath + '#')) {
+        path = path.slice(basePath.length);
+      }
+    }
+
+    return path.startsWith('/') ? path : '/' + path;
+  };
+
+  const toBrowserUrl = (internalPath) =&gt; {
+    const clean = internalPath.startsWith('/') ? internalPath : '/' + internalPath;
+
+    if (!basePath){
+      return clean;
+    }
+
+    if (clean === basePath || clean.startsWith(basePath + '/') || clean.startsWith(basePath + '?') || clean.startsWith(basePath + '#')) {
+      return clean;
+    }
+
+    return basePath + clean;
+  };
+
+
+  const executeDispatch = (internalPath, extraContext = {}) =&gt; {
+    let redirectedTo = null;
+
+    const extendedContext = Object.assign({}, extraContext, {
+      basePath: basePath,
+      redirect: (targetUrl) =&gt; {
+        redirectedTo = targetUrl;
+      }
+    });
+
+    const result = router.dispatch(internalPath, extendedContext, options);
+
+    if (result &amp;&amp; typeof result.then === 'function') {
+      return result.then((val) =&gt; {
+        if (redirectedTo) {
+          return router.go(redirectedTo, true, extraContext);
+        }
+
+        return val;
+      });
+    }
+
+    if (redirectedTo) {
+      return router.go(redirectedTo, true, extraContext);
+    }
+
+    return result;
+  };
+
+  router.go = (url, replace = false, extraContext = {}) =&gt; {
+    const internalPath = extractInternalPath(url);
+    const browserUrl = toBrowserUrl(internalPath);
+
+    if (replace) {
+      window.history.replaceState({}, '', browserUrl);
+    }
+    else {
+      window.history.pushState({}, '', browserUrl);
+    }
+
+    return executeDispatch(internalPath, extraContext);
+  };
+
+  window.addEventListener('popstate', () =&gt; {
+    const currentInternal = extractInternalPath(window.location.pathname + window.location.search + window.location.hash);
+    executeDispatch(currentInternal);
+  });
+
+  document.addEventListener('click', (e) =&gt; {
+    const link = e.target.closest('a');
+
+    if (
+      link &amp;&amp;
+      link.hasAttribute('href') &amp;&amp;
+      link.target !== '_blank' &amp;&amp;
+      !link.hasAttribute('download') &amp;&amp;
+      link.origin === window.location.origin &amp;&amp;
+      e.button === 0 &amp;&amp;
+      !e.metaKey &amp;&amp; !e.ctrlKey &amp;&amp;
+      !e.shiftKey &amp;&amp; !e.altKey
+    ) {
+      const rawHref = link.getAttribute('href');
+
+      if (link.hasAttribute('data-router-exclude')) {
+        return;
+      }
+
+      if (rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+        return;
+      }
+
+      e.preventDefault();
+      const targetPath = link.pathname + link.search + link.hash;
+      router.go(targetPath);
+    }
+  });
+
+  router.listen = (customBase) =&gt; {
+    if (typeof customBase === 'string') {
+      basePath = normalizeBase(customBase);
+    }
+
+    const fullCurrent = window.location.pathname + window.location.search + window.location.hash;
+    const internalPath = extractInternalPath(fullCurrent);
+    const browserUrl = toBrowserUrl(internalPath);
+
+    if (window.location.pathname + window.location.search !== browserUrl.split('#')[0]) {
+      window.history.replaceState({}, '', browserUrl);
+    }
+
+    return executeDispatch(internalPath);
+  };
+
+  return router;
+}</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                        </div>
+                                        <span>Nótese que <strong>la implementación mínima anterior se basa en expresiones regulares para la coincidencia de rutas</strong>, lo que resulta adecuado para la mayoría de las SPA. Sin embargo, al registrar más de 250 rutas, se recomienda implementar patrones de coincidencia de rutas como un <code>Radix Tree (Trie)</code> dentro de la función <code>find()</code> y omitir propiedades como <code>route.regex</code> y <code>regexSource</code> en <code>_register()</code> (o usar algoritmos alternativos) para asegurar el máximo rendimiento.</span>
+                                        <h5 id="steps-to-bypass-between-points-2-and-3-routing-control-without-page-reloads-coordinated-with-the-ui-usage-example">Ejemplo de uso</h5>
+                                        <div class="rounded-box">
+                                            <strong class="code-label">JavaScript</strong>
+<pre><code tabindex="0" class="language-javascript">const app = RouterStart({ async: false/*true*/ });
+
+app.use((ctx, next) =&gt; {
+    console.log('Navigation event:', ctx.pathname);
+    return next();
+});
+
+let isLogged = false;
+app.use('/dashboard',
+    (ctx, next) =&gt; {
+        if (!isLogged) {
+            ctx.redirect('/login');
+            return;
+        }
+        return next();
+    },
+    (ctx, next) =&gt; {
+        console.info('Access granted.');
+        return next();
+    }
+);
+
+let viewBox;
+document.addEventListener('DOMContentLoaded', () =&gt; {
+    viewBox = document.getElementById('view');
+});
+
+app.add('/', (ctx) =&gt; {
+    viewBox.innerHTML = '&lt;h2&gt;Home&lt;/h2&gt;';
+});
+
+app.add('/login', (ctx) =&gt; {
+    viewBox.innerHTML = '&lt;h2&gt;Login (click Auth)&lt;/h2&gt;';
+});
+
+app.add('/auth', (ctx) =&gt; {
+    isLogged = !isLogged;
+    viewBox.innerHTML = '&lt;h2&gt;Auth toggle: ' + (isLogged ? 'on' : 'off') + '&lt;/h2&gt;';
+});
+
+app.add('/dashboard', (ctx) =&gt; {
+    viewBox.innerHTML = '&lt;h2&gt;Dashboard&lt;/h2&gt;';
+});
+
+const lastSlash = (window.location.pathname.lastIndexOf('/') + 1);
+const currentPathDirname = (lastSlash ? window.location.pathname.substring(0, lastSlash) : window.location.pathname);
+
+app.listen(currentPathDirname);</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                        </div>
+                                        <div class="rounded-box">
+                                            <strong class="code-label">HTML</strong>
+<pre><code tabindex="0" class="language-html">&lt;head&gt;
+  &lt;!-- [Previous ROUTER Minimal Implementation JavaScript Code File] --&gt;
+  &lt;script src="./test/Router.js"&gt;&lt;/script&gt;
+
+  &lt;!-- [Previous ROUTER Usage Example JavaScript Code] --&gt;
+  &lt;script src="./test/Router.usage.js"&gt;&lt;/script&gt;
+  &lt;script&gt;
+    // ROUTING TEST
+    setTimeout(() =&gt; {
+      app.go('/dashboard');
+    }, 4567);
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;p&gt;Router links:&lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/login"&gt;Login&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/auth"&gt;Auth&lt;/a&gt; (toggle)&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/dashboard"&gt;Dashboard&lt;/a&gt; (Auth click required first)&lt;/li&gt;
+      &lt;li&gt;&lt;a data-router-exclude href="#last-view"&gt;Anchor Link&lt;/a&gt; ([data-router-exclude])&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p&gt;Views:&lt;/p&gt;
+    &lt;div id="view"&gt;
+      Start view.
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;
+  &lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;
+  &lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;
+  &lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;
+  &lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;
+
+  &lt;div id="last-view"&gt;
+    Last view.
+  &lt;/div&gt;
+&lt;/body&gt;</code><button type="button" class="tag copy" aria-live="polite">Copiar</button></pre>
+                                        </div>
+                                        <span>También puede verse una implementación más completa, que incluye manejo de errores y análisis de los parámetros de consulta, en <a href="https://estructura.okzgn.com/extensions/routing/"><strong>Routing</strong></a><a href="#EXT"><sup>EXT</sup></a> (ES6+).</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li><h4 id="steps-to-bypass-between-points-2-and-3-conventions-that-facilitate-interoperable-collaboration">Convenciones que facilitan la colaboración interoperable</h4><br>
+                                <ul role="list">
+                                    <li>
+                                        <strong>Contexto específico:</strong><br>
+                                        <span>La colaboración interoperable en el frontend se basa en un conjunto de estándares de arquitectura y contratos técnicos que permiten a distintos equipos integrar módulos y frameworks heterogéneos en una sola interfaz, de manera predecible y sin conflictos. Este modelo se materializa mediante sistemas de diseño basados en Design Tokens, componentes headless y Web Components nativos, que aseguran la consistencia visual y un aislamiento estricto de los estilos mediante Shadow DOM o CSS Modules, todo centralizado en catálogos vivos como Storybook.<br><br>En el nivel de integración en tiempo de ejecución, se apoya en arquitecturas de microfrontends, normalmente orquestadas con Module Federation, con contratos de ciclo de vida definidos y comunicación desacoplada que aprovecha la URL, la <code>Broadcast Channel API</code> y los <code>CustomEvents</code> como canales neutrales. Toda esta estructura suele seguir la metodología de arquitectura Feature-Sliced Design (FSD) y contratos de TypeScript estrictamente tipados para las props y los eventos, sincroniza la reactividad mediante primitivas de estado independientes del framework (como Signals o Nanostores) y mantiene la calidad con paquetes de interfaz reutilizables, además de accesibilidad (<code>a11y</code>) integrada y reglas de linting automatizadas dentro de estrategias de repositorio unificado (como los monorepos).<br><br>Además, la durabilidad de esta interoperabilidad se garantiza mediante el versionado semántico (SemVer) en los paquetes de interfaz publicados internamente, lo que permite a los equipos consumidores anticipar los cambios incompatibles sin inspeccionar los detalles de implementación. La integridad visual se protege con pruebas automatizadas de regresión visual, usando herramientas como Chromatic o las capturas de Playwright, que detectan las desviaciones de estilo no intencionadas que los contratos de tipos y el catálogo de Storybook no pueden garantizar por sí solos.<br><br>La consistencia entre equipos se extiende a la internacionalización mediante una capa de <code>i18n</code> compartida, que evita que cada microfrontend cambie la lógica de traducción por su cuenta. En la frontera de seguridad, los Web Components de terceros o no confiables se restringen con técnicas de aislamiento (sandboxing), como el aislamiento en iframes, los registros restringidos de Custom Elements y el encapsulamiento con Shadow DOM, para evitar la contaminación global del DOM o de los estilos. Por último, la escalabilidad organizativa se sostiene con pipelines de CI/CD independientes por microfrontend, que permiten desplegar y revertir un solo módulo de forma aislada, sin volver a desplegar el entorno que lo orquesta.</span>
+                                    </li>
+                                    <li>
+                                        <strong>Atajo:</strong><br>
+                                        <span><strong>En todo el stack de arquitectura mencionado, la mayoría de estos mecanismos subyacentes funcionan desacoplados de cualquier framework de frontend.</strong> En el nivel de la plataforma web y el navegador, los estándares web nativos (los Web Components, el encapsulamiento con Shadow DOM, el aislamiento en iframes y los canales neutrales como la URL, la <code>Broadcast Channel API</code> y los <code>CustomEvents</code>) se ejecutan directamente en el navegador, sin depender de ningún framework.<br><br>En la capa de compilación, Module Federation, los contratos estrictos de TypeScript y los linters automatizados definen los límites de las interfaces y resuelven las dependencias antes de que el código llegue al motor de renderizado. Esta independencia también alcanza al diseño y a la lógica de dominio: los Design Tokens en JSON, las convenciones de Feature-Sliced Design (FSD), la lógica de <code>i18n</code> compartida y el estado reactivo en memoria se ocupan por separado del diseño, las traducciones y la lógica de negocio, y dejan al framework de frontend como una capa simple e intercambiable de renderizado de vistas.<br><br>Por último, el ciclo de gobernanza, pruebas y entrega (catálogos aislados en Storybook, pruebas de regresión visual a nivel de píxel con Chromatic y Playwright, versionado SemVer, monorepos y pipelines de CI/CD autónomos) opera en el nivel de la infraestructura, la calidad y las operaciones, y asegura la escalabilidad sin atar la vida útil de la aplicación al ciclo de vida de las bibliotecas de frontend.</span><br><br>
+                                        <span>En cambio, las responsabilidades que siguen intrínsecamente ligadas a los frameworks de frontend deben manejarse directamente dentro de sus paradigmas de componentes y sus motores de renderizado. Esto incluye los <strong>componentes headless</strong>, que dependen de abstracciones propias de cada framework, como Hooks, Composables o Services, para encapsular el comportamiento complejo, la selección y la navegación con teclado, mientras delegan el marcado en JSX o en plantillas. Del mismo modo, los contratos de TypeScript estrictamente tipados rigen el flujo de datos unidireccional a través de las <strong>props y los callbacks de eventos</strong> de los componentes en todo el árbol de renderizado virtual.<br><br>En los límites de integración, la orquestación de microfrontends en tiempo de ejecución requiere <strong>contratos de ciclo de vida</strong> explícitos (<code>bootstrap()</code>, <code>mount()</code> y <code>unmount()</code>) para inicializar las dependencias, invocar los renderizadores raíz (por ejemplo, <code>createRoot().render()</code> o <code>createApp().mount()</code>) y limpiar los listeners para evitar fugas de memoria.<br><br>Además, los <strong>paquetes de componentes de interfaz reutilizables</strong> (distribuidos como archivos <code>.tsx</code>, <code>.vue</code> o <code>.svelte</code>) y los <strong>CSS Modules</strong> dependen de herramientas de tiempo de compilación, como empaquetadores y loaders, para generar los nombres de clase con hash y vincularlos a las plantillas de los componentes.<br><br>Por último, conectar las primitivas de estado independientes del framework (como las primitivas de estado reactivo) requiere <strong>adaptadores de reactividad</strong> dedicados (por ejemplo, <code>useStore()</code>, <code>useSignal()</code>) para activar nuevos renderizados localizados. Los <strong>flujos de accesibilidad a nivel de componente</strong> (vinculaciones dinámicas de <code>aria-*</code>, confinamiento del foco en modales y listeners de eventos sintéticos de teclado, como <code>onKeyDown</code> o <code>@keydown</code>) también deben programarse y ejecutarse directamente dentro del estado interno y el ciclo de vida del componente.</span>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <h2 id="conclusion">Conclusión</h2>
+                    <strong>Para lograr este desacoplamiento nativo en todas las capas mencionadas (componentes, estado, DOM, enrutamiento y convenciones interoperables) y reemplazar las abstracciones propias, los navegadores modernos ofrecen una base sólida de características de Baseline de la plataforma web con amplia disponibilidad:</strong>
+                    <div>
+                        <ul role="list" class="lines-condensed">
+                            <li>
+                                <h3 id="conclusion-css-baseline">Baseline de CSS</h3>
+                                <ul role="list" class="lines lines-condensed">
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/min" target="_blank" rel="noopener noreferrer"><code>min()</code></a> (2020, uso seguro)<br><i>Establece el valor más pequeño de una lista de expresiones separadas por comas.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/max" target="_blank" rel="noopener noreferrer"><code>max()</code></a> (2020, uso seguro)<br><i>Establece el valor más grande de una lista de expresiones separadas por comas.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/clamp" target="_blank" rel="noopener noreferrer"><code>clamp()</code></a> (2020, uso seguro)<br><i>Limita un valor flexible entre un umbral mínimo y uno máximo definidos.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/::part" target="_blank" rel="noopener noreferrer"><code>::part()</code></a> (2020, uso seguro)<br><i>Aplica estilos, desde la página anfitriona, a los elementos internos expuestos de un árbol de Shadow DOM.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/::slotted" target="_blank" rel="noopener noreferrer"><code>::slotted()</code></a> (2020, uso seguro)<br><i>Aplica estilos, desde la hoja de estilos del componente, a los elementos proyectados en un slot de Shadow DOM.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio" target="_blank" rel="noopener noreferrer"><code>aspect-ratio</code></a> (2021, uso seguro)<br><i>Establece una relación de aspecto preferida (ancho/alto) para la caja de un elemento.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:is" target="_blank" rel="noopener noreferrer"><code>:is()</code></a> (2021, uso seguro)<br><i>Coincide con cualquier selector de una lista y adopta la especificidad más alta del grupo.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:where" target="_blank" rel="noopener noreferrer"><code>:where()</code></a> (2021, uso seguro)<br><i>Coincide con cualquier selector de una lista y aplica especificidad cero (0), lo que facilita sobrescribir estilos.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@layer" target="_blank" rel="noopener noreferrer"><code>@layer</code></a> (2022, uso seguro)<br><i>Declara capas de cascada para controlar explícitamente la precedencia de las reglas y el orden de evaluación de los estilos.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting" target="_blank" rel="noopener noreferrer"><code>CSS Nesting</code></a> (2023)<br><i>Permite anidar reglas de estilo unas dentro de otras de forma nativa, sin preprocesadores.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@container" target="_blank" rel="noopener noreferrer"><code>@container</code></a> (2023)<br><i>Aplica estilos de forma condicional según el tamaño o la consulta de un contenedor ancestro.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Subgrid" target="_blank" rel="noopener noreferrer"><code>subgrid</code></a> (2023)<br><i>Permite que un elemento de la cuadrícula herede las definiciones de pistas de su cuadrícula padre y se alinee directamente con ellas.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix" target="_blank" rel="noopener noreferrer"><code>color-mix()</code></a> (2023)<br><i>Mezcla dos valores de color en un espacio de color y un porcentaje especificados.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:has" target="_blank" rel="noopener noreferrer"><code>:has()</code></a> (2023)<br><i>Pseudoclase relacional que aplica estilos a un elemento padre según las condiciones de sus descendientes o hermanos.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style" target="_blank" rel="noopener noreferrer"><code>@starting-style</code></a> (2024)<br><i>Define los valores iniciales de las propiedades para habilitar transiciones de entrada cuando un elemento se renderiza por primera vez.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/transition-behavior" target="_blank" rel="noopener noreferrer"><code>transition-behavior</code></a> (2024)<br><i>Habilita transiciones para propiedades discretas como display y content-visibility.</i></li>
+                                </ul>
+                            </li>
+
+                            <li>
+                                <br><h3 id="conclusion-javascript-web-apis">JavaScript y API web</h3>
+                                <ul role="list" class="lines lines-condensed">
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent" target="_blank" rel="noopener noreferrer"><code>CustomEvent</code></a> (2015, uso seguro)<br><i>Crea eventos sintéticos del DOM capaces de transmitir datos mediante la propiedad detail.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl" target="_blank" rel="noopener noreferrer"><code>Intl</code></a> (2015, uso seguro)<br><i>Ofrece comparación de cadenas y formato de números, monedas, fechas y horas sensibles al idioma.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import" target="_blank" rel="noopener noreferrer"><code>import()</code></a> (2020, uso seguro)<br><i>Carga módulos de ECMAScript bajo demanda, de forma dinámica y asíncrona.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver" target="_blank" rel="noopener noreferrer"><code>ResizeObserver</code></a> (2020, uso seguro)<br><i>Supervisa e informa los cambios en las dimensiones del contenido o del border-box de los elementos del DOM.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API" target="_blank" rel="noopener noreferrer"><code>Clipboard API</code></a> (2020, uso seguro)<br><i>Ofrece acceso asíncrono, a nivel de sistema, para leer y escribir datos del portapapeles.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText" target="_blank" rel="noopener noreferrer"><code>navigator.clipboard.writeText()</code></a> (2020, uso seguro)<br><i>Escribe texto plano directamente en el portapapeles del sistema, de forma asíncrona.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia" target="_blank" rel="noopener noreferrer"><code>matchMedia()</code></a> (con addEventListener: 2020, uso seguro)<br><i>Evalúa media queries de CSS por código y escucha los cambios del viewport o del estado.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget" target="_blank" rel="noopener noreferrer"><code>EventTarget</code></a> (constructor independiente: 2021, uso seguro)<br><i>Base nativa instanciable para implementar arquitecturas propias de publicación/suscripción basadas en eventos.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController" target="_blank" rel="noopener noreferrer"><code>AbortController</code></a> (soporte de signal en los event listeners: 2021, uso seguro)<br><i>Cancela tareas asíncronas (por ejemplo, fetch) y limpia los event listeners mediante AbortSignal.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone" target="_blank" rel="noopener noreferrer"><code>structuredClone()</code></a> (2022, uso seguro)<br><i>Crea copias profundas de objetos de JavaScript, referencias cíclicas y tipos de datos complejos.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal" target="_blank" rel="noopener noreferrer"><code>HTMLDialogElement.showModal()</code></a> (2022, uso seguro)<br><i>Abre un &lt;dialog&gt; como modal en la capa superior (top layer), con fondo nativo y contención del foco.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted" target="_blank" rel="noopener noreferrer"><code>Array.toSorted()</code></a> (2023)<br><i>Devuelve una nueva copia ordenada de un arreglo sin mutar la referencia original.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toReversed" target="_blank" rel="noopener noreferrer"><code>Array.toReversed()</code></a> (2023)<br><i>Devuelve una nueva copia invertida de un arreglo sin mutar la referencia original.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter" target="_blank" rel="noopener noreferrer"><code>Intl.Segmenter</code></a> (2024)<br><i>Segmenta texto en grafemas, palabras u oraciones según la configuración regional.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/URL/canParse_static" target="_blank" rel="noopener noreferrer"><code>URL.canParse()</code></a> (2024)<br><i>Devuelve un booleano que indica si una cadena es una URL absoluta o relativa válida y analizable.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/readText" target="_blank" rel="noopener noreferrer"><code>navigator.clipboard.readText()</code></a> (2024)<br><i>Se resuelve de forma asíncrona con el contenido de texto del portapapeles del sistema.</i></li>
+                                </ul>
+                            </li>
+
+                            <li>
+                                <br><h3 id="conclusion-html-web-components">HTML y Web Components</h3>
+                                <ul role="list" class="lines lines-condensed">
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM" target="_blank" rel="noopener noreferrer"><code>Shadow DOM</code></a> (estándar v1: 2020, uso seguro)<br><i>Encapsula árboles del DOM y el ámbito de CSS dentro de componentes web y elementos del DOM autónomos.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components" target="_blank" rel="noopener noreferrer"><code>Web Components</code></a> (Custom Elements v1: 2020, uso seguro)<br><i>API basadas en estándares para registrar y crear etiquetas HTML propias y reutilizables.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog" target="_blank" rel="noopener noreferrer"><code>&lt;dialog&gt;</code></a> (2022, uso seguro)<br><i>Elemento HTML semántico nativo para diálogos interactivos, modales y alertas.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#loading" target="_blank" rel="noopener noreferrer"><code>&lt;img loading="lazy"&gt;</code></a> (2022, uso seguro)<br><i>Aplaza la descarga de la imagen hasta que el elemento se acerca al margen calculado del viewport.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inert" target="_blank" rel="noopener noreferrer"><code>inert</code></a> (2023)<br><i>Excluye un subárbol completo del DOM de la interacción del usuario, del orden de tabulación y del árbol de accesibilidad.</i></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API" target="_blank" rel="noopener noreferrer"><code>Popover API</code></a> (2025)<br><i>Ofrece superposiciones nativas en la capa superior (top layer), con cierre al interactuar fuera (light dismiss) y gestión del foco integrados.</i></li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <hr>
+                        <div>
+                            <strong>En conjunto, las primitivas nativas mencionadas cierran la brecha entre lo que los frameworks tradicionalmente abstraen y lo que el navegador ya ofrece, <i>sin una sola dependencia, paso de compilación ni empaquetador</i>.</strong>
+                        </div>
+                    </div>
+                    <h2 id="upcoming-article">Próximo artículo</h2>
+                    <h3 id="upcoming-article-steps-to-bypass-between-points-3-and-4">Pasos que se pueden omitir / Entre los puntos 3 y 4</h3>
+                    <p>El punto 3 conecta el desarrollo con el empaquetado (punto 4), que se trata en el próximo artículo, ya que depende de esa transición.</p>
+                    <p><strong>Los puntos clave y los atajos que se tratan en el próximo artículo</strong> son el empaquetado (punto 4), el intérprete (punto 5) y el usuario final (punto 6), donde las herramientas adicionales son opcionales.</p>
+                    <hr>
+                    <em id="EXT" role="note" aria-label="Nota al pie: extensión"><a href="#EXT"><sup>EXT</sup></a><strong>UNA EXTENSIÓN</strong> de la implementación principal del <a href="https://estructura.okzgn.com/">framework de JS de despacho múltiple guiado por tipos en tiempo de ejecución</a>, como alternativa al tiempo de compilación de TypeScript con ES3+, mantenida por el autor de este artículo.</em>
+                    <em id="POC" role="note" aria-label="Nota al pie: prueba de concepto"><a href="#POC"><sup>POC</sup></a><strong>PRUEBA DE CONCEPTO</strong>, una demostración a pequeña escala diseñada para verificar que una idea o teoría técnica específica es viable y funciona realmente en la práctica.</em>
+                    <em id="GIT" role="note" aria-label="Nota al pie: GitHub"><a href="#GIT"><sup>GIT</sup></a><strong>GITHUB</strong>, repositorio público de la implementación que se muestra como demostración.</em>
+                </div>
+            </article>
+		</div>
+	</main>
+
+	<footer class="site-footer" data-nosnippet>
+		<div class="container">
+			<div class="footer-grid">
+				<div class="footer-brand">
+					<img src="../../../okzgn_logo_desktop.svg" width="315" height="70" alt="Logotipo de OKZGN" loading="lazy" decoding="async">
+					<p>IA aplicada e ingeniería de plataformas y software</p><small>&copy; 2026 OKZGN</small>
+				</div>
+				<div class="footer-col">
+					<h2>Explorar</h2>
+					<ul role="list">
+						<li><a href="/es/#articles">Artículos</a></li>
+						<li><a href="/es/#services">Servicios</a></li>
+						<li><a href="/es/#projects">Proyectos</a></li>
+						<li><a href="/es/#contact">Contacto</a></li>
+					</ul>
+				</div>
+				<div class="footer-col">
+					<h2>Recursos</h2>
+					<ul role="list">
+						<li><a href="/es/service-specifications/">Especificaciones de servicios</a></li>
+						<li><a href="/es/projects/all-open-source-projects/">Todos los proyectos de código abierto</a></li>
+						<li><a href="/es/privacy/">Declaración de privacidad</a></li>
+						<li><a href="/es/about/brand/">Guía de marca</a></li>
+						<li><a href="/es/about/">Acerca de</a></li>
+					</ul>
+				</div>
+				<div class="footer-col">
+					<h2>Conectar</h2>
+					<ul role="list">
+						<li><a href="https://github.com/okzgn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+						<li><a href="https://www.npmjs.com/~elias_a_soshina" target="_blank" rel="noopener noreferrer">npm</a></li>
+						<li><a href="mailto:hello@okzgn.com">hello@okzgn.com</a></li>
+						<li><a href="https://wa.me/593979522180" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<button data-nosnippet id="up" class="round-button" type="button" aria-label="Volver arriba">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+    </button>
+
+
+</body>
+</html>

@@ -16,8 +16,10 @@ var wait = options.indexOf('--wait') !== -1;
 var BASE = (options.filter(function (option) { return /^https?:/.test(option); })[0] || site.site).replace(/\/$/, '');
 var DEADLINE = Date.now() + (wait ? 10 * 60 * 1000 : 0);
 
-// The text of the 404 page, to tell it from an error of Cloudflare.
-var NOT_FOUND = /<title>([^<]*)/.exec(site.read('404.html'))[0];
+// The title of the 404 page, to tell it from an error of Cloudflare. Cloudflare answers with the nearest
+// 404.html up the folders, so an address under /es/ gets the Spanish one.
+function notFoundPage(address) { return /^\/es\//.test(address) ? 'es/404.html' : '404.html'; }
+function notFoundTitle(address) { return /<title>([^<]*)/.exec(site.read(notFoundPage(address)))[0]; }
 
 attempt();
 
@@ -44,7 +46,7 @@ function check() {
   var problems = [];
   var tasks = site.publishedFiles().map(function (file) {
     return function () { return checkFile(file, problems); };
-  }).concat(site.privateFiles.concat('this-page-does-not-exist').map(function (file) {
+  }).concat(site.privateFiles.concat('this-page-does-not-exist', 'es/this-page-does-not-exist').map(function (file) {
     return function () { return checkHidden('/' + file.replace(/index\.html$/, ''), problems); };
   }));
 
@@ -70,7 +72,7 @@ function checkFile(file, problems) {
 function checkHidden(address, problems) {
   return get(address).then(function (answer) {
     if (answer.status !== 404) { problems.push(address + ' answers ' + answer.status + ' instead of 404'); }
-    else if (answer.body.toString('utf8').indexOf(NOT_FOUND) === -1) { problems.push(address + ' does not show the page of 404.html'); }
+    else if (answer.body.toString('utf8').indexOf(notFoundTitle(address)) === -1) { problems.push(address + ' does not show the page of ' + notFoundPage(address)); }
   });
 }
 

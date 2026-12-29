@@ -1,4 +1,4 @@
-/* Settings of the accessibility check: every page of the sitemap and the 404 page, with the rules of
+/* Settings of the accessibility check: every page of the sitemap and the two 404 pages, with the rules of
    axe-core for WCAG 2.1 (levels A and AA). GitHub runs it after every push, once for each theme
    (.github/workflows/check.yml). To run it on this computer, while "npm start" serves the site:
 
@@ -17,7 +17,7 @@ var sitemap = fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8');
 module.exports = {
   urls: sitemap.match(/<loc>[^<]*/g).map(function (loc) {
     return SITE + new URL(loc.slice(5)).pathname;
-  }).concat(SITE + '/this-page-does-not-exist'),
+  }).concat(SITE + '/this-page-does-not-exist', SITE + '/es/this-page-does-not-exist'),
   defaults: {
     runners: ['axe'],
     standard: 'WCAG2AA',

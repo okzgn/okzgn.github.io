@@ -1,7 +1,27 @@
 document.addEventListener('DOMContentLoaded', function () {
   var
     UP_OFFSET = 480,
-    reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    // What this script writes, in the language of the page (<html lang>). The Spanish pages are in /es/.
+    LABELS = {
+      en: {
+        openNavigation: 'Open navigation',
+        closeNavigation: 'Close navigation',
+        copied: 'Copied',
+        copyFailed: 'Copy failed',
+        openMenu: 'Open menu',
+        closeMenu: 'Close menu'
+      },
+      es: {
+        openNavigation: 'Abrir navegación',
+        closeNavigation: 'Cerrar navegación',
+        copied: 'Copiado',
+        copyFailed: 'No se pudo copiar',
+        openMenu: 'Abrir menú',
+        closeMenu: 'Cerrar menú'
+      }
+    },
+    labels = LABELS[document.documentElement.lang] || LABELS.en;
 
   initHeader();
   initBackToTop();
@@ -107,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {
       header.classList.toggle('open', open);
       if (toggle) {
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        toggle.setAttribute('aria-label', open ? labels.closeNavigation : labels.openNavigation);
       }
     }
 
@@ -131,6 +151,18 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('click', function (event) {
       if (header.classList.contains('open') && !header.contains(event.target)) { setOpen(false); }
     });
+
+    // The language link leads to this page in the other language. Both have the same sections under the
+    // same ids, so it also leads to the section that is open here, if any.
+    var languageLink = header.querySelector('.site-lang');
+    if (languageLink) {
+      var languageHref = languageLink.getAttribute('href');
+      ['pointerdown', 'click'].forEach(function (type) {
+        languageLink.addEventListener(type, function () {
+          languageLink.setAttribute('href', languageHref + window.location.hash);
+        });
+      });
+    }
 
     // Highlight the link of the section in view (same-page links only).
     var links = header.querySelectorAll('.site-nav a[href^="#"]');
@@ -184,19 +216,19 @@ document.addEventListener('DOMContentLoaded', function () {
   // let it, the code is left selected, ready to be copied by hand.
   function initCopyButtons() {
     Array.prototype.forEach.call(document.querySelectorAll('pre > button.copy'), function (button) {
-      var code = button.parentElement.querySelector('code'), timer;
+      var code = button.parentElement.querySelector('code'), label = button.textContent, timer;
 
       function say(text) {
         button.textContent = text;
         clearTimeout(timer);
-        timer = setTimeout(function () { button.textContent = 'Copy'; }, 2000);
+        timer = setTimeout(function () { button.textContent = label; }, 2000);
       }
 
       button.addEventListener('click', function () {
         var copy = navigator.clipboard ? navigator.clipboard.writeText(code.textContent) : Promise.reject();
-        copy.then(function () { say('Copied'); }, function () {
+        copy.then(function () { say(labels.copied); }, function () {
           window.getSelection().selectAllChildren(code);
-          say('Copy failed');
+          say(labels.copyFailed);
         });
       });
     });
@@ -403,7 +435,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function menuOperation(event) {
       if (!menuState()) {
         menuState(true);
-        menu.setAttribute('aria-label', 'Close menu');
+        menu.setAttribute('aria-label', labels.closeMenu);
 
         var selectedAnchors = iterateByCond(anchors, function () { return this.classList.contains('is-active'); });
         if (selectedAnchors) {
@@ -413,7 +445,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       menuState(false);
-      menu.setAttribute('aria-label', 'Open menu');
+      menu.setAttribute('aria-label', labels.openMenu);
       nav.classList.remove('expanded');
     }
 
@@ -427,10 +459,12 @@ document.addEventListener('DOMContentLoaded', function () {
     // The item added last to the list, from which the next heading finds its place.
     var lastItem = null;
 
-    // The id for a heading that has none in the HTML: its text, after the id of its parent heading.
+    // The id for a heading that has none in the HTML: its text, after the id of its parent heading. A
+    // letter with an accent counts as the letter alone ("Visión" gives "vision").
     function createId(point) {
       var
-        text = point.textContent.replace(/['"()[\]]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase(),
+        plain = point.textContent.normalize ? point.textContent.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : point.textContent,
+        text = plain.replace(/['"()[\]]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase(),
         parents = menuList.querySelectorAll('.H' + (Number(point.tagName.slice(1)) - 1)),
         base = (parents.length ? parents[parents.length - 1].getAttribute('href').slice(1) + '-' : '') + text,
         id = base,
@@ -473,7 +507,8 @@ document.addEventListener('DOMContentLoaded', function () {
       while (section && section.firstChild.className >= point.tagName) { section = section.parentNode.closest('li'); }
       var list = section ? section.querySelector('ol') || section.appendChild(document.createElement('ol')) : menuList;
 
-      var visibleAnchor = point.textContent.replace(/^[^a-zA-Z0-9]|[^a-zA-Z0-9]$/g, '');
+      // Without a sign at either end ("¿...?", a final colon); a letter with an accent is not a sign.
+      var visibleAnchor = point.textContent.replace(/^[^a-zA-Z0-9\u00C0-\u024F]|[^a-zA-Z0-9\u00C0-\u024F]$/g, '');
       var menuListItem = document.createElement('li');
       var menuListItemLink = document.createElement('a');
       menuListItemLink.className = point.tagName;

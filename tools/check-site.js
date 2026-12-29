@@ -23,7 +23,8 @@ var TYPES = /\.(html|css|js|json|svg|png|webp|ico|woff2|xml|txt)$/;
 var PRIVATE = [
   '.git/HEAD', '.git/config', '.github/workflows/check.yml', '.assetsignore', '.gitignore', '.env', '.dev.vars',
   '_headers', 'wrangler.jsonc', 'package.json', 'package-lock.json', 'node_modules/wrangler/bin/wrangler.js',
-  'README.md', 'tools/check-site.js', 'articles/blank/index.html', 'elias.png', 'NotoSans-Regular.ttf'
+  'README.md', 'tools/check-site.js', 'articles/blank/index.html', 'es/articles/blank/index.html', 'elias.png',
+  'NotoSans-Regular.ttf'
 ];
 
 // Links that go nowhere on purpose: the script of the router demo (test.router.html) handles them.
@@ -102,14 +103,17 @@ function check() {
 
   function checkPage(file) {
     var page = pages[file], address = addressOf(file), policy = policyFor(address);
-    var weight = compressedSize(file), h1 = 0, meta = {}, canonical = null;
+    var weight = compressedSize(file), h1 = 0, meta = {}, canonical = null, language = '';
 
     page.tags.forEach(function (tag) {
       var a = tag.attributes, source = a.src || a.href, external;
       if (tag.name === 'h1') { h1++; }
       if (tag.name === 'meta' && a.name) { meta[a.name] = (meta[a.name] ? meta[a.name] + ', ' : '') + a.content; }
       if (tag.name === 'link' && a.rel === 'canonical') { canonical = a.href; }
+      if (tag.name === 'html') { language = a.lang || ''; }
       if (tag.name === 'html' && !a.lang) { report(file, tag.line, '<html> has no lang'); }
+      // The scripts and the style sheets choose their texts by the language of the page.
+      if (tag.name === 'html' && a.lang && /^es\//.test(file) !== (a.lang === 'es')) { report(file, tag.line, 'the Spanish pages, and only them, are in es/: this one says lang="' + a.lang + '"'); }
       if (tag.name === 'img' && !('alt' in a && a.width && a.height)) { report(file, tag.line, 'an image needs alt, width and height'); }
 
       [a.href, a.src].forEach(function (value) { if (value !== undefined) { checkLink(file, tag.line, value, address); } });
@@ -148,6 +152,42 @@ function check() {
     if (!listed) { report(file, 0, 'is not in sitemap.xml'); }
     if (!URL.canParse(canonical) || new URL(canonical).href !== SITE + address) { report(file, 0, 'has the canonical address ' + canonical + ', and it should be ' + SITE + address); }
     if (!meta.description || meta.description.length > 160) { report(file, 0, 'needs a description of 160 characters at most, and has ' + (meta.description || '').length); }
+
+    // The copies of the page in other languages (<link rel="alternate" hreflang>). The page names itself
+    // among them, each copy names the same ones, and the language link of the header leads to one of
+    // them: search engines ignore the copies of a page that do not agree.
+    var copies = copiesOf(file), codes = Object.keys(copies);
+    if (!codes.length) { return; }
+    if (!sameAddress(copies[language], canonical)) { report(file, 0, 'names its copies in other languages, but not itself as hreflang="' + language + '"'); }
+    var compared = {};
+    codes.forEach(function (code) {
+      var copy = URL.canParse(copies[code]) && byAddress[new URL(copies[code]).pathname];
+      if (!copy || !pages[copy] || copy === file || compared[copy]) { return; }
+      compared[copy] = true;
+      var theirs = copiesOf(copy);
+      if (Object.keys(theirs).length !== codes.length || codes.some(function (other) { return !sameAddress(theirs[other], copies[other]); })) {
+        report(file, 0, 'and ' + copy + ' do not name the same copies in other languages (hreflang)');
+      }
+    });
+    page.tags.forEach(function (tag) {
+      var a = tag.attributes;
+      if (a['class'] !== 'site-lang') { return; }
+      if (!URL.canParse(a.href, SITE + address) || !sameAddress(new URL(a.href, SITE + address).href, copies[a.hreflang])) {
+        report(file, tag.line, 'the language link goes to ' + a.href + ', and ' + (copies[a.hreflang] ? 'the copy with hreflang="' + a.hreflang + '" is ' + copies[a.hreflang] : 'the page names no copy with hreflang="' + a.hreflang + '"'));
+      }
+    });
+  }
+
+  // "https://okzgn.com" and "https://okzgn.com/" are the same address.
+  function sameAddress(one, other) { return URL.canParse(one) && URL.canParse(other) && new URL(one).href === new URL(other).href; }
+
+  function copiesOf(file) {
+    var copies = {};
+    pages[file].tags.forEach(function (tag) {
+      var a = tag.attributes;
+      if (tag.name === 'link' && a.rel === 'alternate' && a.hreflang) { copies[a.hreflang] = a.href; }
+    });
+    return copies;
   }
 
   // A link inside the site must go to a published file and, with a "#", to an id written in it.

@@ -1,18 +1,42 @@
 /* All open source projects. The page ships a copy of the list (written by tools/update-projects.js), so
    it can be read at once and without JavaScript. This script brings it up to date with the public
-   repositories from the GitHub API, cached in localStorage. */
+   repositories from the GitHub API, cached in localStorage.
+
+   The same script serves the English page and the Spanish one (/es/): it writes in the language of the
+   page, and the Spanish page gives it the Spanish text of the descriptions (its texts.js). */
 
 var
   PROJECTS_URL = 'https://api.github.com/users/okzgn/repos?sort=pushed&per_page=100',
   PROJECTS_CACHE_KEY = 'okzgn-projects-v3',
   PROJECTS_CACHE_TTL = 86400000, // 24 h for a good response
-  PROJECTS_ERROR_TTL = 600000;   // 10 min for an error
+  PROJECTS_ERROR_TTL = 600000,   // 10 min for an error
+  PROJECTS_TEXTS = {
+    en: {
+      modern: 'Modern Projects',
+      old: 'Old Projects',
+      total: 'Total:',
+      notice: 'GitHub did not respond, so this is the last saved copy of the list.'
+    },
+    es: {
+      modern: 'Proyectos modernos',
+      old: 'Proyectos antiguos',
+      total: 'Total:',
+      notice: 'GitHub no respondió, así que esta es la última copia guardada de la lista.'
+    }
+  },
+  // The page a list is written for: its language and, in Spanish, the texts of the descriptions. In the
+  // browser it is the page itself; Node.js says which one with each call.
+  PROJECTS_PAGE = typeof document !== 'undefined'
+    ? { lang: document.documentElement.lang, descriptions: window.OKZGN_PROJECT_DESCRIPTIONS }
+    : { lang: 'en' };
 
 // The browser runs this file on the page; Node.js loads it to write the page's copy with the same rules.
 if (typeof document !== 'undefined') { initProjects(); }
 if (typeof module === 'object' && module.exports) {
-  module.exports = { url: PROJECTS_URL, group: groupProjects, topics: visibleTopics, html: projectsHtml };
+  module.exports = { url: PROJECTS_URL, group: groupProjects, topics: visibleTopics, html: projectsHtml, describe: projectDescription, fingerprint: fingerprint };
 }
+
+function projectsTexts(page) { return PROJECTS_TEXTS[page.lang] || PROJECTS_TEXTS.en; }
 
 // The script is deferred, so the list is already in the page. A cached list goes in right away, before
 // main_commons.js builds the table of contents.
@@ -28,7 +52,7 @@ function initProjects() {
 
   function show(cache) {
     if (cache.projects) { showProjects(container, cache.projects); return; }
-    notice.textContent = 'GitHub did not respond, so this is the last saved copy of the list.';
+    notice.textContent = projectsTexts(PROJECTS_PAGE).notice;
   }
 
   var cache = readProjectsCache();
@@ -104,13 +128,15 @@ function toggleDescription(event) {
 }
 
 // Splits the repositories in the two blocks of the list. A repository without topics is a modern one.
-function groupProjects(repos) {
+function groupProjects(repos, page) {
+  var texts = projectsTexts(page || PROJECTS_PAGE);
+
   function has(repo, topic) { return (repo.topics || []).indexOf(topic) !== -1; }
 
   repos = repos.filter(function (repo) { return !has(repo, 'website'); });
   return [
-    { id: 'modern-projects', title: 'Modern Projects', projects: repos.filter(function (repo) { return !has(repo, 'software-preservation'); }) },
-    { id: 'old-projects', title: 'Old Projects', projects: repos.filter(function (repo) { return has(repo, 'software-preservation'); }) }
+    { id: 'modern-projects', title: texts.modern, projects: repos.filter(function (repo) { return !has(repo, 'software-preservation'); }) },
+    { id: 'old-projects', title: texts.old, projects: repos.filter(function (repo) { return has(repo, 'software-preservation'); }) }
   ];
 }
 
@@ -119,29 +145,54 @@ function visibleTopics(repo) {
   return (repo.topics || []).filter(function (topic) { return topic !== (repo.language || '').toLowerCase(); }).reverse();
 }
 
-// The site is in English, but some descriptions on GitHub are in Spanish. They are marked as such, so
-// that screen readers pronounce them well. Three words that only Spanish uses are enough to tell.
+// Some descriptions on GitHub are in English and others in Spanish. Three words that only Spanish uses
+// are enough to tell.
 function isSpanish(text) {
   return (text.toLowerCase().match(/\b(de|del|el|la|los|una|en|con|para|por|y)\b/g) || []).length > 2;
 }
 
-function projectsHtml(repos) {
+// A short fingerprint of a text, to know whether a description is still the one that was translated.
+function fingerprint(text) {
+  var hash = 5381;
+  for (var i = 0; i < text.length; i++) { hash = ((hash * 33) ^ text.charCodeAt(i)) >>> 0; }
+  return hash.toString(36);
+}
+
+// The description of a repository for a page. The Spanish page has a Spanish text for the descriptions
+// that GitHub has in English, each with the fingerprint of the description it translates: it is used
+// while GitHub still has that description. Otherwise the description is the one of GitHub, and when it
+// is not in the language of the page it is marked with its own, so that screen readers pronounce it well.
+function projectDescription(repo, page) {
+  var
+    text = (repo.description || '').trim(),
+    translation = (page.descriptions || {})[repo.name],
+    language = isSpanish(text) ? 'es' : 'en';
+
+  if (translation && translation[0] === fingerprint(text)) { return { text: translation[1], lang: '' }; }
+  return { text: text, lang: !text || language === (page.lang === 'es' ? 'es' : 'en') ? '' : language };
+}
+
+function projectsHtml(repos, page) {
+  page = page || PROJECTS_PAGE;
+  var texts = projectsTexts(page);
+
   function escape(text) {
     return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
   function card(repo) {
+    var description = projectDescription(repo, page);
     return '<li class="inset-card">'
       + '<h3 id="' + escape(repo.name) + '" class="title"><a class="link pill-link" href="' + escape(repo.html_url) + '" target="_blank" rel="noopener noreferrer"><span>' + escape(repo.name) + '</span></a></h3>'
-      + (repo.description ? '<span' + (isSpanish(repo.description) ? ' lang="es"' : '') + ' tabindex="0" role="button" aria-expanded="false" class="description badge-marker collapsed">' + escape(repo.description.trim()) + '</span>' : '')
+      + (description.text ? '<span' + (description.lang ? ' lang="' + description.lang + '"' : '') + ' tabindex="0" role="button" aria-expanded="false" class="description badge-marker collapsed">' + escape(description.text) + '</span>' : '')
       + '<div class="details">'
       + (repo.language ? '<code class="tag language">' + escape(repo.language) + '</code>' : '')
       + visibleTopics(repo).map(function (topic) { return '<code class="tag topic">' + escape(topic) + '</code>'; }).join('')
       + '</div></li>';
   }
 
-  return groupProjects(repos).map(function (group) {
-    return '<h2 id="' + group.id + '">' + group.title + '</h2><strong class="total">Total:<b>' + group.projects.length + '</b></strong>\n'
+  return groupProjects(repos, page).map(function (group) {
+    return '<h2 id="' + group.id + '">' + group.title + '</h2><strong class="total">' + texts.total + '<b>' + group.projects.length + '</b></strong>\n'
       + '<ul class="projects-list">\n' + group.projects.map(card).join('\n') + '\n</ul>';
   }).join('\n<hr>\n');
 }

@@ -1400,6 +1400,11 @@ button.hero-run-mark:hover {
     content: 'Add';
 }
 
+/* The labels written here have their Spanish text for the Spanish page (/es/, <html lang="es">). */
+.add-toggle:lang(es)::after {
+    content: 'Agregar';
+}
+
 .service-card:not(.selected):hover .add-toggle,
 .service-card:not(.selected) > button:focus-visible .add-toggle {
     color: var(--accentText);
@@ -1433,6 +1438,10 @@ button.hero-run-mark:hover {
 
 .service-card.selected .add-toggle::after {
     content: 'Added';
+}
+
+.service-card.selected .add-toggle:lang(es)::after {
+    content: 'Agregado';
 }
 
 /* Spec link: a quiet text link in the corner, not a second button. Its padding makes the area to click
@@ -1490,6 +1499,18 @@ button.hero-run-mark:hover {
 
 .services.billing-retainer .category li:not(.mode-stale) .description b[data-retainer-hours]::after {
     content: attr(data-retainer-hours) " hrs/mo included";
+}
+
+.service-card.mode-stale[data-billing="ondemand"] .description b:lang(es)::after {
+    content: "Se mantiene bajo demanda";
+}
+
+.service-card.mode-stale[data-billing="retainer"] .description b:lang(es)::after {
+    content: "Se mantiene en contrato mensual";
+}
+
+.services.billing-retainer .category li:not(.mode-stale) .description b[data-retainer-hours]:lang(es)::after {
+    content: attr(data-retainer-hours) " h/mes incluidas";
 }
 
 /* The text of the chosen billing mode sits centered under the switch at every width, like the category

@@ -10,6 +10,90 @@
 document.addEventListener('DOMContentLoaded', function () {
     var STORAGE_KEY = 'okzgn_cart_session';
 
+    // What this script writes, in the language of the page (<html lang>). The Spanish page is /es/.
+    var TEXTS = {
+        en: {
+            billing: { ondemand: 'On Demand', retainer: 'Retainer', subscription: 'Subscription' },
+            perHour: '/hr',
+            perMonth: '/mo',
+            hoursPerMonth: ' hrs/mo',
+            service: ' service',
+            services: ' services',
+            fallbackName: 'Service',
+            cart: 'Cart',
+            added: '{name} added',
+            removed: '{name} removed',
+            remove: 'Remove {name}',
+            clientName: 'Enter the client name (at least 2 characters).',
+            order: {
+                title: 'OKZGN - Service Order',
+                date: 'Date',
+                order: 'Order',
+                noOrder: 'N/A',
+                client: 'Client',
+                noClient: 'Not provided',
+                status: 'Status: Pending confirmation',
+                requested: 'Services requested:',
+                total: 'Total',
+                request: 'I would like to receive a formal proposal covering scope, estimated timeline, and commercial terms for the services above, and to know the next steps.'
+            },
+            form: {
+                tooMany: 'Too many inquiries in a short time. Wait a few minutes and retry, or use WhatsApp or email.',
+                serverProblem: 'The server has a problem right now. Retry in a few minutes, or use WhatsApp or email.',
+                notAccepted: 'The inquiry was not accepted',
+                review: '. Review the details and retry, or use WhatsApp or email.',
+                noConnection: 'Connection failed. Check your connection and retry, or use WhatsApp or email.',
+                tooLong: 'The server is taking too long, so the inquiry may not have arrived. Retry, or use WhatsApp or email.',
+                received: 'Inquiry received.',
+                sending: 'Sending...',
+                sent: 'Inquiry sent. A response typically arrives within 1–2 business days.'
+            }
+        },
+        es: {
+            billing: { ondemand: 'Bajo demanda', retainer: 'Contrato mensual', subscription: 'Suscripción' },
+            perHour: '/h',
+            perMonth: '/mes',
+            hoursPerMonth: ' h/mes',
+            service: ' servicio',
+            services: ' servicios',
+            fallbackName: 'Servicio',
+            cart: 'Carrito',
+            added: 'Se agregó {name}',
+            removed: 'Se quitó {name}',
+            remove: 'Quitar {name}',
+            clientName: 'Ingrese el nombre del cliente (al menos 2 caracteres).',
+            order: {
+                title: 'OKZGN - Pedido de servicios',
+                date: 'Fecha',
+                order: 'Pedido',
+                noOrder: 'N/D',
+                client: 'Cliente',
+                noClient: 'No indicado',
+                status: 'Estado: Pendiente de confirmación',
+                requested: 'Servicios solicitados:',
+                total: 'Total',
+                request: 'Quisiera recibir una propuesta formal con el alcance, el plazo estimado y las condiciones comerciales de los servicios indicados, y conocer los próximos pasos.'
+            },
+            form: {
+                tooMany: 'Demasiadas consultas en poco tiempo. Espere unos minutos y vuelva a intentarlo, o use WhatsApp o el correo electrónico.',
+                serverProblem: 'El servidor tiene un problema en este momento. Vuelva a intentarlo en unos minutos, o use WhatsApp o el correo electrónico.',
+                notAccepted: 'No se aceptó la consulta',
+                review: '. Revise los datos y vuelva a intentarlo, o use WhatsApp o el correo electrónico.',
+                noConnection: 'Falló la conexión. Revise su conexión y vuelva a intentarlo, o use WhatsApp o el correo electrónico.',
+                tooLong: 'El servidor está tardando demasiado, así que la consulta pudo no haber llegado. Vuelva a intentarlo, o use WhatsApp o el correo electrónico.',
+                received: 'Consulta recibida.',
+                sending: 'Enviando...',
+                sent: 'Consulta enviada. La respuesta suele llegar en 1 o 2 días hábiles.'
+            }
+        }
+    };
+    var texts = TEXTS[document.documentElement.lang] || TEXTS.en;
+
+    // A text with the name of a service in it ('{name} added').
+    function withName(text, name) {
+        return text.replace('{name}', function () { return name; });
+    }
+
     // The parts of the cart are all together in index.html, so they are not checked one by one.
     var checkoutButton = document.getElementById('checkout');
     var cart = document.getElementById('cart');
@@ -29,13 +113,13 @@ document.addEventListener('DOMContentLoaded', function () {
     var billingCopies = document.querySelectorAll('[data-billing-copy]');
     var billingMap = [];
     var billingMode = 'ondemand';
-    var BILLING_LABELS = { ondemand: 'On Demand', retainer: 'Retainer', subscription: 'Subscription' };
+    var BILLING_LABELS = texts.billing;
 
     Array.prototype.forEach.call(document.querySelectorAll('.services .list li'), function (li) {
         var price = li.querySelector('.price');
         if (!price) { return; }
         var base = price.textContent;
-        var retainer = price.getAttribute('data-retainer') || base.replace('/hr', '/mo');
+        var retainer = price.getAttribute('data-retainer') || base.replace(texts.perHour, texts.perMonth);
         li._billingPrices = {
             ondemand: base,
             retainer: retainer,
@@ -155,12 +239,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function countText(count) {
-        return count + (count === 1 ? ' service' : ' services');
+        return count + (count === 1 ? texts.service : texts.services);
+    }
+
+    // The name a service is stored under: the English one, which the Spanish page keeps in data-service,
+    // so the cart is the same in both languages.
+    function serviceKey(li) {
+        var name = li.querySelector('b');
+        return li.getAttribute('data-service') || (name ? name.textContent.trim() : '');
     }
 
     // Tells screen readers what changed in the cart (hidden text in index.html).
     function announce(li, change) {
-        cartStatus.textContent = li.querySelector('b').textContent + ' ' + change + '. Cart: ' + countText(selectedItems().length) + '.';
+        cartStatus.textContent = withName(texts[change], li.querySelector('b').textContent) + '. ' + texts.cart + ': ' + countText(selectedItems().length) + '.';
     }
 
     function syncCount() {
@@ -172,7 +263,7 @@ document.addEventListener('DOMContentLoaded', function () {
             currentOrderId = null;
         }
         checkoutButton.setAttribute('data-count', count);
-        checkoutButton.setAttribute('aria-label', 'Cart, ' + countText(count));
+        checkoutButton.setAttribute('aria-label', texts.cart + ', ' + countText(count));
         checkoutButton.classList.toggle('show', count > 0);
         cartTotal.textContent = countText(count);
         cartOrder.textContent = currentOrderId || '';
@@ -206,7 +297,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var mode = li.getAttribute('data-billing') || '';
             var modeLabel = BILLING_LABELS[mode] || '';
             if (mode === 'retainer' && name && name.dataset.retainerHours) {
-                modeLabel += ' · ' + name.dataset.retainerHours + ' hrs/mo';
+                modeLabel += ' · ' + name.dataset.retainerHours + texts.hoursPerMonth;
             }
             var priceText = (li._billingPrices && li._billingPrices[mode]) || (price ? price.textContent : '');
 
@@ -228,7 +319,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var info = document.createElement('div');
             info.className = 'cart-info';
             var b = document.createElement('b');
-            b.textContent = name ? name.textContent : 'Service';
+            b.textContent = name ? name.textContent : texts.fallbackName;
             info.appendChild(b);
             if (modeLabel) {
                 var tag = document.createElement('span');
@@ -248,7 +339,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var remove = document.createElement('button');
             remove.type = 'button';
             remove.className = 'cart-remove';
-            remove.setAttribute('aria-label', 'Remove ' + b.textContent);
+            remove.setAttribute('aria-label', withName(texts.remove, b.textContent));
             remove.innerHTML = TRASH_SVG;
             remove.addEventListener('click', function (event) {
                 var index = Array.prototype.indexOf.call(cartList.children, row);
@@ -275,15 +366,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function updateCheckoutLink() {
         var client = clientInput.value.trim();
-        var message = 'OKZGN - Service Order\n\n'
-            + 'Date: ' + localDate() + '\n'
-            + 'Order: ' + (currentOrderId || 'N/A') + '\n'
-            + 'Client: ' + (client || 'Not provided') + '\n'
-            + 'Status: Pending confirmation\n\n'
-            + 'Services requested:\n'
+        var order = texts.order;
+        var message = order.title + '\n\n'
+            + order.date + ': ' + localDate() + '\n'
+            + order.order + ': ' + (currentOrderId || order.noOrder) + '\n'
+            + order.client + ': ' + (client || order.noClient) + '\n'
+            + order.status + '\n\n'
+            + order.requested + '\n'
             + lastOrderLines.join('\n') + '\n\n'
-            + 'Total: ' + lastOrderLines.length + (lastOrderLines.length === 1 ? ' service' : ' services') + '\n\n'
-            + 'I would like to receive a formal proposal covering scope, estimated timeline, and commercial terms for the services above, and to know the next steps.';
+            + order.total + ': ' + countText(lastOrderLines.length) + '\n\n'
+            + order.request;
         cartContact.href = WHATSAPP_URL + '?text=' + encodeURIComponent(message);
     }
 
@@ -297,7 +389,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function checkClientName() {
         var length = clientInput.value.trim().length;
         var valid = length >= 2 && length <= 48;
-        setClientError(valid ? '' : 'Enter the client name (at least 2 characters).');
+        setClientError(valid ? '' : texts.clientName);
         return valid;
     }
 
@@ -423,9 +515,9 @@ document.addEventListener('DOMContentLoaded', function () {
         try { reason = JSON.parse(body).error; } catch (e) {}
         reason = typeof reason === 'string' && reason.length <= 160 ? reason.trim().replace(/[.\s]+$/, '') : '';
 
-        if (status === 429) { return 'Too many inquiries in a short time. Wait a few minutes and retry, or use WhatsApp or email.'; }
-        if (status >= 500) { return 'The server has a problem right now. Retry in a few minutes, or use WhatsApp or email.'; }
-        return 'The inquiry was not accepted' + (reason ? ': ' + reason : '') + '. Review the details and retry, or use WhatsApp or email.';
+        if (status === 429) { return texts.form.tooMany; }
+        if (status >= 500) { return texts.form.serverProblem; }
+        return texts.form.notAccepted + (reason ? ': ' + reason : '') + texts.form.review;
     }
 
     // Sends the inquiry. Resolves with an empty text when the server takes it, or with the message to show
@@ -443,12 +535,12 @@ document.addEventListener('DOMContentLoaded', function () {
             if (res.ok) { return ''; }
             return res.text().then(function (body) { return rejectionText(res.status, body); });
         }).catch(function () {
-            return 'Connection failed. Check your connection and retry, or use WhatsApp or email.';
+            return texts.form.noConnection;
         });
 
         var timeout = new Promise(function (resolve) {
             timer = setTimeout(function () {
-                resolve('The server is taking too long, so the inquiry may not have arrived. Retry, or use WhatsApp or email.');
+                resolve(texts.form.tooLong);
                 if (controller) { controller.abort(); }
             }, CONTACT_TIMEOUT);
         });
@@ -474,7 +566,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!contactForm.checkValidity()) { contactForm.reportValidity(); return; }
             var data = new FormData(contactForm);
             if ((data.get('website') || '').length) {
-                setFormStatus('ok', 'Inquiry received.');
+                setFormStatus('ok', texts.form.received);
                 return;
             }
             if (selectedItems().length > 0) { renderCart(); }
@@ -494,7 +586,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 order: { id: currentOrderId || newOrderId(), items: (selectedItems().length > 0 ? lastOrderLines.slice() : ['Without items']) }
             };
             contactSubmit.disabled = true;
-            setFormStatus('info', 'Sending...');
+            setFormStatus('info', texts.form.sending);
             sendInquiry(payload).then(function (failure) {
                 contactSubmit.disabled = false;
                 // The form keeps what was written, to retry.
@@ -510,7 +602,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 Array.prototype.forEach.call(selectedItems(), deselect);
                 syncCount();
 
-                setFormStatus('ok', 'Inquiry sent. A response typically arrives within 1–2 business days.');
+                setFormStatus('ok', texts.form.sent);
             });
         });
     }
@@ -525,9 +617,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function saveCartState() {
       try {
         var items = selectedItems().map(function (li) {
-            var nameEl = li.querySelector('b');
             return {
-                title: nameEl ? nameEl.textContent.trim() : '',
+                title: serviceKey(li),
                 billing: li.getAttribute('data-billing') || billingMode
             };
         });
@@ -580,7 +671,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         state.items.forEach(function (item) { billing[item.title] = item.billing; });
         Array.prototype.forEach.call(document.querySelectorAll('.services .list li'), function (li) {
-            var mode = billing[li.querySelector('b').textContent.trim()];
+            var mode = billing[serviceKey(li)];
             if (mode) { select(li, mode); }
         });
     }
@@ -763,9 +854,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (mark) {
         var toggle = document.createElement('button');
+        var spanish = document.documentElement.lang === 'es';
         var label = function () {
             toggle.classList.toggle('is-paused', paused);
-            toggle.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+            toggle.setAttribute('aria-label', paused ? (spanish ? 'Reproducir animación' : 'Play animation') : (spanish ? 'Pausar animación' : 'Pause animation'));
         };
         toggle.type = 'button';
         toggle.className = 'hero-run-mark';

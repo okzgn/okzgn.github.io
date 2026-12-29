@@ -13,8 +13,9 @@ wrangler.jsonc
 README.md
 tools
 
-# Page template, not a real page.
+# Page template, not a real page, and its Spanish copy.
 articles/blank
+es/articles/blank
 
 # The original of elias.webp, the picture that the pages use.
 elias.png

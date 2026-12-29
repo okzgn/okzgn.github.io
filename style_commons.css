@@ -1220,6 +1220,47 @@ details[open] > summary.badge-marker::before,
     transition-duration: var(--dur-press);
 }
 
+/* Language link: the last item of the navigation leads to this page in the other language (the Spanish
+   pages are in /es/). A globe sets it apart from the links to the sections; in the mobile menu it is one
+   more of its icons (data/40). */
+.site-lang {
+    --nav-icon: url('data/40_nav_language.svg');
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.site-lang::before {
+    content: '';
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    background: currentColor;
+    -webkit-mask: var(--nav-icon) center / contain no-repeat;
+    mask: var(--nav-icon) center / contain no-repeat;
+}
+
+/* In a window a little wider than the one of the mobile menu, the five links and the button fit in the
+   bar only with less air between them and without the globe (the Spanish labels are the longest). */
+@media screen and (min-width: 861px) and (max-width: 960px) {
+    .site-header-inner {
+        gap: var(--space-4);
+    }
+
+    .site-nav {
+        gap: 0;
+    }
+
+    .site-nav a {
+        padding-left: var(--space-3);
+        padding-right: var(--space-3);
+    }
+
+    .site-lang::before {
+        display: none;
+    }
+}
+
 /* Menu toggle: a round icon button (see .round-button); the primary button beside it keeps the
    accent. */
 .site-menu-toggle {
@@ -1298,7 +1339,8 @@ details[open] > summary.badge-marker::before,
 
     /* Menu icons, picked by the section each link opens (#articles on the landing, /#articles
        elsewhere). The SVG works as a mask, so the color is set here (--nav-icon-tone at rest,
-       --nav-icon-active on hover, focus and the current section). Icons in data/ (35-38). */
+       --nav-icon-active on hover, focus and the current section). Icons in data/ (35-38; the one of
+       the language link, 40, is set with .site-lang). */
     .site-nav a::before {
         content: '';
         flex: none;
