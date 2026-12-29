@@ -1484,7 +1484,7 @@ button.hero-run-mark:hover {
 /* Billing pill: the small uppercase label for a billing mode, on the service title ("hrs/mo included",
    "Kept as …") and on cart rows. */
 .service-card.mode-stale .description b::after,
-.services.billing-retainer .category li:not(.mode-stale) .description b[data-retainer-hours]::after,
+.services.billing-retainer .category .description b::after,
 #cart-list .cart-mode {
     padding: var(--space-1) var(--space-2);
     border-radius: var(--r-full);
@@ -1498,7 +1498,7 @@ button.hero-run-mark:hover {
 }
 
 .service-card.mode-stale .description b::after,
-.services.billing-retainer .category li:not(.mode-stale) .description b[data-retainer-hours]::after {
+.services.billing-retainer .category .description b::after {
     content: "";
     display: block;
     width: fit-content;
@@ -1517,6 +1517,11 @@ button.hero-run-mark:hover {
     content: attr(data-retainer-hours) " hrs/mo included";
 }
 
+/* Without monthly hours there is no retainer for that service (modeFor() in main.js). */
+.services.billing-retainer .category .description b:not([data-retainer-hours])::after {
+    content: "On Demand";
+}
+
 .service-card.mode-stale[data-billing="ondemand"] .description b:lang(es)::after {
     content: "Sigue bajo demanda";
 }
@@ -1527,6 +1532,10 @@ button.hero-run-mark:hover {
 
 .services.billing-retainer .category li:not(.mode-stale) .description b[data-retainer-hours]:lang(es)::after {
     content: attr(data-retainer-hours) " h/mes incluidas";
+}
+
+.services.billing-retainer .category .description b:not([data-retainer-hours]):lang(es)::after {
+    content: "Bajo demanda";
 }
 
 /* The text of the chosen billing mode sits centered under the switch at every width, like the category
@@ -2112,10 +2121,22 @@ button.hero-run-mark:hover {
     padding: var(--space-1) var(--space-5) var(--space-5);
 }
 
-#cart footer > span {
+/* The count and the note on taxes: on one line, or on two when the button leaves them less room. */
+#cart .cart-sum {
+    flex: 1 1 5.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-2);
     color: var(--muted);
     font-size: var(--fs-sm);
     font-weight: bold;
+}
+
+#cart .cart-sum small {
+    font-size: var(--fs-xs);
+    font-weight: normal;
+    white-space: nowrap;
 }
 
 #cart .cta-button {

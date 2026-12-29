@@ -624,3 +624,26 @@ button.copy {
         color: var(--themeColor0);
     }
 }
+
+/* On paper: no index, no title or lead-in left alone at the foot of a sheet, and no entry split between
+   two (the rows of a key-value table are display: contents, so its cells carry the rule). */
+@media print {
+    .breadcrumb,
+    .toc {
+        display: none;
+    }
+
+    .paragraphs h2,
+    .paragraphs h3,
+    .paragraphs h4,
+    .paragraphs p:has(+ .lines),
+    .paragraphs p:has(+ .key-values) {
+        break-after: avoid;
+    }
+
+    .lines li,
+    .key-values dt,
+    .key-values dd {
+        break-inside: avoid;
+    }
+}

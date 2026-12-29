@@ -210,7 +210,7 @@
 						<dl class="key-values">
 							<div><dt>Insumos requeridos del cliente</dt><dd>Acceso de administrador al repositorio, credenciales del destino de despliegue (claves SSH, JSON de la cuenta de servicio en la nube o tokens del registro de contenedores) y una estrategia definida de ramas de lanzamiento (Gitflow, trunk-based).</dd></div>
 							<div><dt>Entregables y formatos</dt><dd>Archivos de configuración de los flujos del pipeline (<code>.github/workflows</code>, GitLab CI o scripts de compilación de Cloudflare), Dockerfiles, caché automatizada de artefactos y procedimientos de reversión (rollback).</dd></div>
-							<div><dt>Punto de contacto</dt><dd>Revisar con el asistente de IA las claves de acceso y los secretos del entorno de destino antes de aprovisionar el pipeline.</dd></div>
+							<div><dt>Punto de contacto</dt><dd>Revisar con el asistente de IA qué claves de acceso y secretos necesita el entorno de destino, sin enviarlos, antes de aprovisionar el pipeline.</dd></div>
 							<div><dt>Plazos estimados</dt><dd>De 3 a 5 días hábiles por pipeline de cada entorno de aplicación.</dd></div>
 							<div><dt>Salvedades y restricciones operativas</dt><dd>Los runners de compilación alojados en infraestructura pública compartida pueden sufrir demoras en cola; a pedido, pueden configurarse runners autoalojados en servidores dedicados.</dd></div>
 						</dl>
@@ -306,11 +306,11 @@
 
 					<details class="inset-card">
 						<summary class="badge-marker"><h3 id="4-infrastructure-hosting-domain-management">Gestión de dominios</h3></summary>
-						<p><b>Alcance del trabajo:</b> administración integral del ciclo de vida de los dominios: registro, transferencias entre registradores, aplicación de DNSSEC, configuración de servidores de nombres y registros de autenticación de correo empresarial (SPF, DKIM, DMARC).</p>
+						<p><b>Alcance del trabajo:</b> administración integral del ciclo de vida de los dominios: registro, transferencias entre registradores, aplicación de DNSSEC, configuración de servidores de nombres y registros de autenticación de correo empresarial (SPF, DKIM, DMARC). El precio puede incluir o no el registro del dominio, según se acuerde con el cliente; la propuesta lo indica.</p>
 						<dl class="key-values">
 							<div><dt>Insumos requeridos del cliente</dt><dd>Acceso al registrador o códigos de autorización de transferencia (claves EPP), destinos de los servidores de correo requeridos y registros de asignación de dominios.</dd></div>
 							<div><dt>Entregables y formatos</dt><dd>Archivo de zona DNS completamente configurado, firma criptográfica DNSSEC verificada, puntuación del 100&nbsp;% en la prueba de entregabilidad del correo (SPF/DKIM/DMARC aprobados) y calendario de renovaciones.</dd></div>
-							<div><dt>Punto de contacto</dt><dd>Otorgar acceso delegado temporal al registrador directamente al asistente de IA.</dd></div>
+							<div><dt>Punto de contacto</dt><dd>Coordinar con el asistente de IA el acceso delegado temporal al registrador.</dd></div>
 							<div><dt>Plazos estimados</dt><dd>Configuración de DNS: de 1 a 2 horas. Propagación global del DNS: hasta 24 o 48 horas, según el TTL del registro.</dd></div>
 							<div><dt>Salvedades y restricciones operativas</dt><dd>Los bloqueos de transferencia de dominio del registrador y las retenciones obligatorias de 60 días de la ICANN posteriores al registro no pueden eludirse.</dd></div>
 						</dl>
@@ -318,7 +318,7 @@
 
 					<details class="inset-card">
 						<summary class="badge-marker"><h3 id="4-infrastructure-hosting-high-performance-hosting">Hosting de alto rendimiento</h3></summary>
-						<p><b>Alcance del trabajo:</b> aprovisionamiento y ajuste operativo de servidores bare-metal e instancias VPS dedicadas, diseñados para funcionar sin sobrecarga, con tiempos de respuesta del servidor (TTFB) inferiores a 50 ms y entornos Linux reforzados.</p>
+						<p><b>Alcance del trabajo:</b> aprovisionamiento y ajuste operativo de servidores bare-metal e instancias VPS dedicadas, diseñados para funcionar sin sobrecarga, con tiempos de respuesta del servidor (TTFB) inferiores a 50 ms y entornos Linux reforzados. El precio puede incluir o no el propio servidor, según se acuerde con el cliente; la propuesta lo indica.</p>
 						<dl class="key-values">
 							<div><dt>Insumos requeridos del cliente</dt><dd>Stack tecnológico de la aplicación web, proyección de visitantes únicos mensuales, distribución geográfica del tráfico y tamaño del almacenamiento en bruto de la base de datos.</dd></div>
 							<div><dt>Entregables y formatos</dt><dd>Entorno de servidor dedicado, configuración a medida del servidor web (Nginx/Turbo/Caddy), pipelines automatizados de respaldo de la base de datos y puntos de monitoreo del estado del servidor.</dd></div>
@@ -332,7 +332,7 @@
 						<summary class="badge-marker"><h3 id="4-infrastructure-hosting-professional-server-solutions">Soluciones profesionales de servidores</h3></summary>
 						<p><b>Alcance del trabajo:</b> arquitectura de infraestructura empresarial en la nube sobre AWS, GCP, Azure, Hetzner o centros de datos privados, con nubes privadas virtuales (VPC), subredes privadas, gateways bastión y elasticidad automatizada.</p>
 						<dl class="key-values">
-							<div><dt>Insumos requeridos del cliente</dt><dd>Acceso de root o de organización a la cuenta del proveedor de nube, restricciones de presupuesto, exigencias de cumplimiento en seguridad (HIPAA, SOC 2, RGPD) y requisitos de topología de la arquitectura.</dd></div>
+							<div><dt>Insumos requeridos del cliente</dt><dd>Acceso de administrador delegado a la cuenta del proveedor de nube, restricciones de presupuesto, exigencias de cumplimiento en seguridad (HIPAA, SOC 2, RGPD) y requisitos de topología de la arquitectura.</dd></div>
 							<div><dt>Entregables y formatos</dt><dd>Infraestructura como código (scripts de Terraform u OpenTofu), diagramas de topología de red, sistemas automatizados de replicación de respaldos y credenciales de acceso a los entornos.</dd></div>
 							<div><dt>Punto de contacto</dt><dd>Consulta directa de ingeniería para revisar el modelo de costos de la infraestructura y la arquitectura de alta disponibilidad.</dd></div>
 							<div><dt>Plazos estimados</dt><dd>De 1 a 3 semanas para el aprovisionamiento completo de la infraestructura en la nube.</dd></div>
@@ -358,7 +358,7 @@
 						<dl class="key-values">
 							<div><dt>Insumos requeridos del cliente</dt><dd>Credenciales del panel de control de DNS o autoridad de delegación de la zona, y la lista de todos los dominios raíz y subdominios que requieren cifrado.</dd></div>
 							<div><dt>Entregables y formatos</dt><dd>Scripts automatizados de emisión de certificados ACME (Let's Encrypt / ZeroSSL), temporizadores de systemd para la renovación automática, configuración de HSTS y enrutamiento de DNS sin tiempo de inactividad.</dd></div>
-							<div><dt>Punto de contacto</dt><dd>Transmitir de forma segura el acceso al dominio al asistente de IA.</dd></div>
+							<div><dt>Punto de contacto</dt><dd>Coordinar con el asistente de IA un acceso seguro y delegado al dominio.</dd></div>
 							<div><dt>Plazos estimados</dt><dd>1 día hábil.</dd></div>
 							<div><dt>Salvedades y restricciones operativas</dt><dd>La emisión de certificados ACME depende de los desafíos de verificación de autoridades de certificación (CA) públicas; varias renovaciones fallidas consecutivas en poco tiempo pueden activar los límites de tasa temporales de 168 horas de Let's Encrypt.</dd></div>
 						</dl>
@@ -372,7 +372,7 @@
 						<dl class="key-values">
 							<div><dt>Insumos requeridos del cliente</dt><dd>Acceso SSH dedicado con privilegios de sudo (solo con clave pública), acceso al panel del proveedor del hardware del servidor y un inventario de todos los procesos en segundo plano alojados.</dd></div>
 							<div><dt>Entregables y formatos</dt><dd>Registro mensual de mantenimiento administrativo, informes de parches de seguridad del sistema, tareas cron automatizadas de limpieza de disco y un SLA de respuesta directa ante incidentes.</dd></div>
-							<div><dt>Punto de contacto</dt><dd>Asignar permisos dedicados sobre el servidor al asistente de IA.</dd></div>
+							<div><dt>Punto de contacto</dt><dd>Coordinar con el asistente de IA los permisos dedicados sobre el servidor.</dd></div>
 							<div><dt>Plazos estimados</dt><dd>Auditoría y estabilización iniciales del servidor: de 2 a 4 días hábiles. La ejecución continua por contrato mensual es recurrente, mes a mes.</dd></div>
 							<div><dt>Salvedades y restricciones operativas</dt><dd>El software heredado sin parches y con dependencias de paquetes rotas puede requerir recompilación o encapsulamiento en contenedores para evitar cambios incompatibles durante las actualizaciones del sistema operativo.</dd></div>
 						</dl>

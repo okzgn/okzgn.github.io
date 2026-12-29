@@ -535,11 +535,21 @@ document.addEventListener('DOMContentLoaded', function () {
       if (read) { read.current.setAttribute('aria-current', 'true'); }
     }
 
+    // The heading that is waiting its turn to be marked, if any.
+    var shownPoint = null;
+
     function show(scrollXDirection, scrollYDirection, visibleRatio) {
       var id = this.id;
 
+      // Going down, a heading on its way out at the top does not take the turn of a later one that has
+      // just come in.
+      if (scrollYDirection === 'down' && shownPoint && shownPoint.compareDocumentPosition(this) & Node.DOCUMENT_POSITION_PRECEDING) { return; }
+      shownPoint = this;
+
       clearTimeout(observerShow);
       observerShow = setTimeout(function () {
+        shownPoint = null;
+
         var elements = iterateByCond((function () { return anchors; })(), function () { return this.getAttribute('href') === '#' + id; });
         if (!elements) { return; }
 

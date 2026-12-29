@@ -210,7 +210,7 @@
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Repository admin access, deployment target credentials (SSH keys, cloud service account JSON, or container registry tokens), and defined release branching strategy (Gitflow, Trunk-based).</dd></div>
 							<div><dt>Deliverables & Formats</dt><dd>Pipeline workflow configuration files (<code>.github/workflows</code>, GitLab CI, or Cloudflare build scripts), Dockerfiles, automated artifact caching, and rollback procedures.</dd></div>
-							<div><dt>Contact Point</dt><dd>Review target environment access keys and secrets with the AI assistant before pipeline provisioning.</dd></div>
+							<div><dt>Contact Point</dt><dd>Review with the AI assistant which access keys and secrets the target environment needs, without sending them, before pipeline provisioning.</dd></div>
 							<div><dt>Estimated Timelines</dt><dd>3 to 5 business days per application environment pipeline.</dd></div>
 							<div><dt>Caveats & Operational Constraints</dt><dd>Build runners hosted on shared public infrastructure may suffer queue delays; self-hosted runners can be configured on dedicated servers upon request.</dd></div>
 						</dl>
@@ -306,11 +306,11 @@
 
 					<details class="inset-card">
 						<summary class="badge-marker"><h3 id="4-infrastructure-hosting-domain-management">Domain Management</h3></summary>
-						<p><b>Scope of Work:</b> End-to-end domain lifecycle administration: registration, registrar transfers, DNSSEC enforcement, nameserver routing, and enterprise mail authentication records (SPF, DKIM, DMARC).</p>
+						<p><b>Scope of Work:</b> End-to-end domain lifecycle administration: registration, registrar transfers, DNSSEC enforcement, nameserver routing, and enterprise mail authentication records (SPF, DKIM, DMARC). The price may or may not include the domain registration, as agreed with the client; the proposal states it.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Registrar access or authorization transfer codes (EPP keys), required mail host destinations, and domain mapping records.</dd></div>
 							<div><dt>Deliverables & Formats</dt><dd>Fully configured DNS zone file, verified DNSSEC cryptographic signing, 100% email deliverability test score (SPF/DKIM/DMARC pass), and renewal calendar.</dd></div>
-							<div><dt>Contact Point</dt><dd>Provide temporary delegated registrar access directly to the AI assistant.</dd></div>
+							<div><dt>Contact Point</dt><dd>Arrange temporary delegated registrar access with the AI assistant.</dd></div>
 							<div><dt>Estimated Timelines</dt><dd>DNS configuration: 1–2 hours. Global root DNS propagation: up to 24–48 hours depending on registry TTL.</dd></div>
 							<div><dt>Caveats & Operational Constraints</dt><dd>Registrar domain transfer locks and mandatory 60-day ICANN post-registration holds cannot be bypassed.</dd></div>
 						</dl>
@@ -318,7 +318,7 @@
 
 					<details class="inset-card">
 						<summary class="badge-marker"><h3 id="4-infrastructure-hosting-high-performance-hosting">High-Performance Hosting</h3></summary>
-						<p><b>Scope of Work:</b> Provisioning and operational tuning of bare-metal and dedicated VPS instances engineered for zero-overhead, sub-50ms server response times (TTFB), and hardened Linux environments.</p>
+						<p><b>Scope of Work:</b> Provisioning and operational tuning of bare-metal and dedicated VPS instances engineered for zero-overhead, sub-50ms server response times (TTFB), and hardened Linux environments. The price may or may not include the server itself, as agreed with the client; the proposal states it.</p>
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Web application technology stack, projected monthly unique visitors, geographic distribution of traffic, and raw database storage sizing.</dd></div>
 							<div><dt>Deliverables & Formats</dt><dd>Dedicated server environment, custom web server config (Nginx/Turbo/Caddy), automated database backup pipelines, and server health monitoring hooks.</dd></div>
@@ -332,7 +332,7 @@
 						<summary class="badge-marker"><h3 id="4-infrastructure-hosting-professional-server-solutions">Professional Server Solutions</h3></summary>
 						<p><b>Scope of Work:</b> Enterprise cloud infrastructure architecture on AWS, GCP, Azure, Hetzner, or private data centers, including Virtual Private Clouds (VPC), private subnets, bastion gateways, and automated elasticity.</p>
 						<dl class="key-values">
-							<div><dt>Required Client Inputs</dt><dd>Cloud provider account root/organization access, budget constraints, security compliance mandates (HIPAA, SOC 2, GDPR), and architectural topology requirements.</dd></div>
+							<div><dt>Required Client Inputs</dt><dd>Delegated administrator access to the cloud provider account, budget constraints, security compliance mandates (HIPAA, SOC 2, GDPR), and architectural topology requirements.</dd></div>
 							<div><dt>Deliverables & Formats</dt><dd>Infrastructure as Code (Terraform or OpenTofu scripts), network topology diagrams, automated backup replication systems, and environment access credentials.</dd></div>
 							<div><dt>Contact Point</dt><dd>Direct engineering consultation to review infrastructure cost modeling and high-availability architecture.</dd></div>
 							<div><dt>Estimated Timelines</dt><dd>1 to 3 weeks for full cloud infrastructure provisioning.</dd></div>
@@ -358,7 +358,7 @@
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>DNS control panel credentials or zone delegation authority, list of all apex domains and subdomains requiring encryption.</dd></div>
 							<div><dt>Deliverables & Formats</dt><dd>Automated ACME certificate issuance scripts (Let's Encrypt / ZeroSSL), auto-renewing systemd timers, HSTS configuration, and zero-downtime DNS routing.</dd></div>
-							<div><dt>Contact Point</dt><dd>Transmit domain access securely to the AI assistant.</dd></div>
+							<div><dt>Contact Point</dt><dd>Arrange secure, delegated access to the domain with the AI assistant.</dd></div>
 							<div><dt>Estimated Timelines</dt><dd>1 business day.</dd></div>
 							<div><dt>Caveats & Operational Constraints</dt><dd>ACME certificate issuance relies on public CA verification challenges; rapid consecutive failed renewals can trigger temporary 168-hour Let's Encrypt rate limits.</dd></div>
 						</dl>
@@ -372,7 +372,7 @@
 						<dl class="key-values">
 							<div><dt>Required Client Inputs</dt><dd>Dedicated SSH access with sudo privileges (public key only), server hardware provider panel access, and an inventory of all hosted background processes.</dd></div>
 							<div><dt>Deliverables & Formats</dt><dd>Monthly administrative maintenance log, system security patch reports, automated disk cleanup cron jobs, and direct incident response SLA.</dd></div>
-							<div><dt>Contact Point</dt><dd>Assign dedicated server permissions to the AI assistant.</dd></div>
+							<div><dt>Contact Point</dt><dd>Arrange dedicated server permissions with the AI assistant.</dd></div>
 							<div><dt>Estimated Timelines</dt><dd>Initial server audit and stabilization: 2–4 business days. Ongoing retainer execution on a monthly recurring basis.</dd></div>
 							<div><dt>Caveats & Operational Constraints</dt><dd>Unpatched legacy software with broken package dependencies may require recompilation or container encapsulation to avoid breaking changes during OS updates.</dd></div>
 						</dl>

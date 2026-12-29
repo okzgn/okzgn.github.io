@@ -531,6 +531,12 @@ main::before {
     .reveal:not(.is-in) {
         opacity: 1;
     }
+
+    /* Browsers leave backgrounds out on paper, and a title painted with one would come out blank. */
+    .display {
+        background: none;
+        color: var(--title-tone);
+    }
 }
 
 .lead {
@@ -1663,5 +1669,27 @@ details[open] > summary.badge-marker::before,
             --surface-2: #0a223a;
             --surface-raised: #122c47;
         }
+    }
+}
+
+/* On paper: the logotype heads the document, the navigation around it is left out, and the text takes the
+   size of a printed document (about 11 points). */
+@media print {
+    :root {
+        font-size: 87.5%;
+    }
+
+    .site-header {
+        position: static;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .site-nav,
+    .site-cta,
+    .site-menu-toggle,
+    .site-footer,
+    #up {
+        display: none;
     }
 }

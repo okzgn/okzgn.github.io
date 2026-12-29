@@ -139,9 +139,16 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    // The mode a service is ordered in. The ones with a price of their own, per project, month or year, are not
+    // offered as a monthly retainer: they stay on demand, whatever the switch says.
+    function modeFor(li, mode) {
+        var prices = li._billingPrices;
+        return mode === 'retainer' && prices && prices.retainer === prices.ondemand ? 'ondemand' : mode;
+    }
+
     function refreshStaleModes() {
         Array.prototype.forEach.call(selectedItems(), function (li) {
-            var stale = !!li.closest('section.ondemand') && li.getAttribute('data-billing') !== billingMode;
+            var stale = !!li.closest('section.ondemand') && li.getAttribute('data-billing') !== modeFor(li, billingMode);
             li.classList.toggle('mode-stale', stale);
         });
     }
@@ -275,7 +282,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function select(li, mode) {
         li.classList.add('selected');
-        li.setAttribute('data-billing', mode);
+        li.setAttribute('data-billing', modeFor(li, mode));
         li.querySelector('button').setAttribute('aria-pressed', 'true');
         syncBillingVisuals();
     }
