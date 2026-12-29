@@ -409,6 +409,12 @@
 
 .key-values dd {
     color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+/* An address moves whole to the next line, instead of breaking at one of its hyphens. */
+.key-values dd a {
+    display: inline-block;
 }
 
 .key-values > div:first-child > dt,
@@ -489,6 +495,8 @@ code {
     background: var(--surface-2);
     color: var(--ink);
     font-size: 0.875em;
+    /* A name longer than the line breaks, instead of leaving the screen of a small phone. */
+    overflow-wrap: break-word;
 }
 
 code a {

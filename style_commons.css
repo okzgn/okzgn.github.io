@@ -1524,10 +1524,17 @@ details[open] > summary.badge-marker::before,
 
 /* Phones: Explore and Connect share a row; Resources (the second column, with the longest links) gets
    a full row below them. */
-@media screen and (max-width: 560px) {
+@media screen and (max-width: 640px) {
     .footer-col:nth-child(3) {
         grid-column: 1 / -1;
         order: 1;
+    }
+}
+
+/* Small phones: a narrower gap, so that the email address stays inside the page margin. */
+@media screen and (max-width: 400px) {
+    .footer-grid {
+        column-gap: var(--space-4);
     }
 }
 

@@ -46,7 +46,7 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "WebPage",
-		"name": "Service Specifications & Delivery Scope",
+		"name": "Especificaciones de servicios y alcance de entrega",
 		"headline": "Especificaciones de servicios y alcance de entrega",
 		"description": "Requisitos técnicos de inicio, formatos de entrega, procedimientos de ejecución, plazos realistas y salvedades operativas de todos los servicios de OKZGN.",
 		"inLanguage": "es",
@@ -184,11 +184,11 @@
 						<summary class="badge-marker"><h3 id="2-platform-development-architecture-technical-audits">Auditorías técnicas</h3></summary>
 						<p><b>Alcance del trabajo:</b> evaluación exhaustiva de la calidad del código, análisis estático de vulnerabilidades de seguridad, diagnóstico de cuellos de botella de la arquitectura y análisis de rendimiento (profiling) de las aplicaciones existentes y de la infraestructura en la nube.</p>
 						<dl class="key-values">
-							<div><dt>Insumos requeridos del cliente</dt><dd>Acceso de solo lectura a los repositorios de código fuente (Git), acceso a una base de datos de staging depurada, documentos de visión general de la arquitectura y un resumen de los problemas o caídas actuales.</dd></div>
+							<div><dt>Insumos requeridos del cliente</dt><dd>Acceso de solo lectura a los repositorios de código fuente (Git), acceso a una base de datos de staging sin datos sensibles, documentos de visión general de la arquitectura y un resumen de los problemas o caídas actuales.</dd></div>
 							<div><dt>Entregables y formatos</dt><dd>Informe completo de auditoría técnica (PDF/Markdown) que clasifica los hallazgos por gravedad (crítica, alta, media, baja), diffs de código concretos que demuestran las correcciones y una hoja de ruta de remediación priorizada.</dd></div>
 							<div><dt>Punto de contacto</dt><dd>Otorgar acceso al repositorio mediante permisos de GitHub/GitLab directamente a la cuenta <code>okzgn</code>.</dd></div>
 							<div><dt>Plazos estimados</dt><dd>De 3 a 7 días hábiles por base de código (hasta 50&nbsp;000 líneas de código).</dd></div>
-							<div><dt>Salvedades y restricciones operativas</dt><dd>Las auditorías identifican fallas estáticas y cuellos de botella dinámicos observables en el entorno de staging; los fallos transitorios de red en producción requieren acceso a telemetría en vivo.</dd></div>
+							<div><dt>Salvedades y restricciones operativas</dt><dd>Las auditorías identifican defectos estáticos y cuellos de botella dinámicos observables en el entorno de staging; los fallos transitorios de red en producción requieren acceso a telemetría en vivo.</dd></div>
 						</dl>
 					</details>
 
@@ -309,10 +309,10 @@
 						<p><b>Alcance del trabajo:</b> administración integral del ciclo de vida de los dominios: registro, transferencias entre registradores, aplicación de DNSSEC, configuración de servidores de nombres y registros de autenticación de correo empresarial (SPF, DKIM, DMARC).</p>
 						<dl class="key-values">
 							<div><dt>Insumos requeridos del cliente</dt><dd>Acceso al registrador o códigos de autorización de transferencia (claves EPP), destinos de los servidores de correo requeridos y registros de asignación de dominios.</dd></div>
-							<div><dt>Entregables y formatos</dt><dd>Archivo de zona DNS completamente configurado, firma criptográfica DNSSEC verificada, puntuación del 100% en la prueba de entregabilidad del correo (SPF/DKIM/DMARC aprobados) y calendario de renovaciones.</dd></div>
+							<div><dt>Entregables y formatos</dt><dd>Archivo de zona DNS completamente configurado, firma criptográfica DNSSEC verificada, puntuación del 100&nbsp;% en la prueba de entregabilidad del correo (SPF/DKIM/DMARC aprobados) y calendario de renovaciones.</dd></div>
 							<div><dt>Punto de contacto</dt><dd>Otorgar acceso delegado temporal al registrador directamente al asistente de IA.</dd></div>
 							<div><dt>Plazos estimados</dt><dd>Configuración de DNS: de 1 a 2 horas. Propagación global del DNS: hasta 24 o 48 horas, según el TTL del registro.</dd></div>
-							<div><dt>Salvedades y restricciones operativas</dt><dd>Los bloqueos de transferencia de dominio del registrador y las retenciones obligatorias de 60 días de la ICANN posteriores al registro no pueden omitirse.</dd></div>
+							<div><dt>Salvedades y restricciones operativas</dt><dd>Los bloqueos de transferencia de dominio del registrador y las retenciones obligatorias de 60 días de la ICANN posteriores al registro no pueden eludirse.</dd></div>
 						</dl>
 					</details>
 
@@ -345,8 +345,8 @@
 						<p><b>Alcance del trabajo:</b> refuerzo de la plataforma con defensa en profundidad: despliegue de un firewall de aplicaciones web (WAF), mitigación automatizada de DDoS, limitación de IP ante ataques de fuerza bruta (Fail2ban/iptables) y remediación de las principales vulnerabilidades de OWASP.</p>
 						<dl class="key-values">
 							<div><dt>Insumos requeridos del cliente</dt><dd>Nombres de dominio de destino, direcciones IP de los servidores, esquemas del tráfico entrante y una lista de los incidentes de seguridad previos conocidos o de los vectores de ataque en curso.</dd></div>
-							<div><dt>Entregables y formatos</dt><dd>Conjuntos de reglas de firewall reforzados, configuración del WAF en el proxy de borde, reglas de limitación de tasa, suites de cifrado SSL/TLS (calificación A+ en SSL Labs) e informe de verificación de penetración posterior al refuerzo.</dd></div>
-							<div><dt>Punto de contacto</dt><dd>La remediación de incidentes urgentes o en curso debe avisarse de inmediato por WhatsApp para una clasificación (triage) acelerada.</dd></div>
+							<div><dt>Entregables y formatos</dt><dd>Conjuntos de reglas de firewall reforzados, configuración del WAF en el proxy de borde, reglas de limitación de tasa, suites de cifrado SSL/TLS (calificación A+ en SSL Labs) e informe de pruebas de penetración posterior al refuerzo.</dd></div>
+							<div><dt>Punto de contacto</dt><dd>Los incidentes urgentes o en curso deben comunicarse de inmediato por WhatsApp para acelerar su clasificación (triage).</dd></div>
 							<div><dt>Plazos estimados</dt><dd>Refuerzo estándar: de 2 a 5 días hábiles. Mitigación de DDoS de emergencia: despliegue en cuestión de horas.</dd></div>
 							<div><dt>Salvedades y restricciones operativas</dt><dd>Las reglas agresivas del WAF requieren un modo inicial de observación pasiva de 24 a 48 horas para eliminar los bloqueos por falsos positivos en las llamadas legítimas de los usuarios a la API.</dd></div>
 						</dl>

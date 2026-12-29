@@ -87,7 +87,7 @@
             labels: { name: 'Nombre', role: 'Cargo' },
             contact: ['Correo', 'Sitio web', 'GitHub', 'LinkedIn', 'Ubicación'],
             pageNumber: 'Página {page} de {total}',
-            documentTitle: 'Currículum vítae'
+            documentTitle: 'Currículum'
         }
     };
 

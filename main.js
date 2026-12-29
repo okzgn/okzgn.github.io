@@ -327,14 +327,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 tag.textContent = modeLabel;
                 info.appendChild(tag);
             }
-            row.appendChild(info);
-
             if (priceText) {
                 var pr = document.createElement('span');
                 pr.className = 'cart-price';
                 pr.textContent = priceText;
-                row.appendChild(pr);
+                info.appendChild(pr);
             }
+            row.appendChild(info);
 
             var remove = document.createElement('button');
             remove.type = 'button';
@@ -509,10 +508,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // What to tell the visitor when the server answers but does not take the inquiry. It explains its
-    // reason as {"error": "..."}.
+    // reason as {"error": "..."}, in English, so only the English page repeats it.
     function rejectionText(status, body) {
         var reason = '';
-        try { reason = JSON.parse(body).error; } catch (e) {}
+        if (texts === TEXTS.en) {
+            try { reason = JSON.parse(body).error; } catch (e) {}
+        }
         reason = typeof reason === 'string' && reason.length <= 160 ? reason.trim().replace(/[.\s]+$/, '') : '';
 
         if (status === 429) { return texts.form.tooMany; }
