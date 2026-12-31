@@ -1080,6 +1080,11 @@ button.hero-run-mark:hover {
     gap: var(--space-5);
 }
 
+/* The warm card that closes a grid takes the whole row when it would be alone in it. */
+.card-grid > .card-warm:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
 .relate li > a {
     display: flex;
     gap: var(--space-5);
